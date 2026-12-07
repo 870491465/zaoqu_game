@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>休闲游戏配置编辑器</title>
+<style>
+:root{--bg:#f5f6fa;--paper:#fff;--ink:#24263a;--muted:#6a6f86;--line:#e2e5ee;--brand:#5747c7;--brand-soft:#efecff;--green:#17684c;--green-soft:#e3f6ed;--red:#a43b36;--red-soft:#fff0ef;--gold:#8a5a12;--gold-soft:#fff4dc;--shadow:0 12px 34px #2f315012}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:14px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-rows:auto 1fr}.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;min-width:0}.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--brand);color:#fff;font-size:20px;font-weight:900}.brand strong{display:block;font-size:16px}.brand small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toolbar,.row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.button{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;font-weight:700}.button:hover{border-color:#b8b0e9;background:#faf9ff}.button.primary{border-color:var(--brand);background:var(--brand);color:#fff}.button.danger{color:var(--red)}.button.small{padding:5px 9px;font-size:12px}.shell{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:0}.sidebar{padding:16px 13px;background:#fff;border-right:1px solid var(--line)}.nav{display:grid;gap:5px;position:sticky;top:84px}.nav button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;text-align:left;color:#51566d}.nav button:hover,.nav button.active{background:var(--brand-soft);color:#4738ad}.nav button.active{font-weight:800}.nav b{margin-left:auto;padding:1px 7px;border-radius:99px;background:#fff;font-size:11px}.content{min-width:0;padding:20px;max-width:1440px;width:100%;margin:0 auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.page-head h1{margin:0;font-size:22px}.page-head p{margin:4px 0 0;color:var(--muted)}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted)}.section-grid{display:grid;grid-template-columns:minmax(280px,.42fr) minmax(420px,1fr);gap:15px;align-items:start}.list-card{padding:0;overflow:hidden}.list-head{padding:14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.list-head h2,.editor h2{margin:0;font-size:15px}.list{display:grid;max-height:calc(100vh - 205px);overflow:auto}.list-item{padding:11px 14px;border:0;border-bottom:1px solid #eff0f5;background:#fff;text-align:left}.list-item:hover,.list-item.active{background:#f6f4ff}.list-item strong,.list-item small{display:block}.list-item small{color:var(--muted);margin-top:2px}.editor{min-height:360px}.empty{padding:36px 18px;text-align:center;color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:block;font-weight:700}.field.full{grid-column:1/-1}.field span{display:block;margin-bottom:4px}.field small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.field input,.field select,.field textarea{width:100%;border:1px solid #d9dce7;border-radius:8px;padding:8px 9px;background:#fff}.field textarea{min-height:90px;resize:vertical;font-family:Consolas,"SFMono-Regular",monospace;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #d9d3ff;border-color:#8c7fe0}.form-actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.hint{padding:10px 12px;border-radius:9px;background:#f5f4fb;color:#5e6177;margin-bottom:14px}.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:var(--brand-soft);color:#4d3db7;font-size:11px;font-weight:800}.pill.ok{background:var(--green-soft);color:var(--green)}.pill.warn{background:var(--gold-soft);color:var(--gold)}.pill.bad{background:var(--red-soft);color:var(--red)}.issue-list{display:grid;gap:9px}.issue{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:11px 13px;background:#fff}.issue.error{border-left-color:var(--red)}.issue strong{display:block}.issue p{margin:3px 0;color:var(--muted)}.issue button{border:0;background:transparent;color:var(--brand);padding:0;font-weight:700}.json-editor{width:100%;min-height:calc(100vh - 245px);resize:vertical;border:1px solid var(--line);border-radius:10px;padding:14px;background:#202234;color:#f4f2ff;font:12px/1.65 Consolas,"SFMono-Regular",monospace;tab-size:2}.footer-note{margin-top:13px;color:var(--muted);font-size:12px}.toast{position:fixed;right:22px;bottom:20px;z-index:20;max-width:min(420px,calc(100% - 30px));padding:11px 15px;border-radius:10px;background:#25223e;color:#fff;box-shadow:0 12px 35px #17152455}.hidden{display:none!important}@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:8px;overflow:auto}.nav{display:flex;position:static;min-width:max-content}.nav button{width:auto}.content{padding:13px}.section-grid{grid-template-columns:1fr}.list{max-height:280px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.topbar{align-items:flex-start;padding:11px}.toolbar{justify-content:flex-end}.toolbar .button:not(.primary){padding:7px 9px}.form-grid,.grid{grid-template-columns:1fr}.page-head{display:block}.page-head .row-actions{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span><span><strong>休闲游戏配置编辑器</strong><small id="game-summary">正在读取配置…</small></span></div>
+    <div class="toolbar">
+      <button class="button" id="import-button">导入 JSON</button>
+      <button class="button" id="draft-button">保存草稿</button>
+      <button class="button" id="validate-button">校验</button>
+      <button class="button primary" id="export-button">导出 JSON</button>
+      <input id="file-input" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar"><nav class="nav" id="nav"></nav></aside>
+    <main class="content" id="main"></main>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+<script>
+"use strict";
+const EDITOR_PROTOCOL_VERSION=1;
+const gameplaySchemas={
+  match3:{label:"消除",description:"棋盘、棋子池、障碍和生成规则",defaults:{rows:8,columns:8,itemPool:[],blockers:[],seed:1}},
+  puzzle:{label:"拼图",description:"底图、碎片规格、旋转和打乱规则",defaults:{imageId:"",rows:4,columns:4,allowRotation:false,shuffleSeed:1}},
+  logic:{label:"益智",description:"规则类型、布局、提示和解法数据",defaults:{ruleType:"custom",layout:[],hintSteps:[],solution:[]}},
+  merge:{label:"合成",description:"网格、初始物品、生成器、配方和订单",defaults:{rows:7,columns:7,initialItems:[],spawners:[],recipes:[],orders:[]}},
+  custom:{label:"自定义",description:"保留任意玩法数据",defaults:{}}
+};
+const itemTypes={consumable:"消耗道具",booster:"增益道具",currency:"本地货币",material:"合成材料",generator:"生成器",collectible:"收集物",tool:"玩法工具",custom:"自定义"};
+const grantTypes={item:"发放道具",currency:"发放货币",game_action:"游戏动作",custom:"自定义效果"};
+const actionTypes={revive:"复活",add_moves:"增加步数",add_time:"增加时间",shuffle:"洗牌",hint:"提示",spawn_item:"生成物品",result_multiplier:"结算倍率",custom:"自定义动作"};
+const sceneTypes={level_start:"关卡开始",level_fail:"关卡失败",level_win:"关卡胜利",pause:"暂停界面",request_hint:"请求提示",request_item:"请求道具",request_energy:"请求体力",double_result:"双倍结算",custom:"自定义场景"};
+const defaultConfig={schemaVersion:1,configVersion:"1.0.0",game:{id:"new-game",name:"新游戏",gameplayType:"match3",capabilities:["item","revive","add_moves","hint"]},items:[],rewards:[],ads:[],levels:[],extensions:{}};
+const navItems=[['overview','概览'],['items','道具'],['rewards','奖励'],['ads','广告'],['levels','关卡'],['json','JSON'],['issues','问题']];
+let config=structuredClone(defaultConfig),activeTab="overview",selected={items:"",rewards:"",ads:"",levels:""},issues=[],dirty=false,jsonDraft="",toastTimer;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const clone=value=>structuredClone(value);
+const slug=value=>String(value||"").trim().replace(/[^a-zA-Z0-9_-]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase();
+const optionTags=(values,current)=>Object.entries(values).map(([value,label])=>`<option value="${esc(value)}" ${value===current?'selected':''}>${esc(label)}</option>`).join("");
+const jsonText=value=>JSON.stringify(value??{},null,2);
+function notify(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').classList.remove('hidden');toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3000)}
+function normalize(input){
+  const next=input&&typeof input==='object'&&!Array.isArray(input)?clone(input):{};
+  next.schemaVersion=Number(next.schemaVersion)||1;next.configVersion=String(next.configVersion||"1.0.0");
+  next.game={...defaultConfig.game,...(next.game||{})};
+  for(const key of ['items','rewards','ads','levels'])if(!Array.isArray(next[key]))next[key]=[];
+  if(!next.extensions||typeof next.extensions!=='object'||Array.isArray(next.extensions))next.extensions={};
+  return next;
+}
+function markDirty(){
+  dirty=true;renderHeader();
+  if(window.parent!==window)window.parent.postMessage({type:'CONFIG_EDITOR_DIRTY',protocolVersion:EDITOR_PROTOCOL_VERSION,payload:{dirty:true}},'*');
+}
+function clearDirty(){dirty=false;renderHeader()}
+function renderHeader(){
+  const game=config.game||{};$('game-summary').textContent=`${game.name||'未命名游戏'} · ${gameplaySchemas[game.gameplayType]?.label||game.gameplayType||'未指定玩法'} · 配置 ${config.configVersion}${dirty?' · 未保存':''}`;
+}
+function renderNav(){
+  const counts={items:config.items.length,rewards:config.rewards.length,ads:config.ads.length,levels:config.levels.length,issues:issues.length};
+  $('nav').innerHTML=navItems.map(([key,label])=>`<button data-tab="${key}" class="${activeTab===key?'active':''}">${label}${counts[key]!==undefined?`<b>${counts[key]}</b>`:''}</button>`).join('');
+}
+function pageHead(title,description,actions=''){return `<div class="page-head"><div><h1>${esc(title)}</h1><p>${esc(description)}</p></div><div class="row-actions">${actions}</div></div>`}
+function overviewView(){
+  const result=validateConfig();
+  return `${pageHead('配置概览','一份 JSON 同时描述道具、奖励、广告和关卡；所有模块通过稳定 ID 建立引用。')}
+  <div class="grid">
+    ${[['道具',config.items.length],['奖励',config.rewards.length],['广告位',config.ads.length],['关卡',config.levels.length]].map(([label,value])=>`<section class="card stat"><strong>${value}</strong><span>${label}</span></section>`).join('')}
+  </div>
+  <section class="card" style="margin-top:15px">
+    <div class="page-head"><div><h1 style="font-size:16px">游戏信息</h1><p>玩法类型决定新建关卡时的默认数据，不限制扩展字段。</p></div><span class="pill ${result.errors.length?'bad':result.warnings.length?'warn':'ok'}">${result.errors.length?result.errors.length+' 个错误':result.warnings.length?result.warnings.length+' 个警告':'配置有效'}</span></div>
+    <form id="game-form" class="form-grid">
+      <label class="field"><span>游戏 ID</span><input name="id" required value="${esc(config.game.id)}" pattern="[A-Za-z0-9_-]+"></label>
+      <label class="field"><span>游戏名称</span><input name="name" required value="${esc(config.game.name)}"></label>
+      <label class="field"><span>玩法类型</span><select name="gameplayType">${optionTags(Object.fromEntries(Object.entries(gameplaySchemas).map(([key,value])=>[key,value.label])),config.game.gameplayType)}</select></label>
+      <label class="field"><span>配置版本</span><input name="configVersion" required value="${esc(config.configVersion)}"></label>
+      <label class="field full"><span>支持能力</span><input name="capabilities" value="${esc((config.game.capabilities||[]).join(', '))}" placeholder="item, revive, add_moves, hint"><small>逗号分隔。游戏运行时可据此拒绝不支持的奖励动作。</small></label>
+      <div class="field full"><button class="button primary" type="submit">保存游戏信息</button></div>
+    </form>
+  </section>`;
+}
+function listEditorView(kind,title,description,newLabel,renderEditor){
+  const rows=config[kind],current=rows.find(item=>item.id===selected[kind]);
+  return `${pageHead(title,description,`<button class="button primary" data-action="add" data-kind="${kind}">＋ ${esc(newLabel)}</button>`)}
+  <div class="section-grid"><section class="card list-card"><div class="list-head"><h2>${esc(title)}列表</h2><span class="pill">${rows.length}</span></div><div class="list">${rows.length?rows.map(item=>`<button class="list-item ${current===item?'active':''}" data-action="select" data-kind="${kind}" data-id="${esc(item.id)}"><strong>${esc(item.name||item.id)}</strong><small>${esc(item.id)}${item.enabled===false?' · 已停用':''}</small></button>`).join(''):'<div class="empty">还没有配置项</div>'}</div></section><section class="card editor">${current?renderEditor(current):'<div class="empty">从左侧选择一个配置项，或新建一项。</div>'}</section></div>`;
+}
+function itemEditor(item){return `<h2>编辑道具</h2><p class="hint">公共字段由所有玩法复用；玩法特有参数放在 params 中。</p><form id="entity-form" data-kind="items" data-original="${esc(item.id)}" class="form-grid">
+  <label class="field"><span>道具 ID</span><input name="id" required value="${esc(item.id)}"></label><label class="field"><span>名称</span><input name="name" required value="${esc(item.name||'')}"></label>
+  <label class="field"><span>类型</span><select name="type">${optionTags(itemTypes,item.type)}</select></label><label class="field"><span>图标路径</span><input name="icon" value="${esc(item.icon||'')}"></label>
+  <label class="field"><span>最大堆叠</span><input type="number" min="1" name="maxStack" value="${Number(item.maxStack)||1}"></label><label class="field"><span>允许堆叠</span><select name="stackable"><option value="true" ${item.stackable!==false?'selected':''}>是</option><option value="false" ${item.stackable===false?'selected':''}>否</option></select></label>
+  <label class="field"><span>状态</span><select name="enabled"><option value="true" ${item.enabled!==false?'selected':''}>启用</option><option value="false" ${item.enabled===false?'selected':''}>停用</option></select></label><div></div>
+  <label class="field full"><span>标签</span><input name="tags" value="${esc((item.tags||[]).join(', '))}" placeholder="level-tool, remove-target"></label>
+  <label class="field full"><span>自定义参数 JSON</span><textarea name="params">${esc(jsonText(item.params||{}))}</textarea></label>${entityActions('items',item.id)}</form>`}
+function rewardEditor(reward){return `<h2>编辑奖励</h2><p class="hint">奖励由一组 grants 组成，可同时发放道具并执行复活、加步数等游戏动作。</p><form id="entity-form" data-kind="rewards" data-original="${esc(reward.id)}" class="form-grid">
+  <label class="field"><span>奖励 ID</span><input name="id" required value="${esc(reward.id)}"></label><label class="field"><span>名称</span><input name="name" required value="${esc(reward.name||'')}"></label>
+  <label class="field"><span>状态</span><select name="enabled"><option value="true" ${reward.enabled!==false?'selected':''}>启用</option><option value="false" ${reward.enabled===false?'selected':''}>停用</option></select></label><div></div>
+  <label class="field full"><span>发放项 JSON</span><textarea name="grants" style="min-height:220px">${esc(jsonText(reward.grants||[]))}</textarea><small>支持 item、currency、game_action、custom。道具发放项使用 itemId；游戏动作使用 action 和 params。</small></label>${entityActions('rewards',reward.id)}</form>`}
+function adEditor(ad){return `<h2>编辑广告位</h2><p class="hint">广告位只描述展示规则与奖励引用；播放和本地次数限制由游戏实现。</p><form id="entity-form" data-kind="ads" data-original="${esc(ad.id)}" class="form-grid">
+  <label class="field"><span>广告位 ID</span><input name="id" required value="${esc(ad.id)}"></label><label class="field"><span>名称</span><input name="name" required value="${esc(ad.name||'')}"></label>
+  <label class="field"><span>场景</span><select name="scene">${optionTags(sceneTypes,ad.scene)}</select></label><label class="field"><span>奖励</span><select name="rewardId"><option value="">不发奖励</option>${config.rewards.map(reward=>`<option value="${esc(reward.id)}" ${reward.id===ad.rewardId?'selected':''}>${esc(reward.name||reward.id)}</option>`).join('')}</select></label>
+  <label class="field"><span>微信广告单元</span><input name="wechat" value="${esc(ad.adUnits?.wechat||'')}"></label><label class="field"><span>抖音广告单元</span><input name="douyin" value="${esc(ad.adUnits?.douyin||'')}"></label>
+  <label class="field"><span>每局次数</span><input type="number" min="0" name="perRound" value="${Number(ad.limits?.perRound)||0}"></label><label class="field"><span>本地每日次数</span><input type="number" min="0" name="perDay" value="${Number(ad.limits?.perDay)||0}"></label>
+  <label class="field"><span>冷却秒数</span><input type="number" min="0" name="cooldownSeconds" value="${Number(ad.limits?.cooldownSeconds)||0}"></label><label class="field"><span>状态</span><select name="enabled"><option value="true" ${ad.enabled!==false?'selected':''}>启用</option><option value="false" ${ad.enabled===false?'selected':''}>停用</option></select></label>
+  <label class="field"><span>完整观看后发奖</span><select name="requireCompleted"><option value="true" ${ad.requireCompleted!==false?'selected':''}>是</option><option value="false" ${ad.requireCompleted===false?'selected':''}>否</option></select></label><div></div>
+  <label class="field full"><span>扩展参数 JSON</span><textarea name="params">${esc(jsonText(ad.params||{}))}</textarea></label>${entityActions('ads',ad.id)}</form>`}
+function levelEditor(level){const type=level.gameplay?.type||config.game.gameplayType;return `<h2>编辑关卡</h2><p class="hint">通用限制、引用与玩法数据分离。当前玩法：${esc(gameplaySchemas[type]?.label||type)}。</p><form id="entity-form" data-kind="levels" data-original="${esc(level.id)}" class="form-grid">
+  <label class="field"><span>关卡 ID</span><input name="id" required value="${esc(level.id)}"></label><label class="field"><span>名称</span><input name="name" required value="${esc(level.name||'')}"></label>
+  <label class="field"><span>顺序</span><input type="number" min="1" name="order" value="${Number(level.order)||1}"></label><label class="field"><span>章节</span><input name="chapter" value="${esc(level.chapter||'')}"></label>
+  <label class="field"><span>步数限制</span><input type="number" min="0" name="moves" value="${Number(level.limits?.moves)||0}"></label><label class="field"><span>时间限制（秒）</span><input type="number" min="0" name="timeSeconds" value="${Number(level.limits?.timeSeconds)||0}"></label>
+  <label class="field"><span>状态</span><select name="enabled"><option value="true" ${level.enabled!==false?'selected':''}>启用</option><option value="false" ${level.enabled===false?'selected':''}>停用</option></select></label><label class="field"><span>玩法类型</span><select name="gameplayType">${optionTags(Object.fromEntries(Object.entries(gameplaySchemas).map(([key,value])=>[key,value.label])),type)}</select></label>
+  <label class="field full"><span>可用道具 ID</span><input name="availableItemIds" value="${esc((level.availableItemIds||[]).join(', '))}" placeholder="item_hammer, item_shuffle"></label>
+  <label class="field full"><span>广告位 ID</span><input name="adPlacementIds" value="${esc((level.adPlacementIds||[]).join(', '))}" placeholder="level_fail_revive"></label>
+  <label class="field full"><span>关卡目标 JSON</span><textarea name="goals">${esc(jsonText(level.goals||[]))}</textarea></label>
+  <label class="field full"><span>玩法数据 JSON</span><textarea name="gameplayData" style="min-height:240px">${esc(jsonText(level.gameplay?.data||{}))}</textarea><small>${esc(gameplaySchemas[type]?.description||'自定义玩法数据')}</small></label>${entityActions('levels',level.id)}</form>`}
+function entityActions(kind,id){return `<div class="field full form-actions"><button class="button danger" type="button" data-action="delete" data-kind="${kind}" data-id="${esc(id)}">删除</button><div class="row-actions"><button class="button" type="button" data-action="duplicate" data-kind="${kind}" data-id="${esc(id)}">复制</button><button class="button primary" type="submit">保存修改</button></div></div>`}
+function jsonView(){jsonDraft=jsonText(config);return `${pageHead('完整 JSON','这里显示游戏实际读取的统一配置文件。',`<button class="button" data-action="apply-json">应用 JSON</button>`)}<textarea class="json-editor" id="json-editor" spellcheck="false">${esc(jsonDraft)}</textarea><p class="footer-note">应用前会解析 JSON 并补齐缺失的顶层数组，但不会自动删除未知扩展字段。</p>`}
+function issuesView(){const result=validateConfig();const all=[...result.errors,...result.warnings];return `${pageHead('配置问题','错误会导致运行时引用失败；警告表示配置可能没有效果。',`<span class="pill ${result.errors.length?'bad':result.warnings.length?'warn':'ok'}">${result.errors.length} 错误 · ${result.warnings.length} 警告</span>`)}<div class="issue-list">${all.length?all.map(issue=>`<article class="issue ${issue.severity}"><strong>${issue.severity==='error'?'错误':'警告'} · ${esc(issue.title)}</strong><p>${esc(issue.message)}</p>${issue.tab?`<button data-action="goto" data-tab="${issue.tab}" data-id="${esc(issue.id||'')}">打开配置项 →</button>`:''}</article>`).join(''):'<section class="card empty">没有发现问题，配置可以导出。</section>'}</div>`}
+function render(){
+  issues=[...validateConfig().errors,...validateConfig().warnings];renderHeader();renderNav();
+  const views={overview:overviewView,items:()=>listEditorView('items','道具','定义所有玩法可以引用的本地道具、材料和工具。','新建道具',itemEditor),rewards:()=>listEditorView('rewards','奖励','奖励由通用发放项组成，可被多个广告位复用。','新建奖励',rewardEditor),ads:()=>listEditorView('ads','广告','配置广告场景、渠道单元、次数限制和关联奖励。','新建广告位',adEditor),levels:()=>listEditorView('levels','关卡','公共关卡结构保持一致，玩法差异保存在 gameplay.data。','新建关卡',levelEditor),json:jsonView,issues:issuesView};
+  $('main').innerHTML=(views[activeTab]||overviewView)();
+}
+function splitIds(value){return String(value||'').split(',').map(item=>item.trim()).filter(Boolean)}
+function parseJsonField(form,name,fallback){const value=form.elements[name]?.value?.trim();if(!value)return clone(fallback);try{return JSON.parse(value)}catch{throw Error(`${form.elements[name].closest('label')?.querySelector('span')?.textContent||name}不是有效 JSON`)}}
+function uniqueId(kind,prefix){const used=new Set(config[kind].map(item=>item.id));let number=config[kind].length+1,id;do{id=`${prefix}-${String(number++).padStart(3,'0')}`}while(used.has(id));return id}
+function addEntity(kind){
+  let entity;
+  if(kind==='items')entity={id:uniqueId(kind,'item'),name:'新道具',type:'consumable',icon:'',enabled:true,stackable:true,maxStack:99,tags:[],params:{}};
+  if(kind==='rewards')entity={id:uniqueId(kind,'reward'),name:'新奖励',enabled:true,grants:[]};
+  if(kind==='ads')entity={id:uniqueId(kind,'ad'),name:'新广告位',enabled:true,scene:'level_fail',adUnits:{wechat:'',douyin:'',web:'test-ad'},limits:{perRound:1,perDay:10,cooldownSeconds:30},requireCompleted:true,rewardId:'',params:{}};
+  if(kind==='levels'){const type=config.game.gameplayType||'custom';entity={id:uniqueId(kind,'level'),name:'新关卡',order:config.levels.length+1,enabled:true,chapter:'',unlock:{type:config.levels.length?'previous_level':'default',params:{}},limits:{moves:0,timeSeconds:0},goals:[],availableItemIds:[],adPlacementIds:[],gameplay:{type,schemaVersion:1,data:clone(gameplaySchemas[type]?.defaults||{})}}}
+  config[kind].push(entity);selected[kind]=entity.id;markDirty();render();
+}
+function saveEntity(form){
+  const kind=form.dataset.kind,original=form.dataset.original,current=config[kind].find(item=>item.id===original);if(!current)return;
+  const data=new FormData(form),id=String(data.get('id')||'').trim();if(!id)throw Error('ID 不能为空');
+  if(config[kind].some(item=>item!==current&&item.id===id))throw Error(`ID ${id} 已存在`);
+  let next;
+  if(kind==='items')next={...current,id,name:String(data.get('name')||'').trim(),type:data.get('type'),icon:String(data.get('icon')||'').trim(),enabled:data.get('enabled')==='true',stackable:data.get('stackable')==='true',maxStack:Number(data.get('maxStack'))||1,tags:splitIds(data.get('tags')),params:parseJsonField(form,'params',{})};
+  if(kind==='rewards')next={...current,id,name:String(data.get('name')||'').trim(),enabled:data.get('enabled')==='true',grants:parseJsonField(form,'grants',[])};
+  if(kind==='ads')next={...current,id,name:String(data.get('name')||'').trim(),scene:data.get('scene'),enabled:data.get('enabled')==='true',adUnits:{...(current.adUnits||{}),wechat:String(data.get('wechat')||'').trim(),douyin:String(data.get('douyin')||'').trim()},limits:{perRound:Number(data.get('perRound'))||0,perDay:Number(data.get('perDay'))||0,cooldownSeconds:Number(data.get('cooldownSeconds'))||0},requireCompleted:data.get('requireCompleted')==='true',rewardId:String(data.get('rewardId')||''),params:parseJsonField(form,'params',{})};
+  if(kind==='levels')next={...current,id,name:String(data.get('name')||'').trim(),order:Number(data.get('order'))||1,chapter:String(data.get('chapter')||'').trim(),enabled:data.get('enabled')==='true',limits:{moves:Number(data.get('moves'))||0,timeSeconds:Number(data.get('timeSeconds'))||0},goals:parseJsonField(form,'goals',[]),availableItemIds:splitIds(data.get('availableItemIds')),adPlacementIds:splitIds(data.get('adPlacementIds')),gameplay:{type:data.get('gameplayType'),schemaVersion:1,data:parseJsonField(form,'gameplayData',{})}};
+  Object.assign(current,next);selected[kind]=id;markDirty();render();notify('修改已保存到当前草稿');
+}
+function deleteEntity(kind,id){const index=config[kind].findIndex(item=>item.id===id);if(index<0||!confirm(`确认删除 ${id}？引用它的配置会显示错误。`))return;config[kind].splice(index,1);selected[kind]=config[kind][Math.min(index,config[kind].length-1)]?.id||'';markDirty();render()}
+function duplicateEntity(kind,id){const source=config[kind].find(item=>item.id===id);if(!source)return;const copy=clone(source);copy.id=uniqueId(kind,`${slug(source.id)||kind}-copy`);copy.name=`${source.name||source.id} 副本`;if(kind==='levels')copy.order=config.levels.length+1;config[kind].push(copy);selected[kind]=copy.id;markDirty();render()}
+function validateConfig(){
+  const errors=[],warnings=[],push=(severity,title,message,tab,id='')=>(severity==='error'?errors:warnings).push({severity,title,message,tab,id});
+  if(!config.game?.id)push('error','缺少游戏 ID','game.id 不能为空。','overview');
+  if(!gameplaySchemas[config.game?.gameplayType])push('warning','未知玩法类型',`玩法 ${config.game?.gameplayType||'(空)'} 没有内置编辑 Schema，将按自定义玩法处理。`,'overview');
+  for(const kind of ['items','rewards','ads','levels']){
+    const seen=new Set();for(const item of config[kind]){if(!item.id)push('error',`${kind} 缺少 ID`,'配置项必须拥有稳定 ID。',kind);else if(seen.has(item.id))push('error',`重复 ID：${item.id}`,`${kind} 中存在重复 ID。`,kind,item.id);else seen.add(item.id);if(item.id&&!/^[A-Za-z0-9_-]+$/.test(item.id))push('warning',`ID 格式不推荐：${item.id}`,'建议只使用字母、数字、下划线和连字符。',kind,item.id)}
+  }
+  const itemIds=new Set(config.items.map(item=>item.id)),rewardIds=new Set(config.rewards.map(item=>item.id)),adIds=new Set(config.ads.map(item=>item.id));
+  for(const reward of config.rewards){if(!Array.isArray(reward.grants))push('error',`奖励 ${reward.id} 格式错误`,'grants 必须是数组。','rewards',reward.id);else{if(!reward.grants.length)push('warning',`奖励 ${reward.id} 为空`,'奖励没有任何发放项。','rewards',reward.id);for(const grant of reward.grants){if(grant.type==='item'&&!itemIds.has(grant.itemId))push('error',`奖励 ${reward.id} 引用未知道具`,grant.itemId||'itemId 为空。','rewards',reward.id);if(grant.type==='game_action'&&grant.action&&!actionTypes[grant.action])push('warning',`奖励 ${reward.id} 使用自定义动作`,grant.action,'rewards',reward.id)}}}
+  for(const ad of config.ads){if(ad.rewardId&&!rewardIds.has(ad.rewardId))push('error',`广告 ${ad.id} 引用未知奖励`,ad.rewardId,'ads',ad.id);if(ad.enabled!==false&&!Object.values(ad.adUnits||{}).some(Boolean))push('warning',`广告 ${ad.id} 没有广告单元`,'启用的广告位至少应配置一个渠道广告单元。','ads',ad.id)}
+  const orders=new Map();for(const level of config.levels){if(orders.has(level.order))push('warning',`关卡顺序重复：${level.order}`,`${orders.get(level.order)} 与 ${level.id} 使用相同顺序。`,'levels',level.id);else orders.set(level.order,level.id);for(const id of level.availableItemIds||[])if(!itemIds.has(id))push('error',`关卡 ${level.id} 引用未知道具`,id,'levels',level.id);for(const id of level.adPlacementIds||[])if(!adIds.has(id))push('error',`关卡 ${level.id} 引用未知广告位`,id,'levels',level.id);if(!level.gameplay?.type)push('error',`关卡 ${level.id} 缺少玩法类型`,'gameplay.type 不能为空。','levels',level.id);if(!level.gameplay?.data||typeof level.gameplay.data!=='object')push('error',`关卡 ${level.id} 缺少玩法数据`,'gameplay.data 必须是对象。','levels',level.id)}
+  return{errors,warnings};
+}
+function validateAndShow(){const result=validateConfig();issues=[...result.errors,...result.warnings];activeTab='issues';render();if(window.parent!==window)window.parent.postMessage({type:'CONFIG_EDITOR_VALIDATION',protocolVersion:EDITOR_PROTOCOL_VERSION,payload:{valid:!result.errors.length,errors:result.errors,warnings:result.warnings}},'*');notify(result.errors.length?`发现 ${result.errors.length} 个错误`:'配置校验通过')}
+function downloadConfig(){const result=validateConfig();if(result.errors.length&&!confirm(`配置仍有 ${result.errors.length} 个错误，仍然导出吗？`))return;const blob=new Blob([jsonText(config)+'\n'],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`${slug(config.game.id)||'game'}-config.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);if(window.parent!==window)window.parent.postMessage({type:'CONFIG_EDITOR_EXPORT',protocolVersion:EDITOR_PROTOCOL_VERSION,payload:{config:clone(config)}},'*')}
+function openDatabase(){return new Promise((resolve,reject)=>{const request=indexedDB.open('zaoq-game-config-editor',1);request.onupgradeneeded=()=>request.result.createObjectStore('drafts');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
+async function saveDraft(){try{const db=await openDatabase();await new Promise((resolve,reject)=>{const transaction=db.transaction('drafts','readwrite');transaction.objectStore('drafts').put(clone(config),config.game.id||'default');transaction.oncomplete=resolve;transaction.onerror=()=>reject(transaction.error)});db.close();clearDirty();notify('草稿已保存到当前浏览器')}catch(error){notify(`草稿保存失败：${error.message}`)}}
+async function loadDraft(){try{const db=await openDatabase(),value=await new Promise((resolve,reject)=>{const request=db.transaction('drafts').objectStore('drafts').get(config.game.id||'default');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)});db.close();if(value&&confirm('发现这个游戏的本地草稿，是否恢复？')){config=normalize(value);clearDirty();render()}}catch{}}
+function applyImported(value,message='配置已导入'){config=normalize(value);selected={items:'',rewards:'',ads:'',levels:''};activeTab='overview';markDirty();render();notify(message)}
+function hostSave(){const result=validateConfig();if(result.errors.length&&!confirm(`配置仍有 ${result.errors.length} 个错误，仍然保存吗？`))return;if(window.parent!==window){window.parent.postMessage({type:'CONFIG_EDITOR_SAVE',protocolVersion:EDITOR_PROTOCOL_VERSION,payload:{config:clone(config),valid:!result.errors.length,errors:result.errors,warnings:result.warnings}},'*');notify('已把配置发送给造趣')}else downloadConfig()}
+$('nav').addEventListener('click',event=>{const button=event.target.closest('[data-tab]');if(button){activeTab=button.dataset.tab;render()}});
+$('main').addEventListener('click',event=>{const target=event.target.closest('[data-action]');if(!target)return;const {action,kind,id,tab}=target.dataset;if(action==='add')addEntity(kind);if(action==='select'){selected[kind]=id;render()}if(action==='delete')deleteEntity(kind,id);if(action==='duplicate')duplicateEntity(kind,id);if(action==='apply-json'){try{applyImported(JSON.parse($('json-editor').value),'JSON 已应用')}catch(error){notify(`JSON 无法解析：${error.message}`)}}if(action==='goto'){activeTab=tab;if(id)selected[tab]=id;render()}});
+$('main').addEventListener('submit',event=>{event.preventDefault();const form=event.target,formId=form.getAttribute('id');if(formId==='game-form'){const data=new FormData(form),previousType=config.game.gameplayType;config.game={...config.game,id:String(data.get('id')||'').trim(),name:String(data.get('name')||'').trim(),gameplayType:data.get('gameplayType'),capabilities:splitIds(data.get('capabilities'))};config.configVersion=String(data.get('configVersion')||'1.0.0').trim();if(previousType!==config.game.gameplayType&&!config.levels.length)notify('玩法类型已更新');markDirty();render()}if(formId==='entity-form')try{saveEntity(form)}catch(error){notify(error.message)}});
+$('import-button').onclick=()=>$('file-input').click();
+$('file-input').onchange=async event=>{const file=event.target.files[0];if(!file)return;try{applyImported(JSON.parse(await file.text()))}catch(error){notify(`导入失败：${error.message}`)}event.target.value=''};
+$('draft-button').onclick=saveDraft;$('validate-button').onclick=validateAndShow;$('export-button').onclick=()=>window.parent!==window?hostSave():downloadConfig();
+window.addEventListener('message',event=>{const data=event.data||{};if(data.type==='CONFIG_EDITOR_LOAD'&&data.payload?.config){applyImported(data.payload.config,'已载入造趣项目配置');clearDirty()}if(data.type==='CONFIG_EDITOR_REQUEST_CONFIG')hostSave()});
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
+config=normalize(defaultConfig);render();loadDraft();
+if(window.parent!==window)window.parent.postMessage({type:'CONFIG_EDITOR_READY',protocolVersion:EDITOR_PROTOCOL_VERSION,payload:{capabilities:['load','save','validate','export'],schemaVersion:config.schemaVersion}},'*');
+</script>
+</body>
+</html>

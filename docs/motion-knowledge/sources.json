@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-11-14",
+  "policy": {
+    "referenceOnly": "只保存链接和原创分析，不下载或重新分发页面媒体。",
+    "perItemLicense": "每个条目单独核对许可证、署名、修改和再分发要求。",
+    "implementationReference": "用于学习实现能力和参数，不代表可复制站点内容。"
+  },
+  "sources": [
+    {
+      "id": "game-ui-database",
+      "name": "Game UI Database",
+      "url": "https://www.gameuidatabase.com/",
+      "kind": "shipped-game-reference",
+      "policy": "referenceOnly",
+      "useFor": ["HUD", "菜单", "结算", "奖励", "页面转场", "真实游戏流程"]
+    },
+    {
+      "id": "interface-in-game",
+      "name": "Interface In Game",
+      "url": "https://interfaceingame.com/",
+      "kind": "shipped-game-reference",
+      "policy": "referenceOnly",
+      "useFor": ["界面分类", "信息层级", "游戏类型对比", "交互反馈"]
+    },
+    {
+      "id": "pinterest-user-reference",
+      "name": "Pinterest 用户提供参考",
+      "url": "https://www.pinterest.com/",
+      "kind": "visual-reference",
+      "policy": "referenceOnly",
+      "useFor": ["风格发现", "运动语言", "构图", "节奏"],
+      "notes": "存在登录和反爬限制；优先由用户上传录屏或原作者链接。"
+    },
+    {
+      "id": "rive-community",
+      "name": "Rive Community",
+      "url": "https://rive.app/community/",
+      "kind": "interactive-motion-reference",
+      "policy": "perItemLicense",
+      "useFor": ["状态机", "HUD", "按钮", "进度条", "数据驱动动效"]
+    },
+    {
+      "id": "spine-examples",
+      "name": "Spine Example Projects",
+      "url": "https://esotericsoftware.com/spine-examples",
+      "kind": "character-animation-reference",
+      "policy": "implementationReference",
+      "useFor": ["骨骼", "网格", "约束", "角色动作", "帧动画混合"]
+    },
+    {
+      "id": "apple-motion",
+      "name": "Apple Human Interface Guidelines - Motion",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+      "kind": "motion-principles",
+      "policy": "implementationReference",
+      "useFor": ["动效目的", "反馈", "简洁", "减少动态效果", "舒适度"]
+    },
+    {
+      "id": "material-motion",
+      "name": "Material Design Motion",
+      "url": "https://m3.material.io/styles/motion",
+      "kind": "motion-principles",
+      "policy": "implementationReference",
+      "useFor": ["运动体系", "标准与强调动效", "弹性", "过冲"]
+    },
+    {
+      "id": "cocos-tween",
+      "name": "Cocos Creator Tween System",
+      "url": "https://docs.cocos.com/creator/3.8/manual/en/tween/index.html",
+      "kind": "engine-implementation",
+      "policy": "implementationReference",
+      "useFor": ["位移", "旋转", "缩放", "颜色", "串行", "并行"]
+    },
+    {
+      "id": "cocos-animation",
+      "name": "Cocos Creator Animation System",
+      "url": "https://docs.cocos.com/creator/3.8/manual/en/animation/index.html",
+      "kind": "engine-implementation",
+      "policy": "implementationReference",
+      "useFor": ["AnimationClip", "关键帧", "属性驱动", "状态", "序列帧"]
+    },
+    {
+      "id": "itch-vfx",
+      "name": "itch.io 2D VFX",
+      "url": "https://itch.io/game-assets/free/tag-2d/tag-effects/tag-vfx",
+      "kind": "asset-marketplace",
+      "policy": "perItemLicense",
+      "useFor": ["SpriteSheet", "粒子纹理", "爆点", "烟雾", "光效"]
+    },
+    {
+      "id": "kenney-assets",
+      "name": "Kenney Assets",
+      "url": "https://kenney.nl/assets",
+      "licenseUrl": "https://kenney.nl/support",
+      "kind": "cc0-asset-library",
+      "policy": "perItemLicense",
+      "useFor": ["粒子", "图标", "UI", "原型"],
+      "notes": "官方素材页说明为 CC0；仍需随交付保存许可证记录。"
+    },
+    {
+      "id": "open-game-art",
+      "name": "OpenGameArt",
+      "url": "https://opengameart.org/",
+      "licenseUrl": "https://opengameart.org/content/faq",
+      "kind": "open-asset-library",
+      "policy": "perItemLicense",
+      "useFor": ["序列帧", "角色", "游戏特效"],
+      "notes": "许可证混合；必须逐条核对署名和衍生要求。"
+    }
+  ]
+}

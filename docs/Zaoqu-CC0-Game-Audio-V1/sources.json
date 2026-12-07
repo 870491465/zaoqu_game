@@ -1,0 +1,76 @@
+{
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "tracks": {
+    "btn_click.mp3": {
+      "use": "按钮轻点",
+      "title": "Wooden Click",
+      "author": "BenjaminNelan",
+      "source": "https://freesound.org/people/BenjaminNelan/sounds/321083/",
+      "license": "CC0-1.0",
+      "duration_seconds": 0.086
+    },
+    "popup_open.mp3": {
+      "use": "弹窗打开",
+      "title": "UI Panel Slide In",
+      "author": "Qvantor",
+      "source": "https://freesound.org/people/Qvantor/sounds/878250/",
+      "license": "CC0-1.0",
+      "duration_seconds": 0.331
+    },
+    "select_item.mp3": {
+      "use": "选中方块或拾起拼图",
+      "title": "UI Cute Select Major 6th",
+      "author": "plasterbrain",
+      "source": "https://freesound.org/people/plasterbrain/sounds/396193/",
+      "license": "CC0-1.0",
+      "duration_seconds": 0.244
+    },
+    "match_combo.mp3": {
+      "use": "单次合成或消除",
+      "title": "Bubble_Pop",
+      "author": "arttim",
+      "source": "https://freesound.org/people/arttim/sounds/733264/",
+      "license": "CC0-1.0",
+      "duration_seconds": 0.149
+    },
+    "item_bomb.mp3": {
+      "use": "炸弹、提示或刷新道具确认",
+      "title": "Puff Boom",
+      "author": "saangosu",
+      "source": "https://freesound.org/people/saangosu/sounds/815438/",
+      "license": "CC0-1.0",
+      "duration_seconds": 1.659
+    },
+    "coin_fly.mp3": {
+      "use": "金币或积分到账",
+      "title": "Coin Collect",
+      "author": "Qvantor",
+      "source": "https://freesound.org/people/Qvantor/sounds/878612/",
+      "license": "CC0-1.0",
+      "duration_seconds": 0.697
+    },
+    "level_win.mp3": {
+      "use": "过关结算",
+      "title": "GASP_Chimes_Success_2.wav",
+      "author": "Rob_Marion",
+      "source": "https://freesound.org/people/Rob_Marion/sounds/541981/",
+      "license": "CC0-1.0",
+      "duration_seconds": 1.588
+    },
+    "bgm_main.mp3": {
+      "use": "玩法页循环音乐",
+      "title": "Mysterious But Happy Synth Pluck Loop",
+      "author": "deadrobotmusic",
+      "source": "https://freesound.org/people/deadrobotmusic/sounds/635040/",
+      "license": "CC0-1.0",
+      "duration_seconds": 21.333,
+      "loop": {
+        "start_seconds": 0,
+        "sample_rate_hz": 44100,
+        "start_sample": 0,
+        "end_sample_exclusive": 940800,
+        "bpm": 90
+      }
+    }
+  }
+}

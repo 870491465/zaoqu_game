@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>造趣工作室</title>
+<style>
+
+:root{--bg:#f6f7fa;--paper:#fff;--ink:#222438;--muted:#646982;--line:#e8eaf1;--violet:#5545cd;--lav:#efecff;--green:#18684d;--mint:#e2f6ec;--gold:#87520b;--sand:#fff1d8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9385f1;outline-offset:3px}button:disabled{cursor:default;opacity:.55}.shell{min-height:100vh;display:grid;grid-template-columns:214px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 15px}.brand{display:flex;align-items:center;gap:11px;padding:0 7px 30px;font-size:20px;font-weight:850}.brand small{display:block;font-size:11px;line-height:1.1;color:var(--muted);font-weight:550}.logo,.icon{display:grid;place-items:center;border-radius:12px;background:var(--lav);color:var(--violet);width:38px;height:38px;font-weight:800;flex:none}.logo{background:var(--violet);color:white;font-size:22px}.nav-label{font-size:11px;color:var(--muted);margin:0 10px 8px;letter-spacing:.12em}nav{display:grid;gap:5px}nav button{display:flex;align-items:center;text-align:left;gap:11px;padding:10px 12px;border-radius:10px;color:#51566d;background:transparent}nav button:hover,nav button[aria-current=page]{background:var(--lav);color:#4535b1}nav button[aria-current=page]{font-weight:750}nav i{font-style:normal;font-size:16px;width:19px;text-align:center}nav b{margin-left:auto;background:white;border-radius:6px;padding:0 6px;font-size:11px}.aside-note{margin-top:auto;padding:12px;border-radius:12px;background:#f6f5fc;color:var(--muted);font-size:12px}.aside-note strong{display:block;color:#4d3bb5}.workspace{min-width:0}.top{height:69px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 29px}.top strong{font-size:16px}.top-right,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tag{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;white-space:nowrap}.tag.purple{background:var(--lav);color:#5040b7}.tag.green{background:var(--mint);color:var(--green)}.tag.gold{background:var(--sand);color:var(--gold)}.tag.gray{background:#eff0f5;color:#555a70}.primary,.secondary,.ghost{padding:8px 13px;border-radius:9px;font-weight:750}.primary{background:var(--violet);color:#fff}.primary:hover{background:#4233b0}.secondary{background:#f1effa;color:#4939ad}.secondary:hover,.ghost:hover{background:#e9e5fa}.ghost{background:white;color:#454862;border:1px solid #e2e3ec}.content{max-width:1370px;margin:auto;padding:23px 29px 48px}.intro{display:flex;align-items:center;gap:14px;padding:17px 20px;margin-bottom:19px;border-radius:15px;background:#242044;color:white;position:relative;overflow:hidden}.intro:after{content:"";position:absolute;right:7%;width:156px;height:156px;border:1px solid #a999f449;border-radius:30px;transform:rotate(30deg);box-shadow:0 0 0 15px #a999f415,0 0 0 31px #a999f410;pointer-events:none}.intro .icon{background:#51478f;color:#fff}.intro h1{font-size:18px;margin:0}.intro p{margin:2px 0 0;color:#e1dcf5}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,.46fr);gap:17px;align-items:start}.stack{display:grid;gap:16px;min-width:0}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px 19px;min-width:0}.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.head h2,.head h3{margin:0;font-size:15px}.title{margin:0;font-size:24px;line-height:1.25}.muted{color:var(--muted)}.small{font-size:12px}.section{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}.eyebrow{color:#5544be;font-weight:800;font-size:11px;letter-spacing:.1em;margin:0 0 6px}.decision{border-color:#dcd5fe}.decision p{margin:6px 0 12px}.facts{display:grid;gap:6px;margin:10px 0 15px}.fact{display:grid;grid-template-columns:55px 1fr;gap:7px}.fact b{color:#464963}.stage-list{display:grid;gap:6px;padding:0;margin:8px 0 0;list-style:none}.stage{display:grid;grid-template-columns:27px 1fr auto;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid #f0f1f5}.stage:last-child{border-bottom:0}.dot{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f0f1f6;color:#64697d;font-size:11px;font-weight:800}.stage.active .dot{background:var(--lav);color:var(--violet)}.stage.done .dot{background:var(--mint);color:var(--green)}.stage strong{display:block;font-size:13px}.stage small{color:var(--muted);font-size:11px}.feed{list-style:none;padding:0;margin:0;display:grid;gap:13px}.feed li,.role{display:flex;align-items:flex-start;gap:9px}.feed .icon,.role .icon{width:30px;height:30px;border-radius:9px}.feed p,.role p{margin:0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.feed strong,.role strong{font-size:12px}.feed time{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}.role{padding:9px 0;border-bottom:1px solid #f0f1f5;align-items:center}.role:last-child{border-bottom:0}.role .tag{margin-left:auto}.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-link{width:100%;text-align:left;background:#faf9ff;color:var(--ink);padding:12px;border:1px solid var(--line);border-radius:10px;display:flex;gap:10px;align-items:center}.project-link span:last-child{margin-left:auto}.project-link:hover{background:var(--lav)}.project-link strong{display:block}.details{margin:9px 0 0;padding:9px 11px;background:#f7f7fc;border-radius:8px;font-size:12px}.details summary{cursor:pointer;font-weight:750}.details p{margin:6px 0}.art{background:linear-gradient(145deg,#ebe9ff,#e4f5ff);border:1px solid #e1ddfb;border-radius:12px;min-height:125px;display:grid;place-items:center;color:#484282;margin:8px 0 12px;text-align:center}.art b{font-size:37px;line-height:1.2}.art svg{display:block;width:100%;max-width:440px;height:auto}dialog{width:min(510px,calc(100% - 28px));border:1px solid var(--line);border-radius:16px;padding:21px;color:var(--ink);box-shadow:0 20px 80px #1b143a55}dialog::backdrop{background:#1c183e66}dialog h2{margin:0}label{display:block;font-weight:700;margin:8px 0 11px}input,textarea{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid #dcddec;border-radius:8px;background:#fafaff}textarea{min-height:80px;resize:vertical}.toast{position:fixed;right:25px;bottom:22px;z-index:2;background:#252044;color:white;padding:10px 15px;border-radius:10px;box-shadow:0 8px 18px #20203035}.empty{padding:12px 0;color:var(--muted)}@media(max-width:1020px){.shell{grid-template-columns:171px minmax(0,1fr)}.content,.top{padding-left:17px;padding-right:17px}.grid{grid-template-columns:minmax(0,1fr) minmax(220px,.49fr)}.card{padding:14px}}@media(max-width:770px){.shell{display:block}aside{position:static;height:auto;padding:9px 13px;border:0;border-bottom:1px solid var(--line)}.brand,.aside-note,.nav-label{display:none}nav{display:flex;overflow:auto;gap:3px}nav button{padding:6px 9px;white-space:nowrap}nav i{display:none}.top{height:54px}.content{padding-top:13px}.grid,.project-list{grid-template-columns:1fr}.intro{padding:12px}.intro:after{right:-75px}.decision .title{font-size:20px}}@media(max-width:400px){.top .tag{display:none}}
+:root{--violet:#5142bc;--bg:#f3f5fa;--ink:#1c2439;--line:#e2e7f1}.shell{min-height:calc(100vh - 34px)}aside{height:calc(100vh - 34px);top:34px;background:#f9faff}.winbar{height:34px;background:#22233d;color:#eef0ff;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-size:11px;letter-spacing:.045em}.winbar span:last-child{color:#d2d5f3;letter-spacing:.22em}.top{height:58px}.content{max-width:1520px}.project-head{color:white;background:radial-gradient(ellipse at 90% -75%,#a798ff 0%,transparent 65%),linear-gradient(112deg,#232544,#403481);padding:22px 25px;border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}.project-head h1{margin:3px 0;font-size:29px;line-height:1.25}.project-head p{margin:5px 0;color:#efebff}.project-head .eyebrow{color:#cfc5ff}.project-head .ghost{background:#ffffff14;color:#fff;border-color:#ffffff56}.project-head .ghost:hover{background:#ffffff2a}.meta{display:flex;gap:13px;flex-wrap:wrap;margin-top:13px;font-size:12px;color:#eeeaff}.meta span{background:#ffffff13;border:1px solid #ffffff26;padding:3px 8px;border-radius:7px}.approval{margin-top:14px}.approval .title{font-size:16px}.approval .facts{grid-template-columns:1.6fr 1fr 1fr;gap:15px;margin:7px 0 13px}.approval .fact{display:block}.approval .fact b{display:block;font-size:12px}.flow-scroll{overflow:auto;padding:6px 0 3px}.flow-grid{min-width:795px;display:grid;grid-template-columns:minmax(100px,1fr) 25px minmax(100px,1fr) 25px minmax(180px,1.7fr) 25px minmax(100px,1fr) 25px minmax(100px,1fr);grid-template-rows:auto 24px auto;gap:3px;align-items:stretch}.flow-node{border:1px solid var(--line);border-radius:12px;background:#f8f9fc;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9px 5px;gap:4px;min-width:0}.flow-node.active{background:#f1eeff;border-color:#a89af4}.flow-node.complete{background:#f3fbf7;border-color:#cde9de}.flow-node>strong{font-size:12px}.avatar-row{display:flex;justify-content:center;gap:3px;width:100%}.avatar-cell{flex:1;min-width:0;display:grid;justify-items:center;gap:2px}.avatar-cell small{font-size:10px;color:#51566d;white-space:nowrap}.bot{width:32px;height:32px;flex:none;display:block;border-radius:10px}.flow-arrow{color:#6c63a4;font-size:22px;text-align:center;align-self:center;font-weight:750;line-height:1}.flow-note{font-size:11px;color:var(--muted)}.status-key{display:flex;flex-wrap:wrap;gap:5px}.log-table{border-collapse:collapse;width:100%;text-align:left;font-size:12px}.log-table th,.log-table td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}.log-table th{color:#606681;background:#f6f7fc;font-weight:700;white-space:nowrap}.log-table td:first-child{white-space:nowrap;color:var(--muted)}.log-table td:last-child{overflow-wrap:anywhere}.agent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:13px}.agent-card h3{margin:0;font-size:15px}.agent-card p{margin:4px 0 9px}.agent-card code{font-size:11px;color:#453997;overflow-wrap:anywhere}.agent-card .head{justify-content:flex-start}.agent-card .head .tag{margin-left:auto}.agent-card .ghost{margin-top:10px}.agent-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.agent-info div{background:#f6f7fc;border-radius:9px;padding:10px}.agent-info strong{display:block}.agent-info code{overflow-wrap:anywhere;color:#4d4299}.prompt{min-height:145px}.version-current{margin:0 0 13px}.version-row{display:grid;grid-template-columns:65px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.version-row strong,.version-row small{display:block}.version-row small{color:var(--muted)}.selected-version{padding:10px;border-radius:8px;background:var(--lav);margin-top:8px}.project-link>span:last-child{margin-left:auto}.log-wrap{overflow:auto}.log-table{min-width:560px}@media(max-width:770px){aside{height:auto}.approval .facts{grid-template-columns:1fr}.project-head{grid-template-columns:1fr}.project-head h1{font-size:23px}.winbar{height:29px}.flow-scroll{margin-right:-8px}.agent-info{grid-template-columns:1fr}}
+button.flow-node{color:var(--ink);font:inherit}.flow-node:hover{border-color:#9e90eb;background:#f1eeff}.flow-node.selected{outline:2px solid #7562d8;outline-offset:-2px}.flow-node.failed{background:#fff4ef;border-color:#efb4a5}.tag.red{background:#ffece6;color:#973d2b}.stage-detail{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;scroll-margin-top:12px}.stage-detail .head{margin-bottom:8px}.detail-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:9px 0}.detail-controls label{margin:0;font-size:12px}.detail-controls select{font:inherit;color:var(--ink);background:white;border:1px solid var(--line);border-radius:8px;padding:5px 8px}.detail-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}.detail-tabs button{padding:7px 12px;background:transparent;color:var(--muted);border-bottom:2px solid transparent}.detail-tabs button[aria-pressed=true]{color:var(--violet);border-color:var(--violet);font-weight:750}.artifact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.artifact-card{background:#f8f9fd;border:1px solid var(--line);padding:12px;border-radius:10px;min-width:0}.artifact-card h4{margin:0 0 4px}.artifact-card p{margin:4px 0 8px;font-size:12px;color:var(--muted)}.artifact-card .art{min-height:80px;margin-top:3px}.asset-sheet{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.asset-item{padding:6px;min-width:70px;text-align:center;background:repeating-conic-gradient(#e9eaf0 0% 25%,white 0% 50%) 50%/14px 14px;border:1px solid var(--line);border-radius:8px}.asset-item svg{display:block;margin:auto;width:42px;height:42px}.asset-item small{background:#ffffffee;padding:1px 3px;border-radius:3px}.prompt-block{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f7fc;color:#2b3150;font:12px/1.65 Consolas,"Microsoft YaHei",monospace;padding:12px;border-radius:9px;margin:8px 0}.failure{border:1px solid #f0c4b8;background:#fff7f3;border-radius:10px;padding:12px;margin:8px 0 12px}.failure p{margin:3px 0 9px}.run-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding:7px 0}.run-row strong{margin-right:auto}.preview-dialog{width:min(760px,calc(100% - 24px))}.preview-dialog .art svg{max-width:680px}.preview-dialog a{color:var(--violet)}
+.resource-browser h4{margin:0}.resource-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.resource-tools label{font-size:12px;margin:0}.resource-tools input,.resource-tools select{font:inherit;display:block;padding:7px 9px;margin-top:4px;border:1px solid #dcddec;border-radius:8px;color:var(--ink);background:#fafaff}.resource-tools input{min-width:230px}.resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.resource-group{padding:10px 0 6px;color:#494267}.resource-tile{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);border-radius:10px;background:white;padding:0;overflow:hidden;color:var(--ink);min-width:0}.resource-tile:hover{border-color:#9585e8}.resource-thumb,.resource-large{display:grid;place-items:center;width:100%;min-height:100px;background:#f1effa;padding:8px}.checker{background:repeating-conic-gradient(#e8e9ef 0% 25%,#fff 0% 50%) 50%/16px 16px}.resource-thumb svg{height:92px;max-width:100%;width:auto}.resource-tile:has(.checker) .resource-thumb svg{height:56px}.resource-caption{display:grid;justify-items:start;gap:3px;padding:8px 10px;width:100%;overflow-wrap:anywhere}.resource-caption small,.sound-row small{font-size:11px;color:var(--muted);display:block}.resource-doc{font-size:30px;color:var(--violet)}.resource-large{border-radius:10px}.resource-large svg{height:min(400px,57vh);max-width:100%;width:auto}.resource-large.checker svg{height:min(240px,40vh)}.resource-empty{padding:14px;background:#f8f7fc;border-radius:8px}.sound-list{display:grid}.sound-row{display:grid;grid-template-columns:100px minmax(115px,.9fr) minmax(145px,1.3fr) minmax(80px,.55fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.sound-play{text-align:left}.resource-pages{margin-top:10px}@media(max-width:650px){.sound-row{grid-template-columns:95px 1fr auto}.sound-row>div:nth-child(3){grid-column:2}.sound-row>div:nth-child(4){grid-column:1;grid-row:2}.resource-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
+
+.live-meta{overflow-wrap:anywhere}.live-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}.live-step{padding:10px;border:1px solid var(--line);border-radius:10px;background:#f8f9fc;text-align:center}.live-step.active{background:var(--lav);border-color:#afa2ed}.live-step strong{display:block}.live-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.live-links a{color:var(--violet)}.live-log{max-height:280px;overflow:auto}.live-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f7fc;padding:12px;border-radius:8px;max-height:370px;overflow:auto}.live-player{max-width:min(430px,100%);max-height:440px;background:#202337;border-radius:9px}.live-edit{width:min(760px,95vw);max-height:90vh}.live-edit textarea{min-height:135px}.live-error{color:#983d32}.live-nav{margin-top:12px}.live-sub{margin:6px 0}.live-settings{max-width:680px}@media(max-width:760px){.live-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.config-shell{height:calc(100vh - 116px);min-height:640px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff}.config-shell iframe{display:block;width:100%;height:100%;border:0}.config-open{margin-bottom:10px;display:flex;justify-content:flex-end}.config-open a{text-decoration:none}@media(max-width:770px){.config-shell{height:calc(100vh - 82px);min-height:620px}.config-open{display:none}}
+.task-banner{display:flex;align-items:flex-start;gap:12px;padding:14px 15px;border-radius:11px;margin:10px 0 12px;background:#f3f1ff;border:1px solid #d9d2ff}.task-banner.failed{background:#fff3ef;border-color:#efc1b5}.task-banner.waiting{background:#fff8e9;border-color:#ecd7a9}.task-banner.passed{background:#eef9f4;border-color:#cce8dc}.task-banner.queued{background:#f5f6fa;border-color:#e1e4ed}.task-indicator{width:12px;height:12px;border-radius:50%;margin-top:6px;background:#7561db;flex:none}.task-banner.failed .task-indicator{background:#c34f38}.task-banner.waiting .task-indicator{background:#c7881b}.task-banner.passed .task-indicator{background:#2d8a68}.task-banner.queued .task-indicator{background:#8a8fa2}.task-banner.running .task-indicator{animation:task-pulse 1.35s ease-out infinite}.task-banner h3{margin:0;font-size:16px}.task-banner p{margin:2px 0 0}.next-action{margin:10px 0 0;padding:10px 12px;border-left:3px solid #7561db;background:#f7f6ff;border-radius:0 8px 8px 0}.dev-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.dev-fact{padding:10px;border-radius:9px;background:#f7f7fc;min-width:0}.dev-fact strong{display:block;font-size:11px;color:var(--muted)}.dev-fact span{overflow-wrap:anywhere}.attempt-list{display:grid;gap:8px}.attempt-card{border:1px solid var(--line);border-radius:11px;padding:12px 14px}.attempt-card.current{border-color:#a99bef;background:#fbfaff}.attempt-card .head{margin:0}.attempt-summary{margin:5px 0 0;color:var(--muted);font-size:12px}.attempt-time{color:var(--muted);font-size:12px;margin-left:auto}.attempt-actions{margin-top:9px}.technical-records>summary{cursor:pointer;font-weight:800;list-style-position:inside}.technical-records[open]>summary{margin-bottom:12px}.technical-version{padding:10px 0;border-top:1px solid var(--line)}.technical-version:first-of-type{border-top:0}.technical-version h3{margin:0;font-size:13px}.technical-version pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;background:#f7f7fc;padding:9px;border-radius:7px;font-size:11px}.live-log time{color:var(--muted);font-size:11px}@keyframes task-pulse{0%{box-shadow:0 0 0 0 #7561db66}70%{box-shadow:0 0 0 8px #7561db00}100%{box-shadow:0 0 0 0 #7561db00}}@media(max-width:760px){.dev-facts{grid-template-columns:1fr 1fr}}@media(max-width:480px){.dev-facts{grid-template-columns:1fr}}
+.env-checks{display:grid;gap:7px;margin:13px 0}.env-check{display:grid;grid-template-columns:22px minmax(110px,.35fr) 1fr;gap:7px;padding:8px 10px;border-radius:8px;background:#f7f7fc}.env-check.ok{background:var(--mint)}.env-check.fail{background:#fff2ee}.env-check b{font-size:12px}.env-check span:last-child{font-size:12px;color:var(--muted);overflow-wrap:anywhere}@media(max-width:620px){.env-check{grid-template-columns:22px 1fr}.env-check span:last-child{grid-column:2}}
+.runtime-card{margin-top:auto;padding:12px;border-radius:12px;background:#f6f5fc;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.runtime-card strong,.runtime-card b{display:block;color:#4d3bb5}.runtime-card code{display:block;margin-top:6px;font-size:10px;line-height:1.35;color:#62667b}.runtime-card.running{background:#efecff;border:1px solid #d4ccff}.runtime-card.running b:before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#6a55d7;animation:task-pulse 1.35s ease-out infinite}.proposal-status{display:block;margin:10px 0;padding:10px 12px;border-radius:9px;background:#f5f6fa;color:var(--muted)}.proposal-status.running{background:#efecff;color:#4939ad}.proposal-status.passed{background:var(--mint);color:var(--green)}.proposal-status.failed{background:#fff2ee;color:#983d32}
+.path-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:4px}.path-field input{margin-top:0}.path-field button{white-space:nowrap}@media(max-width:520px){.path-field{grid-template-columns:1fr}.path-field button{justify-self:start}}
+.ui-review-grid{display:grid;grid-template-columns:minmax(220px,430px) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}.ui-review-grid .live-player{width:100%;max-width:430px;max-height:620px;object-fit:contain}.ui-review-copy{display:grid;gap:9px}.ui-review-copy p{margin:0}@media(max-width:760px){.ui-review-grid{grid-template-columns:1fr}}
+.production-progress{margin:12px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fafaff}.production-progress-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:14px}.production-progress-steps.steps-2{grid-template-columns:repeat(2,minmax(0,1fr))}.production-progress-step{position:relative;min-width:0;min-height:76px;display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid transparent;border-radius:11px;background:#f2f3f8;color:var(--muted)}.production-progress-step:not(:last-child):after{content:"";position:absolute;left:calc(100% + 1px);top:50%;width:12px;height:1px;background:#c8c9d5}.production-progress-step.active{background:#efecff;color:#4939ad;border-color:#b9aff1}.production-progress-step.done{background:var(--mint);color:var(--green);border-color:#c8e8da}.production-progress-step.failed{background:#fff0eb;color:#a43f2c;border-color:#f0c2b6}.production-progress-step>span:last-child{min-width:0}.production-progress-step b,.production-progress-step small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.production-progress-step b{font-size:14px}.production-progress-step small{margin-top:3px;font-size:12px}.progress-dot{width:11px;height:11px;border-radius:50%;background:#9499a9;flex:none}.production-progress-step.active .progress-dot{background:#6c58da;animation:task-pulse 1.35s ease-out infinite}.production-progress-step.done .progress-dot{background:#2d8a68}.production-progress-step.failed .progress-dot{background:#c34f38}.activity-facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}.activity-warning{margin:9px 0 0;color:#8a570e;background:#fff5de;padding:8px 10px;border-radius:7px}@media(max-width:760px){.production-progress-steps,.production-progress-steps.steps-2{grid-template-columns:1fr}.production-progress-step:not(:last-child):after{display:none}}
+.render-contract-card{margin:10px 0;padding:12px 14px;border:1px solid #c8e8da;border-radius:11px;background:#f4fbf7}.render-contract-card.failed{border-color:#efc4b9;background:#fff7f3}.render-contract-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.render-contract-head strong{font-size:14px}.render-contract-facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.render-contract-list{margin:8px 0 0;padding-left:20px;color:#4e5570;font-size:12px}.render-contract-list li{margin:3px 0}.render-contract-issues{margin-top:9px;padding:9px 10px;border-radius:8px;background:#fff0eb;color:#993d2b;font-size:12px}.render-contract-issues strong{display:block;margin-bottom:4px}
+.production-gallery{margin-top:12px}.production-gallery summary{cursor:pointer;font-weight:800}.production-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;margin-top:10px;max-height:420px;overflow:auto;padding-right:3px}.production-asset{min-width:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:white;margin:0;padding:0;color:var(--ink);text-align:left}.production-asset:hover{border-color:#8f7fe5}.production-asset.selected{border-color:#6954da;box-shadow:0 0 0 2px #7663df33}.production-asset-image{height:112px;display:grid;place-items:center;padding:7px;background:repeating-conic-gradient(#e8e9ef 0% 25%,#fff 0% 50%) 50%/16px 16px}.production-asset-image img{max-width:100%;max-height:100%;object-fit:contain}.production-asset-caption{display:block;padding:7px 8px;font-size:11px;overflow-wrap:anywhere}.production-asset-caption span{display:block;color:var(--muted)}.asset-repair-workbench{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fafaff}.asset-repair-preview{min-height:260px;display:grid;place-items:center;border-radius:10px;background:repeating-conic-gradient(#e8e9ef 0% 25%,#fff 0% 50%) 50%/18px 18px}.asset-repair-preview img{max-width:100%;max-height:420px;object-fit:contain}.asset-repair-meta{display:flex;align-items:center;gap:8px;margin:9px 0}.asset-repair-meta strong{margin-right:auto}
+.production-status{display:flex;align-items:center;gap:10px;margin:9px 0 12px;padding:10px 12px;border-radius:9px;background:#f3f1ff;color:#4939ad;border:1px solid #d7d0fb}.production-status.done{background:var(--mint);color:var(--green);border-color:#c8e8da}.production-status.failed{background:#fff0eb;color:#a43f2c;border-color:#f0c2b6}.production-status.waiting{background:#f4f5f8;color:var(--muted);border-color:var(--line)}.production-status strong{display:block}.production-status small{display:block}.production-spinner{width:18px;height:18px;flex:none;border:3px solid #d1caf5;border-top-color:#5a48ca;border-radius:50%;animation:production-spin .8s linear infinite}.production-state-icon{width:20px;height:20px;display:grid;place-items:center;flex:none;border-radius:50%;background:currentColor;color:white;font-size:12px}.production-state-icon span{filter:invert(1)}@keyframes production-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.production-spinner{animation:none;border-top-color:#d1caf5;background:#5a48ca}}
+.production-progress-card{padding:13px 15px}.production-progress-card .head{margin-bottom:6px}.production-flow{min-width:1000px;display:grid;grid-template-columns:minmax(112px,1fr) 20px minmax(112px,1fr) 20px minmax(180px,1.35fr) 20px minmax(112px,1fr) 20px minmax(112px,1fr) 20px minmax(112px,1fr);align-items:stretch;gap:0}.production-node{border:1px solid #dde2ed;border-radius:10px;background:#f7f8fc;color:var(--ink);padding:9px 7px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;text-align:center}.production-node:hover{border-color:#9d8ce9;background:#f5f2ff}.production-node.active{background:#f0edff;border-color:#8270df}.production-node.complete{background:#f7fbf9}.production-node.failed{background:#fff4ef;border-color:#e9ad9e}.production-node.selected{background:#f0edff;border-color:#7863dd;box-shadow:0 0 0 2px #7863dd inset}.production-node>strong{font-size:13px}.production-node .tag{margin-top:auto}.production-agents{display:flex;justify-content:center;gap:10px;width:100%}.production-person{display:grid;justify-items:center;gap:2px;min-width:45px}.production-person small{color:#555b72;font-size:10px}.production-avatar{width:32px;height:37px;display:block;object-fit:cover;transform-origin:50% 100%}.production-node.active .production-avatar{animation:agent-working 1.5s ease-in-out infinite}.agent-task-state{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:4px 6px;border-radius:7px;background:#fff;color:#5545bd;font-size:10px;line-height:1.25}.agent-task-dot{width:7px;height:7px;border-radius:50%;background:#6c58da;box-shadow:0 0 0 0 #6c58da55;animation:task-pulse 1.35s ease-out infinite}.production-node.failed .agent-task-dot{background:#c34f38}.production-arrow{display:grid;place-items:center;color:#7565ba;font-size:20px}.production-down,.production-final{grid-column:auto;grid-row:auto}.stage-output-card .production-detail{margin:0;border:0;padding:0}.production-detail{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;min-height:82px}.production-detail h3{margin:0 0 4px;font-size:14px}.production-detail p{margin:4px 0}.production-inputs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.flow-caption{color:var(--muted);font-size:12px}.prd-preview-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:8px 0}.prd-preview-tools label{margin:0;min-width:150px;font-size:12px}.prd-preview-tools select{margin-top:3px}.prd-inline-preview{max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f7fc;color:#2b3150;font:12px/1.7 Consolas,"Microsoft YaHei",monospace;padding:13px;border:1px solid var(--line);border-radius:9px;margin:8px 0}.prd-change-summary{margin:0;color:var(--muted);font-size:12px}@keyframes agent-working{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(2deg)}}@media(prefers-reduced-motion:reduce){.production-node.active .production-avatar,.agent-task-dot{animation:none}}@media(max-width:760px){.production-flow{min-width:940px}.production-node{min-height:108px}.production-agents{gap:6px}}
+.production-state-icon{background:#2d8a68;color:#fff}.production-status.failed .production-state-icon{background:#bd4c36}.production-state-icon span{filter:none}
+.artifact-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.artifact-toolbar strong{margin-right:auto}.ui-tabs{display:flex;flex-direction:column;gap:5px;overflow:auto;padding:9px 7px;background:#f8f9fc;border-right:1px solid var(--line)}.ui-tab{width:100%;white-space:nowrap;padding:8px 9px;border-radius:8px;background:transparent;color:#555a70;text-align:left}.ui-tab:hover{background:#f0eefb}.ui-tab.active{background:var(--lav);color:var(--violet);font-weight:800}.design-canvas{min-height:520px;border:1px solid #dfe3ed;border-radius:12px;background:#eef0f5;display:grid;grid-template-columns:88px minmax(0,1fr);overflow:hidden}.canvas-main{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr)}.canvas-tools{display:flex;align-items:center;gap:7px;padding:8px 10px;background:white;border-bottom:1px solid var(--line)}.canvas-tools span{margin-left:auto;color:var(--muted);font-size:11px}.canvas-tool{width:30px;height:30px;border-radius:7px;background:#f3f4f8;color:#777c90;cursor:default}.canvas-stage{min-height:470px;padding:22px;display:grid;place-items:center;background-image:linear-gradient(#dfe2e9 1px,transparent 1px),linear-gradient(90deg,#dfe2e9 1px,transparent 1px);background-size:20px 20px}.canvas-stage img{max-width:100%;max-height:650px;object-fit:contain;border-radius:8px;box-shadow:0 12px 36px #34394c30;background:#202337}.canvas-empty{color:var(--muted);text-align:center}.agent-split{display:grid;grid-template-columns:minmax(0,3fr) minmax(270px,1fr);gap:16px;align-items:start}.agent-output{min-width:0}.agent-chat{min-width:0;border-left:1px solid var(--line);padding-left:16px;position:sticky;top:78px}.conversation{margin-top:14px;border-top:1px solid var(--line);padding-top:13px}.agent-chat .conversation{margin:0;border:0;padding:0}.conversation-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.conversation-head h4{margin:0}.conversation-log{display:grid;gap:8px;max-height:360px;overflow:auto;padding:8px 2px}.chat-message{max-width:82%;padding:9px 11px;border-radius:10px;background:#f3f4f8;overflow-wrap:anywhere}.chat-message.user{justify-self:end;background:#eeeaff;color:#40359a}.chat-message.agent{justify-self:start}.chat-message small{display:block;margin-top:3px;color:var(--muted);font-size:10px}.chat-attachment{display:block;margin-top:5px;padding:4px 7px;border-radius:6px;background:#ffffff99;color:#5545bd;font-size:11px;overflow-wrap:anywhere}.chat-empty{padding:12px;color:var(--muted);text-align:center;background:#f7f7fc;border-radius:9px}.chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.chat-form label{margin:0}.chat-form textarea{min-height:84px;margin:0}.chat-reference{grid-column:1/-1;display:grid;grid-template-columns:minmax(180px,1fr) 150px auto auto;gap:7px;align-items:end;padding:8px;border-radius:9px;background:#f7f7fc}.chat-reference label{font-size:11px}.chat-reference input,.chat-reference select{margin-top:3px}.chat-reference .ghost{white-space:nowrap}.agent-chat .chat-form,.agent-chat .chat-reference{grid-template-columns:1fr}.agent-chat .chat-form>button{width:100%}.agent-chat .chat-reference .path-field{grid-template-columns:1fr}.agent-chat .chat-reference .ghost{justify-self:start}.project-summary{margin-top:12px}.project-summary summary{cursor:pointer;font-weight:800}@media(max-width:1050px){.agent-split{grid-template-columns:minmax(0,2.25fr) minmax(250px,1fr)}}@media(max-width:850px){.agent-split{grid-template-columns:1fr}.agent-chat{position:static;border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.chat-reference{grid-template-columns:1fr 1fr}.chat-reference .path-field{grid-column:1/-1}}@media(max-width:700px){.design-canvas{min-height:400px;grid-template-columns:74px minmax(0,1fr)}.ui-tabs{padding:7px 5px}.ui-tab{padding:7px 6px;font-size:11px}.canvas-stage{min-height:350px;padding:12px}.chat-form{grid-template-columns:1fr}.chat-message{max-width:94%}}
+.project-head{padding:13px 18px;min-height:118px;align-items:center}.project-head h1{font-size:24px;margin:1px 0}.project-head .eyebrow{margin-bottom:2px}.project-head .meta{margin-top:7px}.production-progress-card{padding:9px 12px}.production-progress-card .head{margin-bottom:3px}.production-flow{grid-template-columns:minmax(106px,1fr) 18px minmax(106px,1fr) 18px minmax(170px,1.3fr) 18px minmax(106px,1fr) 18px minmax(106px,1fr) 18px minmax(106px,1fr)}.production-node{min-height:88px;padding:5px;gap:2px}.production-node>strong{font-size:12px}.production-avatar{width:26px;height:30px}.production-person{min-width:39px;gap:0}.production-person small{font-size:9px}.production-node .tag{padding:2px 7px;font-size:10px}.agent-task-state{padding:2px 5px;font-size:9px}.production-arrow{font-size:17px}.ui-tabs{padding-top:0}.canvas-tools{min-width:0;overflow-x:auto;padding:6px 8px;gap:5px}.canvas-tools>span{margin-left:0;white-space:nowrap}.canvas-docs{display:flex;align-items:center;gap:5px;white-space:nowrap}.canvas-docs:before{content:"";width:1px;height:22px;background:var(--line);margin:0 3px}.canvas-docs .ghost{padding:5px 8px;font-size:11px;white-space:nowrap}.canvas-docs-label{font-size:11px;font-weight:800;color:#555a70}.canvas-tool{width:27px;height:27px;flex:none}@media(max-width:760px){.project-head{min-height:auto}.production-flow{min-width:900px}}
+select{font:inherit;display:block;width:100%;margin-top:4px;padding:8px;border:1px solid #dcddec;border-radius:8px;background:#fafaff;color:var(--ink)}select:focus-visible{outline:3px solid #9385f1;outline-offset:3px}
+.agent-chat{max-height:calc(100vh - 96px);overflow:auto}
+.canvas-tools{position:relative;overflow:visible}.canvas-import{padding:5px 9px;font-size:11px;white-space:nowrap}.canvas-doc-menu{position:relative;flex:none}.canvas-doc-menu>summary{list-style:none;padding:5px 9px;font-size:11px;white-space:nowrap;cursor:pointer}.canvas-doc-menu>summary::-webkit-details-marker{display:none}.canvas-doc-menu>summary:after{content:"⌄";margin-left:6px;color:var(--muted)}.canvas-doc-menu[open]>summary{background:var(--lav);color:var(--violet)}.canvas-doc-popover{position:absolute;z-index:12;top:calc(100% + 7px);left:0;width:260px;display:grid;gap:6px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 36px #25204424}.canvas-doc-popover .ghost{width:100%;text-align:left;padding:7px 9px}.canvas-doc-popover em{font-style:normal;padding:8px}.canvas-doc-menu[open]:after{content:"";position:fixed;inset:0;z-index:-1}@media(max-width:850px){.canvas-tools{overflow-x:auto;overflow-y:visible}.canvas-doc-popover{position:fixed;left:16px;right:16px;top:auto;width:auto;max-height:60vh;overflow:auto}}
+.project-overview{grid-template-columns:minmax(190px,.68fr) minmax(660px,2.8fr) auto;gap:12px;height:118px;min-height:118px;max-height:118px;padding:10px 16px;overflow:hidden}.project-overview-copy{min-width:0}.project-overview-copy h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.project-overview-copy .meta{gap:6px;margin-top:6px}.project-overview-copy .meta span{padding:2px 6px;font-size:10px}.overview-flow{min-width:660px;display:grid;grid-template-columns:minmax(66px,1fr) 10px minmax(66px,1fr) 10px minmax(108px,1.24fr) 10px minmax(66px,1fr) 10px minmax(66px,1fr) 10px minmax(66px,1fr) 10px minmax(66px,1fr);align-items:stretch}.project-overview .production-node{height:86px;min-height:86px;padding:4px 2px;gap:1px;border-color:#ffffff2b;background:#ffffff0e;color:#fff}.project-overview .production-node:hover{border-color:#d9d2ff;background:#ffffff1d}.project-overview .production-node.active{border-color:#c4baff;background:#ffffff1c}.project-overview .production-node.complete{background:#ffffff11}.project-overview .production-node.failed{border-color:#ffb8a8;background:#a8333347}.project-overview .production-node.selected{border-color:#fff;background:#ffffff24;box-shadow:0 0 0 1px #fff inset}.project-overview .production-node>strong{font-size:10px;line-height:1.2}.project-overview .production-agents{gap:2px}.project-overview .production-person{min-width:27px}.project-overview .production-person small{color:#ece9ff;font-size:8px;line-height:1.1}.project-overview .production-avatar{width:22px;height:25px}.project-overview .production-node .tag{padding:1px 5px;font-size:9px;line-height:1.45}.project-overview .agent-task-state{padding:1px 3px;background:#ffffffed;font-size:8px;white-space:nowrap;overflow:hidden}.project-overview .agent-task-state>span:last-child{overflow:hidden;text-overflow:ellipsis}.project-overview .agent-task-dot{width:5px;height:5px}.project-overview .production-arrow{color:#d9d3ff;font-size:14px}.project-overview-action{justify-self:end}.project-overview-action .ghost{padding:8px 10px;white-space:nowrap}@media(max-width:1180px){.project-overview{grid-template-columns:minmax(175px,210px) minmax(0,1fr) auto}.overview-flow{overflow-x:auto}}@media(max-width:850px){.project-overview{height:auto;max-height:none;grid-template-columns:minmax(0,1fr) auto;overflow:visible}.overview-flow{grid-column:1/-1;min-width:720px}.project-overview{overflow-x:auto}}
+.production-avatar{padding:4px;border-radius:8px;background:#ffffff18;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}.production-node:not(.project-overview .production-node) .production-avatar{background:#e9e6ff;color:#5545bd}.chat-form{display:block}.chat-composer{margin-top:8px;border:1px solid #d9ddea;border-radius:14px;background:#fff;box-shadow:0 4px 16px #28304b0a;overflow:hidden}.chat-composer:focus-within{border-color:#8d7ce4;box-shadow:0 0 0 3px #7863dd18}.chat-composer textarea{width:100%;min-height:104px;margin:0;padding:12px 13px 4px;border:0;border-radius:0;background:transparent;resize:vertical}.chat-composer textarea:focus-visible{outline:0}.chat-composer-footer{display:flex;align-items:center;gap:6px;min-width:0;padding:7px 8px}.chat-tool,.chat-send{width:32px;height:32px;display:grid;place-items:center;flex:none;padding:0;border-radius:9px}.chat-tool{background:#f3f4f8;color:#565d75}.chat-tool:hover{background:#e9e6fa;color:#4d3db6}.chat-tool svg,.chat-send svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.chat-reference-input{min-width:0;flex:1;width:auto;margin:0;padding:5px 3px;border:0;background:transparent;color:#666c83;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.chat-reference-input:focus-visible{outline:0}.chat-reference-mode{width:auto;max-width:112px;margin:0;padding:5px 22px 5px 7px;border:0;background-color:#f3f4f8;font-size:10px}.chat-send{margin-left:auto;background:var(--violet);color:#fff}.chat-send:hover{background:#4233b0}.chat-send:disabled{opacity:.55}.chat-upload-hint{font-size:10px;color:var(--muted);white-space:nowrap}.conversation-log{min-height:76px}.chat-empty{display:grid;place-items:center;min-height:76px}.agent-chat .chat-form>button{width:auto}@media(max-width:1050px){.chat-reference-mode{max-width:96px}.chat-upload-hint{display:none}}@media(max-width:850px){.chat-reference-mode{max-width:150px}.chat-upload-hint{display:inline}}@media(max-width:480px){.chat-reference-mode{max-width:104px}.chat-upload-hint{display:none}}
+.chat-message.optimistic{animation:chat-arrive .2s ease-out}.chat-message.chat-loading{max-width:92%;border:1px solid #e3e1f2;background:#faf9ff}.chat-agent-line{display:flex;align-items:center;gap:7px;margin-bottom:5px}.chat-agent-avatar{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:var(--lav);color:var(--violet)}.chat-agent-avatar svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.chat-thinking{color:#555b72;font-size:12px}.typing-dots{display:inline-flex;align-items:center;gap:4px;margin-left:4px}.typing-dots i{width:5px;height:5px;border-radius:50%;background:#7764d8;animation:chat-dot 1.2s infinite ease-in-out}.typing-dots i:nth-child(2){animation-delay:.15s}.typing-dots i:nth-child(3){animation-delay:.3s}.chat-message.chat-failed{border:1px solid #efc3b8;background:#fff5f1;color:#8f3828}.chat-message.chat-failed .chat-agent-avatar{background:#ffe5de;color:#a13f2d}.chat-composer.is-processing{background:#fafaff}.chat-composer.is-processing textarea{color:#777c90}@keyframes chat-dot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-3px);opacity:1}}@keyframes chat-arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.typing-dots i,.chat-message.optimistic{animation:none}}
+.chat-repair-method{max-width:118px}.chat-repair-badge{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:99px;background:#fff1d8;color:#87520b;font-size:9px;font-weight:750;vertical-align:2px}
+.prd-empty{min-height:360px;display:grid;place-content:center;justify-items:center;text-align:center;padding:28px;border:1px dashed #d7d3ed;border-radius:12px;background:#faf9ff}.prd-empty h3{margin:0 0 5px}.prd-empty p{margin:0 0 14px;color:var(--muted)}.project-info-strip{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:15px}.project-info-strip span{padding:4px 9px;border-radius:99px;background:#efecff;color:#4c3db5;font-size:11px;font-weight:750}
+#create-form select{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid #dcddec;border-radius:8px;background:#fafaff;font:inherit;color:var(--ink)}
+.project-overview .agent-task-state{width:auto;min-height:9px;padding:2px;background:transparent;overflow:visible}.project-overview .agent-task-state>span:last-child{display:none}.project-overview .agent-task-dot{width:6px;height:6px}
+.canvas-stage{position:relative}.ui-making{width:min(310px,82%);display:grid;justify-items:center;gap:10px;color:#4f5270;text-align:center}.ui-making-frame{position:relative;width:210px;height:330px;padding:16px 13px;border:1px solid #d8d4f2;border-radius:18px;background:linear-gradient(160deg,#fff,#f5f3ff);box-shadow:0 18px 44px #40357f24;overflow:hidden;animation:making-float 2.8s ease-in-out infinite}.ui-making-scan{position:absolute;z-index:3;top:-45%;left:-30%;width:160%;height:32%;background:linear-gradient(180deg,transparent,#8e7ce538,transparent);transform:rotate(-9deg);animation:making-scan 2.2s ease-in-out infinite}.ui-wire-top,.ui-wire-title,.ui-wire-hero,.ui-wire-card,.ui-wire-button{position:relative;overflow:hidden;background:#e8e5f7;border-radius:7px}.ui-wire-top{width:42%;height:9px;margin:auto}.ui-wire-title{width:72%;height:16px;margin:14px auto 10px;background:#d9d4f4}.ui-wire-hero{height:126px;border-radius:12px;background:linear-gradient(145deg,#dfdcf3,#e9f1fb)}.ui-wire-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.ui-wire-card{height:51px}.ui-wire-button{width:66%;height:24px;margin:12px auto 0;background:#cfc7f4}.ui-making-frame :is(.ui-wire-title,.ui-wire-hero,.ui-wire-card,.ui-wire-button):after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(90deg,transparent,#ffffffb5,transparent);animation:making-shimmer 1.7s infinite}.ui-making-agent{position:absolute;z-index:4;right:10px;bottom:9px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#5c49ca;color:#fff;box-shadow:0 7px 18px #4d3eb34d;animation:making-agent 1.6s ease-in-out infinite}.ui-making-agent svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ui-making-copy strong{display:block;color:#373450;font-size:14px}.ui-making-copy span{display:block;margin-top:2px;color:var(--muted);font-size:11px}.ui-making-progress{display:flex;gap:5px}.ui-making-progress i{width:6px;height:6px;border-radius:50%;background:#725ed8;animation:chat-dot 1.2s ease-in-out infinite}.ui-making-progress i:nth-child(2){animation-delay:.15s}.ui-making-progress i:nth-child(3){animation-delay:.3s}.canvas-making-badge{position:absolute;z-index:6;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;max-width:calc(100% - 24px);padding:6px 11px;border:1px solid #d9d2fa;border-radius:99px;background:#fffffff2;color:#5142bc;box-shadow:0 7px 22px #34306a20;font-size:11px;white-space:nowrap}.canvas-making-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#725ed8;animation:task-pulse 1.35s ease-out infinite}@keyframes making-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes making-scan{0%{top:-45%;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:115%;opacity:0}}@keyframes making-shimmer{100%{transform:translateX(110%)}}@keyframes making-agent{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(3deg)}}@media(prefers-reduced-motion:reduce){.ui-making-frame,.ui-making-scan,.ui-making-frame :is(.ui-wire-title,.ui-wire-hero,.ui-wire-card,.ui-wire-button):after,.ui-making-agent,.ui-making-progress i,.canvas-making-badge:before{animation:none}}
+.asset-canvas{min-height:540px;display:grid;grid-template-columns:168px minmax(0,1fr);border:1px solid #dfe3ed;border-radius:12px;background:#eef0f5;overflow:hidden}.asset-canvas-list{max-height:620px;overflow:auto;padding:8px;background:#f8f9fc;border-right:1px solid var(--line)}.asset-canvas-list-head{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 3px 8px;font-size:11px;color:var(--muted)}.asset-canvas-list-head strong{color:#383d55;font-size:12px}.asset-canvas-thumb{width:100%;display:grid;grid-template-columns:1fr;gap:5px;margin-bottom:7px;padding:6px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);text-align:center}.asset-canvas-thumb:hover{background:#f0eefb}.asset-canvas-thumb.selected{border-color:#8c7ae4;background:#efecff;box-shadow:0 0 0 1px #8c7ae422}.asset-canvas-thumb-image{width:100%;height:76px;display:grid;place-items:center;border-radius:7px;background:repeating-conic-gradient(#e4e6ed 0% 25%,#fff 0% 50%) 50%/12px 12px;overflow:hidden}.asset-canvas-thumb-image img{max-width:94%;max-height:94%;object-fit:contain}.asset-canvas-thumb-copy{min-width:0}.asset-canvas-thumb-copy strong,.asset-canvas-thumb-copy small{display:block}.asset-canvas-thumb-copy strong{font-size:10px;line-height:1.35;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.asset-canvas-thumb-copy small{margin-top:2px;color:var(--muted);font-size:9px}.asset-canvas-main{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr)}.asset-canvas-toolbar{min-width:0;display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fff;border-bottom:1px solid var(--line)}.asset-canvas-toolbar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.asset-canvas-toolbar span{color:var(--muted);font-size:10px;white-space:nowrap}.asset-canvas-toolbar .asset-canvas-tip{margin-left:auto}.asset-canvas-controls{display:flex;align-items:center;gap:4px;padding-left:4px}.asset-canvas-controls button{height:27px;min-width:27px;padding:3px 7px;border:1px solid #dfe1e9;border-radius:7px;background:#f8f8fc;color:#454a61;font-weight:800}.asset-canvas-controls button:hover{background:var(--lav);border-color:#cfc7f4;color:var(--violet)}.asset-canvas-controls .asset-fit{font-size:10px;font-weight:700}.asset-canvas-controls .asset-zoom-label{min-width:43px;text-align:center;color:#484d65;font-size:10px}.asset-canvas-stage{position:relative;min-height:490px;display:grid;place-items:center;padding:40px;background-color:#eef0f5;background-image:linear-gradient(#dfe2e9 1px,transparent 1px),linear-gradient(90deg,#dfe2e9 1px,transparent 1px);background-size:20px 20px}.asset-canvas-preview{width:min(620px,90%);height:410px;display:grid;place-items:center;border:1px solid #d7dbe5;border-radius:12px;background:repeating-conic-gradient(#e5e7ee 0% 25%,#fff 0% 50%) 50%/18px 18px;box-shadow:0 16px 42px #363b5030;overflow:hidden;cursor:grab;touch-action:none;user-select:none}.asset-canvas-preview.is-dragging{cursor:grabbing}.asset-canvas-preview img{max-width:88%;max-height:88%;object-fit:contain;filter:drop-shadow(0 8px 12px #3135442b);transform-origin:center center;transition:transform .12s ease;pointer-events:none}.asset-canvas-preview.is-dragging img{transition:none}.asset-canvas-meta{position:absolute;left:14px;right:14px;bottom:12px;display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:9px;background:#fffffff0;box-shadow:0 6px 18px #34394c1c}.asset-canvas-meta strong{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.asset-canvas-making{display:grid;justify-items:center;gap:11px;text-align:center;color:#535871}.asset-making-orbit{position:relative;width:180px;height:180px;border:1px dashed #9588dd;border-radius:50%;animation:asset-orbit 8s linear infinite}.asset-making-orbit:before,.asset-making-orbit:after{content:"";position:absolute;width:58px;height:58px;border-radius:15px;background:linear-gradient(145deg,#d9d3fb,#eef2ff);box-shadow:0 10px 25px #4d438d25}.asset-making-orbit:before{top:12px;left:13px}.asset-making-orbit:after{right:8px;bottom:22px}.asset-making-core{position:absolute;inset:48px;display:grid;place-items:center;border-radius:20px;background:#5b49c8;color:#fff;box-shadow:0 12px 28px #4e3eb647;animation:making-agent 1.6s ease-in-out infinite}.asset-making-core svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.asset-canvas-making strong{display:block;color:#3c3859;font-size:15px}.asset-canvas-making span{font-size:11px}.asset-canvas-empty{display:grid;justify-items:center;gap:8px;color:var(--muted)}@keyframes asset-orbit{to{transform:rotate(360deg)}}@media(max-width:700px){.asset-canvas{grid-template-columns:112px minmax(0,1fr)}.asset-canvas-thumb-image{height:62px}.asset-canvas-toolbar{flex-wrap:wrap}.asset-canvas-toolbar .asset-canvas-tip{display:none}.asset-canvas-stage{padding:22px 12px}.asset-canvas-preview{height:340px}}@media(prefers-reduced-motion:reduce){.asset-making-orbit,.asset-making-core{animation:none}}
+.development-canvas{min-height:540px;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;border:1px solid #dfe3ed;border-radius:12px;background:#eef0f5}.development-canvas-toolbar{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 11px;background:#fff;border-bottom:1px solid var(--line)}.development-canvas-toolbar>strong{font-size:13px}.development-canvas-toolbar>span{color:var(--muted);font-size:11px}.development-canvas-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-left:auto}.development-canvas-actions .ghost,.development-canvas-actions .primary{padding:6px 9px;font-size:11px}.development-canvas-stage{min-height:490px;display:grid;place-items:center;padding:34px;background-color:#eef0f5;background-image:linear-gradient(#dfe2e9 1px,transparent 1px),linear-gradient(90deg,#dfe2e9 1px,transparent 1px);background-size:20px 20px}.development-build-state{width:min(560px,92%);display:grid;justify-items:center;gap:10px;padding:28px 30px;border:1px solid #d8d5ee;border-radius:18px;background:#fffffff2;box-shadow:0 18px 48px #353a5024;text-align:center}.development-build-icon{width:66px;height:66px;display:grid;place-items:center;border-radius:20px;background:#5b49c8;color:#fff;box-shadow:0 12px 28px #4e3eb647}.development-build-icon .production-avatar{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.development-build-state.running .development-build-icon{animation:development-build-float 1.6s ease-in-out infinite}.development-build-state.complete .development-build-icon{background:#2d8a68;box-shadow:0 12px 28px #2d8a6840}.development-build-state.failed .development-build-icon{background:#bd5a43;box-shadow:0 12px 28px #bd5a433b}.development-build-badge{display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;background:#f0edff;color:#5545bd;font-size:11px;font-weight:750}.development-build-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#725ed8}.development-build-state.running .development-build-badge:before{animation:task-pulse 1.35s ease-out infinite}.development-build-state.complete .development-build-badge{background:#e6f6ef;color:#207357}.development-build-state.complete .development-build-badge:before{background:#2d8a68}.development-build-state.failed .development-build-badge{background:#fff0eb;color:#9b402e}.development-build-state.failed .development-build-badge:before{background:#bd5a43}.development-build-state h4{margin:0;font-size:19px;color:#34364d}.development-build-state p{max-width:440px;margin:0;color:var(--muted);font-size:12px}.development-progress{width:min(390px,90%);height:7px;overflow:hidden;border-radius:99px;background:#e5e2f3}.development-progress span{display:block;width:38%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6652ce,#9c8cf0);animation:development-progress 1.7s ease-in-out infinite}.development-build-steps{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:4px}.development-build-step{padding:7px 5px;border:1px solid #e1e3eb;border-radius:8px;background:#f7f8fb;color:#777c8d;font-size:10px}.development-build-step.done{background:#edf8f3;border-color:#d3ebdf;color:#24775b}.development-build-step.active{background:#efecff;border-color:#cfc6fa;color:#5443bc;font-weight:750}.development-build-log{width:100%;display:grid;gap:6px;margin-top:3px;padding:10px 12px;border-radius:10px;background:#292b42;color:#e9eafd;text-align:left;font:10px/1.55 Consolas,monospace}.development-build-log span{position:relative;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.development-build-log span:before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;border-radius:50%;background:#8c79ec;vertical-align:1px}.development-build-state.running .development-build-log span:last-child{animation:development-log-pulse 1.15s ease-in-out infinite}.development-complete-meta{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:2px}.development-complete-meta span{padding:5px 8px;border-radius:7px;background:#f1f7f4;color:#33765f;font-size:10px}@keyframes development-build-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes development-progress{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}@keyframes development-log-pulse{0%,100%{opacity:.45}50%{opacity:1}}@media(max-width:700px){.development-canvas-toolbar{align-items:flex-start;flex-wrap:wrap}.development-canvas-actions{width:100%;justify-content:flex-start;margin-left:0}.development-canvas-stage{min-height:400px;padding:20px 12px}.development-build-state{width:96%;padding:23px 16px}.development-build-steps{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){.development-build-state.running .development-build-icon,.development-build-state.running .development-build-badge:before,.development-progress span,.development-build-state.running .development-build-log span:last-child{animation:none}}
+.asset-overview-card{width:100%;display:grid;grid-template-columns:180px minmax(0,1fr) auto;align-items:center;gap:16px;margin:0 0 14px;padding:12px;border:1px solid #d9d3fb;border-radius:14px;background:linear-gradient(135deg,#f7f5ff,#fff);color:var(--ink);text-align:left}.asset-overview-card:hover{border-color:#8f7fe5;box-shadow:0 8px 24px #5146a51a}.asset-overview-card img{width:180px;height:104px;object-fit:cover;object-position:top;border-radius:9px;border:1px solid #e1e3ec;background:#fff}.asset-overview-card strong,.asset-overview-card span{display:block}.asset-overview-card strong{font-size:15px}.asset-overview-card span{margin-top:5px;color:var(--muted);font-size:11px}.asset-overview-card b{padding:8px 11px;border-radius:9px;background:#5a47c8;color:#fff;font-size:11px}@media(max-width:650px){.asset-overview-card{grid-template-columns:110px 1fr}.asset-overview-card img{width:110px;height:76px}.asset-overview-card b{display:none}}
+.nine-slice-preview-card{background:linear-gradient(135deg,#f1fbf6,#fff);border-color:#bfe3d2}.nine-slice-preview-card img{object-fit:contain;background:repeating-conic-gradient(#e8e9ef 0% 25%,#fff 0% 50%) 50%/14px 14px}
+.audio-output{margin-top:14px;padding:14px;border:1px solid #dfe3ed;border-radius:14px;background:#fff}.audio-output-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.audio-output-head h4{margin:0;font-size:14px}.audio-output-head span{color:var(--muted);font-size:11px}.audio-output-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:9px}.audio-output-item{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:10px;padding:10px 11px;border:1px solid #e5e7ef;border-radius:10px;background:#f9faff}.audio-output-item strong,.audio-output-item small{display:block}.audio-output-item small{margin-top:2px;color:var(--muted);font-size:10px;overflow-wrap:anywhere}.audio-output-item audio{width:150px;height:32px}.audio-output-empty{padding:18px;border-radius:10px;background:#f5f6fa;color:var(--muted);text-align:center;font-size:12px}@media(max-width:650px){.audio-output-item{grid-template-columns:1fr}.audio-output-item audio{width:100%}}
+.danger{padding:8px 13px;border:1px solid #f0b5aa;border-radius:9px;background:#fff2ef;color:#9b3425;font-weight:750}.danger:hover{background:#ffe4de}.project-overview-action{display:grid;gap:6px}.project-overview-action .danger,.project-overview-action .ghost{width:100%;padding:7px 9px;white-space:nowrap}.chat-loading-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}.chat-cancel{padding:3px 8px;border:1px solid #efb6aa;border-radius:7px;background:#fff;color:#9b3c2c;font-size:10px;font-weight:750}.chat-cancel:hover{background:#fff0ec}
+</style><style>
+.marketing-shell{display:grid;gap:14px}.marketing-tabs{display:flex;gap:6px;flex-wrap:wrap}.marketing-tabs button{padding:8px 12px;border-radius:8px;background:#f2f3f8;color:#555a70}.marketing-tabs button.active{background:var(--lav);color:var(--violet);font-weight:800}.marketing-grid{display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.7fr);gap:14px;align-items:start}.marketing-list{display:grid;gap:8px}.marketing-task{width:100%;text-align:left;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fafbfe;color:var(--ink)}.marketing-task.active{border-color:#8e7de6;background:#f2efff}.marketing-task strong,.marketing-task small{display:block}.marketing-task small{color:var(--muted)}.marketing-artifact{white-space:pre-wrap;overflow-wrap:anywhere;max-height:620px;overflow:auto;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafaff;font:13px/1.75 Consolas,"Microsoft YaHei",monospace}.topic-list{display:grid;gap:8px;margin:12px 0}.topic-option{display:grid;grid-template-columns:auto 1fr;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fafbfe}.topic-option input{width:auto;margin:4px 0}.topic-option strong,.topic-option small{display:block}.topic-option small{color:var(--muted)}.marketing-stage{display:flex;align-items:center;gap:4px;overflow:auto;margin:9px 0 14px}.marketing-stage span{padding:6px 9px;border-radius:99px;background:#eff0f5;color:#686d80;font-size:11px;white-space:nowrap}.marketing-stage span.done{background:var(--mint);color:var(--green)}.marketing-stage span.active{background:var(--lav);color:var(--violet);font-weight:800}.marketing-config-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}.marketing-config-card{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff}.marketing-config-card h3{margin:0}.marketing-config-card p{min-height:42px;color:var(--muted);font-size:12px}.marketing-source-list{max-height:210px;overflow:auto;display:grid;gap:5px;padding:8px;border:1px solid var(--line);border-radius:9px}.marketing-source-list label{display:grid;grid-template-columns:auto 1fr;gap:7px;margin:0;font-weight:500}.marketing-source-list input{width:auto;margin:4px 0}.marketing-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.marketing-form-grid label{margin:4px 0}.marketing-dialog{width:min(760px,calc(100% - 28px));max-height:92vh;overflow:auto}.run-list{display:grid;gap:6px}.run-list div{padding:8px;background:#f7f7fc;border-radius:8px;font-size:12px}.status-READY,.status-PLAN_APPROVED{background:#eff0f5;color:#555a70}.status-PLAN_REVIEW,.status-ARTICLE_REVIEW{background:var(--sand);color:var(--gold)}.status-COMPLETED{background:var(--mint);color:var(--green)}.status-PLANNING,.status-WRITING{background:var(--lav);color:var(--violet)}.status-FAILED,.status-STOPPED{background:#ffece6;color:#973d2b}@media(max-width:850px){.marketing-grid{grid-template-columns:1fr}.marketing-form-grid{grid-template-columns:1fr}}
+.level-document-stage{place-items:start stretch;padding:18px}.level-document{max-height:590px;margin:0;background:#fff}.level-making-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+</style></head>
+<body><div class="winbar"><span>✦　造趣工作室</span><span>WINDOWS MVP</span></div><div class="shell"><aside><div class="brand"><span class="logo">✦</span><span>造趣<small>Agent 工作室</small></span></div><p class="nav-label">工作空间</p><nav id="nav"><button data-page="desk">◈　游戏制作</button><button data-page="marketing">▷　运营制作</button><button data-page="agents">✦　智能体中心</button><button data-page="inbox">✓　待我确认 <b id="badge">0</b></button><button data-page="projects">▤　全部项目</button><button data-page="config">⌘　游戏配置</button><button data-page="settings">⚙　环境与目录</button></nav><nav class="live-nav"><a href="/demo.html?v=2" class="ghost" style="text-decoration:none">交互原型演示 ↗</a></nav><div id="runtime-card" class="runtime-card"><strong>主 Agent</strong><b id="runtime-label">正在读取状态…</b><span id="runtime-message"></span><code id="runtime-codex"></code></div></aside>
+<div class="workspace"><header class="top"><strong id="page-title"></strong><div class="top-right"><span id="agent-state" class="tag gray">主 Agent 状态</span><span id="connection" class="tag purple">连接中</span><button id="new" class="primary">＋ 新增项目</button></div></header><main id="main" class="content"></main></div></div>
+<dialog class="live-edit" id="create-dialog"><form id="create-form"><h2>新增项目</h2><p class="muted">先建立项目，再进入主 Agent 玩法提案。创建时不自动生成 PRD。</p><label>项目名称<input name="title" required maxlength="60" placeholder="例如：麻将消消乐"></label><label>制作模式<select name="production_mode"><option value="standard">完整制作</option><option value="prototype">快速原型（先验证玩法）</option></select></label><label>游戏引擎<select name="engine"><option value="cocos-creator">Cocos Creator</option></select></label><label>运行设备<select name="device"><option value="mobile">手机</option><option value="pc">PC</option></select></label><label>屏幕方向<select name="orientation"><option value="portrait">竖屏</option><option value="landscape">横屏</option></select></label><p class="proposal-status" role="status" id="create-note">创建后可与主 Agent 沟通玩法，或导入外部 PRD。</p><div class="actions"><button class="primary" id="submit-job">创建项目并进入玩法提案</button><button class="ghost" type="button" data-close="create-dialog">取消</button></div></form></dialog>
+<dialog id="prd-import-dialog"><form id="prd-import-form"><h2>导入外部 PRD</h2><p class="muted">支持 UTF-8 Markdown 或 TXT；正文必须包含“# 一级标题”，最多 36000 个字符。导入后先作为新草稿版本预览，不会自动进入下游流程。</p><label>PRD 文件<div class="path-field"><input name="path" required readonly placeholder="选择 .md 或 .txt 文件"><button class="ghost" type="button" data-action="pick" data-field="path" data-kind="document">选择文件</button></div></label><p class="live-error" id="prd-import-note"></p><div class="actions"><button class="primary">导入并预览</button><button class="ghost" type="button" data-close="prd-import-dialog">取消</button></div></form></dialog>
+<dialog id="retry-dialog"><form id="retry-form"><h2 id="retry-title">重新安排任务</h2><label>修改意见<textarea name="feedback"></textarea></label><p class="live-error" id="retry-note"></p><div class="actions"><button class="primary">提交</button><button class="ghost" type="button" data-close="retry-dialog">取消</button></div></form></dialog>
+<dialog id="ui-dialog"><form id="ui-form"><h2 id="ui-import-title">导入外部 UI 页面</h2><p class="muted" id="ui-import-copy">选择当前页面对应的 PNG。系统会创建新 UI 版本并保留其他页面。</p><input type="hidden" name="target" value="reference"><label><span id="ui-import-label">UI 页面图片</span><div class="path-field"><input name="design" required placeholder="选择 PNG 图片"><button class="ghost" type="button" data-action="pick" data-field="design" data-kind="image">选择图片</button></div></label><p class="live-error" id="ui-note"></p><div class="actions"><button class="primary" id="submit-ui">导入并创建新版本</button><button class="ghost" type="button" data-close="ui-dialog">取消</button></div></form></dialog>
+<dialog id="ui-agent-dialog"><form id="ui-agent-form"><h2 id="ui-agent-title">让 UI 设计 Agent 生成参考图</h2><p class="muted">本地 Codex 会先理解小游戏玩法，确定地图视角、玩法区、角色活动区和 HUD，生成一张核心游戏页参考图。参考图由你确认后，才会扩展其他页面并拆解素材。</p><label>设计方向或修改意见（首次可选，返工必填）<textarea name="feedback" placeholder="例如：保留当前收纳玩法；附图是收纳桶组件，严格采用它的高桶轮廓、顶部开口和进度牌。"></textarea></label><label>补充参考图（可选）<div class="path-field"><input name="reference" placeholder="选择 PNG、JPG 或 WebP 图片"><button class="ghost" type="button" data-action="pick" data-field="reference" data-kind="image">选择图片</button></div></label><label>参考图用途<select name="referenceMode"><option value="element">严格参考局部组件</option><option value="layout">严格参考页面布局</option><option value="style">严格参考画风与配色</option><option value="full">全面严格参考</option></select><small class="muted">所选维度会作为强制约束；本轮意见优先于历史版本。</small></label><p class="live-error" id="ui-agent-note"></p><div class="actions"><button class="primary" id="submit-ui-agent">开始设计参考图</button><button class="ghost" type="button" data-close="ui-agent-dialog">取消</button></div></form></dialog>
+<dialog class="live-edit" id="file-dialog"><h2 id="file-title"></h2><div id="file-content"></div><button class="ghost" type="button" data-close="file-dialog">关闭</button></dialog>
+<dialog class="marketing-dialog" id="marketing-task-dialog"><form id="marketing-task-form"><h2>新建创作任务</h2><p class="muted">只使用最终验收通过的构建。先生成运营策划，经你选择选题后再启动文章 Agent。</p><div class="marketing-form-grid"><label>游戏项目<select name="job_id" id="marketing-job" required></select></label><label>发布平台<select name="platform"><option value="WECHAT">微信公众号</option><option value="XIAOHONGSHU">小红书</option><option value="GENERAL">通用文章</option></select></label><label>内容目标<input name="objective" value="项目展示" maxlength="120"></label><label>发布者人设<select name="persona_id" id="marketing-persona" required></select></label><label>目标用户<select name="audience_id" id="marketing-audience" required></select></label><label>渠道配置<select name="channel_id" id="marketing-channel"></select></label></div><label>本次创作要求<textarea name="instruction" maxlength="5000" placeholder="例如：重点写从 UI 定稿到实机验收的过程，语气轻松但不要夸大。"></textarea></label><label>允许使用的项目资料</label><div class="marketing-source-list" id="marketing-source-list"></div><p class="live-error" id="marketing-task-note"></p><div class="actions"><button class="primary">创建任务</button><button class="ghost" type="button" data-close="marketing-task-dialog">取消</button></div></form></dialog>
+<dialog class="marketing-dialog" id="marketing-profile-dialog"><form id="marketing-profile-form"><h2 id="marketing-profile-title">配置</h2><input type="hidden" name="id"><input type="hidden" name="kind"><label>名称<input name="name" required maxlength="120"></label><div id="marketing-profile-fields"></div><p class="live-error" id="marketing-profile-note"></p><div class="actions"><button class="primary">保存新版本</button><button class="ghost" type="button" data-close="marketing-profile-dialog">取消</button></div></form></dialog>
+<dialog class="marketing-dialog" id="marketing-agent-dialog"><form id="marketing-agent-form"><h2>智能体配置</h2><input type="hidden" name="code"><div class="marketing-form-grid"><label>业务域<input name="domain" readonly></label><label>负责阶段<input name="stage" readonly></label></div><label>名称<input name="name" required></label><label>岗位说明<textarea name="role_description" required></textarea></label><label>系统提示词<textarea class="prompt" name="system_prompt" required maxlength="12000"></textarea></label><div class="marketing-form-grid"><label>默认模型<input name="default_model" placeholder="留空继承 Codex 配置"></label><label>超时秒数<input name="timeout_seconds" type="number" min="30" max="7200"></label><label>最大尝试次数<input name="max_attempts" type="number" min="1" max="3"></label><label><input name="enabled" type="checkbox" style="width:auto;display:inline"> 启用智能体</label></div><p class="muted" id="marketing-agent-version"></p><p class="live-error" id="marketing-agent-note"></p><div class="actions"><button class="primary">保存并创建新配置版本</button><button class="ghost" type="button" data-close="marketing-agent-dialog">取消</button></div></form></dialog>
+<dialog class="marketing-dialog" id="marketing-skill-dialog"><form id="marketing-skill-form"><h2>编辑技能</h2><input type="hidden" name="id"><p id="marketing-skill-meta" class="muted"></p><label>技能内容<textarea class="prompt" name="content" required maxlength="12000"></textarea></label><div class="marketing-form-grid"><label>状态<select name="status"><option value="DRAFT">草稿</option><option value="REVIEWING">待审核</option><option value="ACTIVE">已启用</option><option value="RETIRED">已停用</option></select></label><label>优先级<input name="priority" type="number" min="1" max="999"></label></div><p class="live-error" id="marketing-skill-note"></p><div class="actions"><button class="primary">保存新版本</button><button class="ghost" type="button" data-close="marketing-skill-dialog">取消</button></div></form></dialog>
+<div id="toast" class="toast" hidden role="status"></div>
+<dialog id="cleanup-packages-dialog">
+  <form method="dialog">
+    <h2>清理旧构建包</h2>
+    <p>下列旧试玩包和缓存将从磁盘删除。已清理的版本仍可查看验收和 Git 记录。</p>
+    <pre class="live-pre" id="cleanup-package-paths"></pre>
+    <div class="actions">
+      <button value="cancel" autofocus>取消</button>
+      <button class="danger" value="clean">确认清理</button>
+    </div>
+  </form>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=(value,tone='gray')=>'<span class="tag '+tone+'">'+esc(value)+'</span>';
+const buttons=(action,label,id='',style='ghost')=>'<button class="'+style+'" data-action="'+action+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
+const stoppableTaskStatuses=new Set(['level_queued','level_design','main_review_level','ui_queued','ui_design','main_review_ui','ui_pages_queued','ui_pages_design','production_queued','art_design','asset_qa','main_review_art','motion_design','main_review_motion','audio_design','main_review_audio','asset_repair_queued','asset_repair','queued','develop','main_review_develop','build','test','main_review_qa']);
+const pages={desk:'游戏制作',marketing:'运营制作',agents:'智能体中心',inbox:'待我确认',projects:'全部项目',config:'游戏配置',settings:'环境与目录'};
+const labels={product_draft:'等待玩法提案',product_review:'待确认 PRD',level_queued:'关卡策划已排队',level_design:'关卡设计中',main_review_level:'主 Agent 验收关卡',ui_queued:'参考图已排队',ui_design:'参考图设计中',main_review_ui:'主 Agent 验收 UI',ui_reference_review:'待你确认参考图',ui_pages_queued:'完整 UI 已排队',ui_pages_design:'完整 UI 设计中',ui_review:'待你确认完整 UI',production_queued:'素材制作已排队',art_design:'美术制作中',asset_qa:'UI 素材 QA',asset_repair_queued:'素材返修已排队',asset_repair:'单素材返修中',main_review_art:'主 Agent 验收美术',motion_design:'动画制作中',main_review_motion:'主 Agent 验收动画',audio_design:'音效设计中',main_review_audio:'主 Agent 验收音效',production_review:'待你确认素材',queued:'已排队',develop:'Codex 开发中',main_review_develop:'主 Agent 验收开发',build:'Cocos 构建中',test:'QA 检查中',main_review_qa:'主 Agent 复核 QA',review:'待你试玩验收',done:'已通过验收',blocked:'待处理'};
+const artifacts={'gameplay-regression.json':'玩法回归报告','gameplay-playing.png':'核心操作截图','gameplay-win.png':'胜利结算截图','gameplay-loss.png':'失败结算截图','input-manifest.json':'固定输入清单','assignment.json':'主 Agent 开发派发单','run.json':'开发任务记录','result.json':'开发 Agent 结果','failure.json':'失败诊断','main-review-development.json':'主 Agent 开发验收报告','art-usage-validation.json':'正式素材接入验收','git-version.json':'Git 版本记录','qa-assignment.json':'主 Agent QA 派发单','main-review-qa.json':'主 Agent QA 复核报告','review.json':'QA 报告','preview.png':'首页构建截图','preview-9x16.png':'标准 9:16 启动截图','preview-gameplay.png':'游戏页构建截图','preview-interaction.png':'基础交互后截图','visual-fidelity-start.json':'首页视觉一致性报告','visual-fidelity-gameplay.json':'游戏页视觉一致性报告','visual-fidelity.json':'双页面视觉一致性汇总','preview.webm':'QA 检查录屏','test.log':'QA 测试报告','codex.log':'Codex 日志','cocos.log':'构建日志','prompt.md':'实际发送的提示词'};
+const repairLabels={auto:'自动判断',recrop:'重新裁切','edge-cleanup':'透明边缘清理','local-inpaint':'局部补绘','hd-restore':'高清复原',regenerate:'完全重新生成'};
+const initial={root:'',project:'',cocos:'',git:'',audioLibrary:'',gameDesignLibrary:''};
+let settings={...initial}, jobs=[], marketing={profiles:[],agents:[],skills:[],projects:[],tasks:[]}, marketingTab='tasks', marketingTaskId='', runtime={codex:{available:false,path:'正在检查'},mainAgent:{state:'idle',stateLabel:'主 Agent 空闲',message:'等待任务'}}, page='desk', current='', retryJob, retryAction='retry', uiJob, prdJob, uiAgentAction='start_ui', last='', timer, selectedStages={}, selectedStageStatuses={}, selectedPrdVersions={}, selectedUiTargets={}, uiScreenSignatures={}, uiTaskSignatures={}, selectedProductionAssets={}, assetTaskSignatures={}, assetCanvasViews={}, assetCanvasScrolls={}, activeAssetPan=null;
+const uiMakingStatuses=new Set(['ui_queued','ui_design','main_review_ui','ui_pages_queued','ui_pages_design']);
+const assetMakingStatuses=new Set(['production_queued','art_design','asset_qa','main_review_art','motion_design','main_review_motion','audio_design','main_review_audio','asset_repair_queued','asset_repair']);
+try{settings={...initial,...JSON.parse(localStorage.getItem('zaoq-live-settings'))};current=localStorage.getItem('zaoq-live-project')||'';}catch{}
+const environmentReady=()=>Boolean(settings.root?.trim()&&settings.project?.trim()&&settings.cocos?.trim()&&settings.git?.trim());
+const version=job=>'build-'+String(job.attempt).padStart(3,'0');
+async function api(path,data){
+  const options=data===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)};
+  const response=await fetch(path,options), body=await response.json();
+  if(!response.ok)throw Error(body.error||'操作失败');return body;
+}
+function message(value){clearTimeout(timer);$('toast').textContent=value;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3200);}
+function renderRuntime(){
+  const agent=runtime.mainAgent||{}, codex=runtime.codex||{}, running=agent.state==='planning';
+  const elapsed=running&&agent.startedAt?Math.max(0,Math.floor(Date.now()/1000-agent.startedAt)):0;
+  $('runtime-card').className='runtime-card'+(running?' running':'');
+  $('runtime-label').textContent=agent.stateLabel||'主 Agent 状态未知';
+  $('runtime-message').textContent=(agent.message||'')+(running?' · 已执行 '+elapsed+' 秒':'');
+  $('runtime-codex').textContent=(codex.available?'Codex：':'Codex 未找到：')+(codex.path||'未知');
+  $('agent-state').textContent=running?'● 主 Agent 工作中':agent.state==='completed'?'✓ 策划待确认':agent.state==='failed'?'主 Agent 失败':'主 Agent 空闲';
+  $('agent-state').className='tag '+(running?'purple':agent.state==='completed'?'gold':agent.state==='failed'?'red':'gray');
+}
+function projectList(list,empty){
+  return '<section class="card"><div class="project-list">'+(list.map(job=>'<button class="project-link" data-action="select" data-id="'+esc(job.id)+'"><span><strong>'+esc(job.title)+'</strong><small class="muted">'+version(job)+'</small></span>'+tag(labels[job.status],['product_review','ui_reference_review','ui_review','production_review','review'].includes(job.status)?'gold':'gray')+'</button>').join('')||'<p class="muted">'+empty+'</p>')+'</div></section>';
+}
+function artifactButton(file,attempt){return '<button class="ghost" data-action="file" data-id="'+esc(file)+'" data-attempt="'+attempt+'">'+esc(artifacts[file]||file)+'</button>';}
+function links(files,attempt){return '<div class="live-links">'+files.map(file=>artifactButton(file,attempt)).join('')+'</div>';}
+function stamp(value){if(!value)return '';try{return new Intl.DateTimeFormat('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(value));}catch{return '';}}
+function duration(value){const seconds=Math.max(0,Number(value)||0),minutes=Math.floor(seconds/60);if(minutes<1)return seconds+' 秒';if(minutes<60)return minutes+' 分钟';return Math.floor(minutes/60)+' 小时 '+minutes%60+' 分钟';}
+function productionProgress(job){
+  const activity=job.productionActivity;if(!activity)return '';
+  const stateLabel={active:'正在执行',done:'已完成',failed:'执行失败',waiting:'等待前序'};
+  const steps=(activity.steps||[]).map(step=>'<div class="production-progress-step '+step.state+'"><span class="progress-dot"></span><span><b>'+esc(step.label)+'</b><small>'+esc(stateLabel[step.state]||step.state)+'</small></span></div>');
+  const facts=activity.activeStage?'<div class="activity-facts"><span>已运行 '+esc(duration(activity.elapsedSeconds))+'</span><span>最近活动 '+esc(activity.lastActivityAt?stamp(activity.lastActivityAt*1000):'等待日志')+'</span><span>日志 '+esc(activity.logBytes||0)+' 字节</span></div>':'';
+  const warning=activity.quiet?'<p class="activity-warning">最近 10 分钟没有新的日志输出。任务尚未报错，可能正在生成图片；若长时间不变化，可在技术记录中查看日志。</p>':'';
+  return '<div class="production-progress"><div class="production-progress-steps steps-'+steps.length+'">'+steps.join('')+'</div>'+facts+warning+'</div>';
+}
+function productionGallery(job){
+  const assets=job.productionAssets||[];if(!assets.length)return '';
+  const selected=selectedProductionAssets[job.id];
+  const cards=assets.map(asset=>'<button class="production-asset '+(selected===asset.name?'selected':'')+'" data-action="select-production-asset" data-id="'+esc(job.id)+'" data-name="'+esc(asset.name)+'"><span class="production-asset-image"><img loading="lazy" src="'+esc(asset.url)+'" alt="'+esc(asset.name)+'"></span><span class="production-asset-caption">'+esc(asset.name)+'<span>'+esc(asset.kind==='art'?'美术素材':'动画帧')+' · '+Math.max(1,Math.round(asset.bytes/1024))+' KB</span></span></button>').join('');
+  const artCount=assets.filter(asset=>asset.kind==='art').length, motionCount=assets.length-artCount;
+  const filterNote=job.productionAssetFilterApplied?' · 当前构建已使用'+(job.unusedProductionAssets?'，隐藏未使用 '+job.unusedProductionAssets+' 项':''):'';
+  return '<details class="production-gallery" open><summary>查看已完成素材（美术 '+artCount+'，动画帧 '+motionCount+filterNote+'）</summary><div class="production-gallery-grid">'+cards+'</div></details>';
+}
+function productionStatus(job){
+  const status=job.status, activity=job.productionActivity||{};
+  if(status==='asset_repair_queued')return '<div class="production-status"><span class="production-spinner" aria-hidden="true"></span><span><strong>单素材返修已排队</strong><small>只会处理你选中的素材</small></span></div>';
+  if(status==='asset_repair')return '<div class="production-status"><span class="production-spinner" aria-hidden="true"></span><span><strong>正在重新生成所选素材</strong><small>原图、意见与参考图正在归档</small></span></div>';
+  if(status==='production_queued')return '<div class="production-status"><span class="production-spinner" aria-hidden="true"></span><span><strong>素材任务正在排队</strong><small>等待美术 Agent 开始执行</small></span></div>';
+  if(status==='art_design')return '<div class="production-status"><span class="production-spinner" aria-hidden="true"></span><span><strong>正在制作美术素材</strong><small>完成后会自动进入动画制作</small></span></div>';
+  if(status==='asset_qa')return '<div class="production-status"><span class="production-spinner" aria-hidden="true"></span><span><strong>UI 素材 QA 正在验收</strong><small>用独立素材重拼五张页面并检查九宫格</small></span></div>';
+  if(status==='main_review_art')return '<div class="production-status"><span class="production-spinner" aria-hidden="true"></span><span><strong>主 Agent 正在验收美术</strong><small>检查素材完整性、透明边缘和交付说明</small></span></div>';
+  if(status==='motion_design')return '<div class="production-status"><span class="production-spinner" aria-hidden="true"></span><span><strong>正在制作动画</strong><small>美术已完成，动画完成后即可确认素材</small></span></div>';
+  if(status==='main_review_motion')return '<div class="production-status"><span class="production-spinner" aria-hidden="true"></span><span><strong>主 Agent 正在验收动画</strong><small>检查帧文件、循环、锚点和 Cocos 动画规格</small></span></div>';
+  if(status==='production_review')return '<div class="production-status done"><span class="production-state-icon" aria-hidden="true"><span>✓</span></span><span><strong>素材制作已完成</strong><small>等待你确认后进入开发</small></span></div>';
+  if(job.productionApprovedVersion)return '<div class="production-status done"><span class="production-state-icon" aria-hidden="true"><span>✓</span></span><span><strong>素材已经确认</strong><small>已冻结为开发输入</small></span></div>';
+  if(activity.failed)return '<div class="production-status failed"><span class="production-state-icon" aria-hidden="true"><span>!</span></span><span><strong>'+esc(activity.stopped?'素材制作已停止':'素材制作失败')+'</strong><small>'+esc(activity.stopped?'可以继续当前版本的素材制作':'请查看失败提示或技术记录后重试')+'</small></span></div>';
+  return '<div class="production-status waiting"><span class="production-state-icon" aria-hidden="true"><span>·</span></span><span><strong>素材制作尚未开始</strong><small>UI 通过后可以进入素材制作</small></span></div>';
+}
+function environmentChecks(report){return '<div class="env-checks">'+report.checks.map(item=>'<div class="env-check '+(item.ok?'ok':'fail')+'"><span>'+(item.ok?'✓':'!')+'</span><b>'+esc(item.label)+'</b><span>'+esc(item.detail)+'</span></div>').join('')+'</div>';}
+function blockedProductionStage(job){
+  if(job.status!=='blocked')return '';
+  const failureStage=job.attempts?.[0]?.failure?.stage||'';
+  if(['develop','main_review_develop','build'].includes(failureStage))return 'development';
+  if(['test','main_review_qa'].includes(failureStage))return 'qa';
+  if(['production_queued','art_design','asset_qa','main_review_art','motion_design','main_review_motion','audio_design','main_review_audio','asset_repair_queued','asset_repair'].includes(failureStage))return 'production';
+  if(['level_queued','level_design','main_review_level'].includes(failureStage))return 'level';
+  if(['ui_queued','ui_design','ui_pages_queued','ui_pages_design','main_review_ui'].includes(failureStage))return 'ui';
+  const type=job.activeTask?.type||'';
+  if(type==='关卡策划')return 'level';
+  if(type==='UI 设计')return 'ui';
+  if(type==='素材制作'||(!job.productionApprovedVersion&&job.productionActivity?.failed))return 'production';
+  if(job.attempts?.[0]?.run?.stage==='test')return 'qa';
+  return 'development';
+}
+function currentProductionStage(job){
+  if(['product_draft','product_review'].includes(job.status))return 'proposal';
+  if(['level_queued','level_design','main_review_level'].includes(job.status))return 'level';
+  if(job.developmentMode==='graybox'&&['queued','develop','main_review_develop','build','test','main_review_qa','review','blocked'].includes(job.status))return 'graybox';
+  if(['ui_queued','ui_design','main_review_ui','ui_reference_review','ui_pages_queued','ui_pages_design','ui_review'].includes(job.status))return 'ui';
+  if(['production_queued','art_design','asset_qa','main_review_art','motion_design','main_review_motion','audio_design','main_review_audio','asset_repair_queued','asset_repair','production_review'].includes(job.status))return 'production';
+  if(job.status==='blocked')return blockedProductionStage(job);
+  if(['review','done'].includes(job.status)&&job.projectInfo?.productionMode!=='prototype'){
+    if(!job.uiApprovedVersion)return 'ui';
+    if(!job.productionApprovedVersion)return 'production';
+  }
+  if(job.status==='review'||job.status==='done')return 'final';
+  const run=job.attempts?.[0]?.run;
+  if(['test','main_review_qa'].includes(job.status)||(job.status==='blocked'&&run?.stage==='test'))return 'qa';
+  return 'development';
+}
+function productionState(job,key){
+  const runStage=job.attempts?.[0]?.run?.stage;
+  const blockedStage=blockedProductionStage(job);
+  const prototype=job.projectInfo?.productionMode==='prototype';
+  const downstream=['queued','develop','main_review_develop','build','test','main_review_qa','review','done'].includes(job.status);
+  const workflowIncomplete=downstream&&!prototype&&(!job.uiApprovedVersion||!job.productionApprovedVersion);
+  if(key==='proposal'){
+    if(job.status==='product_draft')return ['active','待沟通 / 导入'];
+    if(job.status==='product_review')return ['active','待确认 PRD'];
+    return ['complete','已完成'];
+  }
+  if(key==='ui'){
+    if(blockedStage==='ui')return ['failed','待处理'];
+    if(['product_draft','product_review','level_queued','level_design','main_review_level'].includes(job.status))return ['waiting','等待关卡方案'];
+    if(job.status==='ui_review')return ['active','待你确认'];
+    if(job.status==='ui_reference_review')return ['active','待确认参考图'];
+    if(job.status==='ui_pages_design')return ['active','扩展页面中'];
+    if(job.status==='ui_pages_queued')return ['active','页面已排队'];
+    if(job.status==='ui_design')return ['active','设计中'];
+    if(job.status==='main_review_ui')return ['active','主 Agent 验收中'];
+    if(job.status==='ui_queued')return ['active','已排队'];
+    if(job.inputs?.ui)return ['complete','已确认'];
+    if(prototype&&downstream)return ['skipped','原型跳过'];
+    return downstream?['failed','未完成']:['skipped','尚未设计'];
+  }
+  if(key==='level'){
+    if(blockedStage==='level')return ['failed','待处理'];
+    if(job.status==='level_queued')return ['active','已排队'];
+    if(job.status==='level_design')return ['active','设计中'];
+    if(job.status==='main_review_level')return ['active','主 Agent 验收中'];
+    if(['product_draft','product_review'].includes(job.status))return ['waiting','等待 PRD'];
+    return job.levelPlan?['complete','已完成']:['waiting','待派发'];
+  }
+  if(key==='graybox'){
+    if(job.grayboxApproved)return ['complete','已通过'];
+    if(['product_draft','product_review','level_queued','level_design','main_review_level'].includes(job.status))return ['waiting','等待关卡方案'];
+    if(job.developmentMode==='graybox'&&job.status==='review')return ['active','待你试玩'];
+    if(job.developmentMode==='graybox'&&blockedStage==='development')return ['failed','开发待处理'];
+    if(job.developmentMode==='graybox'&&blockedStage==='qa')return ['failed','QA 待处理'];
+    if(job.developmentMode==='graybox'&&['queued','develop','main_review_develop','build','test','main_review_qa'].includes(job.status))return ['active',labels[job.status]];
+    return job.levelPlan?['waiting','待验证']:['waiting','等待关卡方案'];
+  }
+  if(key==='production'){
+    if(job.status==='production_review')return ['active','待你确认'];
+    if(job.status==='motion_design')return ['active','动画制作中'];
+    if(job.status==='audio_design')return ['active','音效设计中'];
+    if(job.status==='asset_qa')return ['active','UI 素材 QA 中'];
+    if(['main_review_art','main_review_motion','main_review_audio'].includes(job.status))return ['active','主 Agent 验收中'];
+    if(job.status==='art_design')return ['active','美术制作中'];
+    if(job.status==='production_queued')return ['active','已排队'];
+    if(blockedStage==='production')return ['failed','待处理'];
+    if(job.productionApprovedVersion)return ['complete','已确认'];
+    if(prototype&&downstream)return ['skipped','原型跳过'];
+    if(downstream)return ['failed','未完成'];
+    if(job.inputs?.ui)return ['waiting','待开始'];
+    return ['waiting','等待 UI'];
+  }
+  if(key==='development'){
+    if(['test','review','done'].includes(job.status))return ['complete','已完成'];
+    if(blockedStage==='development')return ['failed','待处理'];
+    if(['queued','develop','main_review_develop','build'].includes(job.status))return ['active',labels[job.status]];
+  }
+  if(key==='qa'){
+    if(['review','done'].includes(job.status))return ['complete','已完成'];
+    if(job.status==='test')return ['active','检查中'];
+    if(job.status==='main_review_qa')return ['active','主 Agent 复核中'];
+    if(blockedStage==='qa')return ['failed','待处理'];
+  }
+  if(key==='final'){
+    if(job.status==='done')return ['complete','已通过'];
+    if(job.status==='review'&&workflowIncomplete)return ['waiting','流程未完成'];
+    if(job.status==='review')return ['active','待你确认'];
+  }
+  return ['waiting','待派发'];
+}
+function agentGlyph(asset){
+  const glyphs={
+    main:'<rect x="4" y="7" width="16" height="13" rx="4"/><path d="M9 7V4m6 3V4M4 13H2m20 0h-2"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 17h6"/>',
+    level:'<path d="M4 19V5l6-2 4 2 6-2v14l-6 2-4-2Z"/><path d="M10 3v14m4-12v14"/>',
+    ui:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="m14 6 4 4"/>',
+    art:'<path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H12a2 2 0 0 1 0-4h5a4 4 0 0 0 4-4c0-3.3-4-6-9-6Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="10" cy="6.8" r=".8"/><circle cx="15" cy="6.8" r=".8"/>',
+    motion:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/>',
+    audio:'<path d="M5 10v4h3l4 4V6L8 10Z"/><path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>',
+    development:'<path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 5l-4 14"/>',
+    qa:'<path d="M12 3 5 6v5c0 4.5 2.8 8 7 10 4.2-2 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>'
+  };
+  return '<svg class="production-avatar" viewBox="0 0 24 24" aria-hidden="true">'+(glyphs[asset]||glyphs.main)+'</svg>';
+}
+function productionPerson(name,asset){return '<span class="production-person">'+agentGlyph(asset)+'<small>'+esc(name)+'</small></span>';}
+function syncSelectedStage(job){
+  if(selectedStageStatuses[job.id]!==job.status){selectedStages[job.id]=currentProductionStage(job);selectedStageStatuses[job.id]=job.status;}
+  return selectedStages[job.id]||currentProductionStage(job);
+}
+function productionNode(job,key,title,people,extra=''){
+  const [state,label]=productionState(job,key), selected=syncSelectedStage(job)===key;
+  const tone=state==='complete'?'green':state==='active'?'purple':state==='failed'?'red':'gray';
+  const task=job.activeTask||{}, taskState=state==='active'||state==='failed'?'<span class="agent-task-state" title="'+esc(task.message||job.note)+'"><span class="agent-task-dot"></span><span>'+esc(task.stateLabel||label)+'</span></span>':'';
+  return '<button class="production-node '+state+(selected?' selected':'')+' '+extra+'" data-action="stage" data-stage="'+key+'" aria-pressed="'+selected+'"><strong>'+esc(title)+'</strong><span class="production-agents">'+people.join('')+'</span>'+taskState+tag(label,tone)+'</button>';
+}
+function uiFileButton(job,file,label){return '<button class="ghost" data-action="ui-file" data-id="'+esc(job.id)+'" data-file="'+esc(file)+'">'+esc(label)+'</button>';}
+function uiScreensGallery(job){
+  const screens=job.uiScreens||[];if(screens.length<2)return '';
+  return '<details class="production-gallery" open><summary>查看完整 UI 页面（'+screens.length+'）</summary><div class="production-gallery-grid">'+screens.map(screen=>'<button class="production-asset" data-action="preview-asset" data-id="'+esc(job.id)+'" data-url="'+esc(screen.url)+'" data-name="'+esc(screen.name)+'"><span class="production-asset-image"><img loading="lazy" src="'+esc(screen.url)+'" alt="'+esc(screen.name)+'"></span><span class="production-asset-caption">'+esc(screen.name)+'<span>UI 页面</span></span></button>').join('')+'</div></details>';
+}
+function conversationPanel(job,scope,version,target){
+  const records=(job.conversations||[]).filter(item=>item.scope===scope&&item.version===version&&item.target===target);
+  const rows=records.map(item=>'<div class="chat-message '+(item.role==='user'?'user':'agent')+'"><strong>'+(item.role==='user'?'你':'Agent')+'</strong>'+(item.repairMethod?'<span class="chat-repair-badge">'+esc(repairLabels[item.repairMethod]||item.repairMethod)+'</span>':'')+'<div>'+esc(item.message)+'</div>'+(item.attachment?'<span class="chat-attachment">附件 · '+esc(item.attachment)+'</span>':'')+'<small>'+esc(stamp(item.createdAt))+' · '+esc(item.status||'已记录')+'</small></div>').join('');
+  const grayboxChat=(scope==='development'||scope==='qa')&&job.developmentMode==='graybox';
+  const submitLabel=scope==='asset'?'发送并重新生成':scope==='product'?'发送并生成新版本':grayboxChat?'发送并重跑灰盒':scope==='development'||scope==='qa'?'发送并开始增量修改':'发送并记录';
+  const placeholder=scope==='asset'?'说明素材哪里不对、需要补全或删除什么，以及期望的透明背景、画风和比例。':scope==='product'?'直接说明需要修改的玩法、数量、解锁条件或文案；主 Agent 会生成并归档新版本。':grayboxChat?'直接说明要调整的玩法、关卡、数值或操作；提交后会基于当前灰盒自动创建下一版并重新 QA。':scope==='development'||scope==='qa'?'直接说明要调整的玩法、关卡、数值或操作；提交后会基于当前工程自动开始增量修改。':'说明要保留什么、修改什么，以及期望结果。';
+  const mode=scope==='ui'?'<select class="chat-reference-mode" name="referenceMode" title="参考图用途" aria-label="参考图用途"><option value="element">参考局部组件</option><option value="layout">参考页面布局</option><option value="style">参考画风配色</option><option value="full">全面严格参考</option></select>':'<input type="hidden" name="referenceMode" value="element">';
+  const repairMode=scope==='asset'?'<select class="chat-reference-mode chat-repair-method" name="repairMethod" title="修复方式" aria-label="修复方式"><option value="auto">自动判断</option><option value="recrop">重新裁切</option><option value="edge-cleanup">透明边缘清理</option><option value="local-inpaint">局部补绘</option><option value="hd-restore">高清复原</option><option value="regenerate">完全重新生成</option></select>':'<input type="hidden" name="repairMethod" value="auto">';
+  const upload='<button class="chat-tool" type="button" data-action="pick" data-field="reference" data-kind="image" title="上传参考图，附件会自动归档" aria-label="上传参考图"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 4-4 3 3 2-2 5 5M20 7v6m-3-3h6"/></svg></button><input class="chat-reference-input" name="reference" readonly data-action="pick" data-field="reference" data-kind="image" title="点击上传参考图，附件会自动归档" placeholder="参考图（可选）">';
+  return '<section class="conversation"><div class="conversation-head"><h4>'+(scope==='asset'?'素材返修记录':'修改对话')+'</h4><span class="small muted">'+esc(version)+' · '+esc(target)+'</span></div><div class="conversation-log">'+(rows||'<div class="chat-empty">还没有对话记录。意见会绑定到当前产物和版本。</div>')+'</div><form class="chat-form" data-chat-form><input type="hidden" name="scope" value="'+esc(scope)+'"><input type="hidden" name="version" value="'+esc(version)+'"><input type="hidden" name="target" value="'+esc(target)+'"><div class="chat-composer"><textarea name="message" required maxlength="2000" aria-label="输入修改意见" placeholder="'+placeholder+'"></textarea><div class="chat-composer-footer">'+upload+mode+repairMode+'<button class="chat-send" type="submit" title="'+submitLabel+'" aria-label="'+submitLabel+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4 14-3-6Z"/><path d="m12 13 7-8"/></svg></button></div></div></form></section>';
+}
+function agentSplit(output,chat){return '<div class="agent-split"><div class="agent-output">'+output+'</div><div class="agent-chat">'+chat+'</div></div>';}
+
+function selectedProductionAsset(job){
+  const assets=(job.productionAssets||[]).filter(asset=>asset.kind==='art'||asset.kind==='motion');
+  if(!assets.length)return null;
+  if(selectedProductionAssets[job.id]==='__making__')return null;
+  const selectedName=selectedProductionAssets[job.id]||assets[0].name;
+  const asset=assets.find(item=>item.name===selectedName)||assets[0];
+  selectedProductionAssets[job.id]=asset.name;
+  return asset;
+}
+
+function assetRepairPanel(job){
+  const asset=selectedProductionAsset(job);if(!asset)return '';
+  const revisions=(job.assetRevisions||[]).filter(item=>item.assetId===asset.name);
+  const revision=revisions[0];
+  return '<section class="asset-repair-workbench"><div class="asset-repair-preview"><img src="'+esc(asset.url)+'" alt="'+esc(asset.name)+'"></div><div class="asset-repair-meta"><strong>'+esc(asset.name)+'</strong>'+tag(revision?'已返修 '+revision.revision:'当前正式版',revision?'gold':'gray')+'<span class="small muted">选中素材后可单独重新生成，不覆盖历史记录</span></div></section>';
+}
+function assetMakingCopy(job,asset){
+  const copies={
+    production_queued:['素材任务正在排队','等待美术 Agent 开始执行'],
+    art_design:['美术 Agent 正在制作素材','素材生成后会自动出现在左侧列表'],
+    asset_qa:['UI 素材 QA 正在验收','正在重拼五张页面并检查造型、比例和九宫格'],
+    main_review_art:['主 Agent 正在验收美术','正在检查完整性、透明边缘和统一性'],
+    motion_design:['动画 Agent 正在制作动效','美术素材已完成，正在生成动画交付'],
+    main_review_motion:['主 Agent 正在验收动画','正在检查循环、锚点和 Cocos 动画规格'],
+    asset_repair_queued:['所选素材返修已排队','只会处理当前选中的素材'],
+    asset_repair:['正在重新生成 '+(asset?.name||'所选素材'),'原图、意见和参考图会完整归档']
+  };
+  return copies[job.status]||['素材制作尚未开始','UI 通过后将在这里生成素材'];
+}
+function assetCanvasView(projectId,assetName){
+  const key=projectId+'::'+assetName;
+  return assetCanvasViews[key]||(assetCanvasViews[key]={scale:1,x:0,y:0});
+}
+function assetCanvasTransform(view){return 'translate3d('+Math.round(view.x)+'px,'+Math.round(view.y)+'px,0) scale('+view.scale.toFixed(2)+')';}
+function applyAssetCanvasView(viewport){
+  if(!viewport)return;
+  const view=assetCanvasView(viewport.dataset.project,viewport.dataset.asset), image=viewport.querySelector('img');
+  if(image)image.style.transform=assetCanvasTransform(view);
+  const label=viewport.closest('.asset-canvas-main')?.querySelector('[data-asset-zoom-label]');
+  if(label)label.textContent=Math.round(view.scale*100)+'%';
+}
+function changeAssetCanvasZoom(projectId,assetName,step){
+  const view=assetCanvasView(projectId,assetName);
+  view.scale=Math.min(4,Math.max(.25,Math.round((view.scale+step)*100)/100));
+  const viewport=[...document.querySelectorAll('[data-asset-viewport]')].find(item=>item.dataset.project===projectId&&item.dataset.asset===assetName);
+  applyAssetCanvasView(viewport);
+}
+function fitAssetCanvas(projectId,assetName){
+  assetCanvasViews[projectId+'::'+assetName]={scale:1,x:0,y:0};
+  const viewport=[...document.querySelectorAll('[data-asset-viewport]')].find(item=>item.dataset.project===projectId&&item.dataset.asset===assetName);
+  applyAssetCanvasView(viewport);
+}
+function assetOverviewCard(job){
+  const overview=job.assetOverview;if(!overview)return '';
+  const size=overview.width&&overview.height?overview.width+' × '+overview.height:'网站展示图';
+  return '<button class="asset-overview-card" data-action="preview-asset" data-id="'+esc(job.id)+'" data-url="'+esc(overview.url)+'" data-name="素材总览图"><img loading="lazy" src="'+esc(overview.url)+'" alt="素材总览图"><span><strong>素材总览图</strong><span>'+esc((overview.assetCount||0)+' 项素材 · '+size+' · 可上传资源网站')+'</span></span><b>查看大图</b></button>';
+}
+function nineSlicePreviewCard(job){
+  const preview=job.nineSlicePreview;if(!preview)return '';
+  const contract=job.productionRenderContract||{};
+  return '<button class="asset-overview-card nine-slice-preview-card" data-action="preview-asset" data-id="'+esc(job.id)+'" data-url="'+esc(preview.url)+'" data-name="九宫格拉伸预览"><img loading="lazy" src="'+esc(preview.url)+'" alt="九宫格拉伸预览"><span><strong>九宫格拉伸预览</strong><span>'+esc((contract.nineSliceCount||0)+' 项九宫格 · 对照原尺寸与拉伸尺寸')+'</span></span><b>查看大图</b></button>';
+}
+function canResumeProduction(job){
+  return !!job.uiApprovedVersion&&!job.productionApprovedVersion&&blockedProductionStage(job)==='production';
+}
+function showProductionResumeInQaCard(job){
+  return !job.uiAssetQa&&canResumeProduction(job)&&
+    (job.productionActivity?.stopped||['art_design','main_review_art'].includes(job.productionActivity?.failureStage)||
+      !job.productionFiles?.includes('required-assets.json'));
+}
+function uiAssetQaCard(job){
+  const qa=job.uiAssetQa;
+  if(!qa){
+    const running=job.status==='asset_qa', resume=showProductionResumeInQaCard(job);
+    const legacy=!!job.productionFiles?.includes('required-assets.json')&&['production_review','review','done','blocked'].includes(job.status);
+    const title=running?'验收中':resume?'等待素材交付':legacy?'未执行':'等待执行';
+    const note=running?'正在用独立素材重拼五张批准页面。':resume?'继续当前版本的素材制作，交付后会自动执行 QA。':legacy?'现有正式素材包可补做拼装验收。':'美术交付后自动执行，通过前不会进入动画、音效或开发。';
+    const canRun=legacy&&['production_review','blocked','review'].includes(job.status);
+    const action=resume?buttons('start-production','继续素材制作',job.id,'primary'):canRun?buttons('run-ui-asset-qa','复用现有素材补做 QA',job.id,'primary'):'';
+    const failure=resume&&!job.productionActivity?.stopped?job.productionActivity?.failureMessage:'';
+    const detail=failure?'<details><summary>查看素材制作失败原因</summary><pre class="live-pre">'+esc(failure)+'</pre></details>':'';
+    return '<section class="audio-output"><div class="audio-output-head"><h4>UI 素材 QA</h4><span class="tag '+(running?'purple':'gray')+'">'+title+'</span></div><p class="flow-caption">'+note+'</p>'+detail+(action?'<div class="actions">'+action+'</div>':'')+'</section>';
+  }
+  const previews=(qa.previews||[]).map(item=>'<button class="production-asset" data-action="preview-asset" data-id="'+esc(job.id)+'" data-url="'+esc(item.url)+'" data-name="UI 素材 QA · '+esc(item.page)+'"><span class="production-asset-image"><img loading="lazy" src="'+esc(item.url)+'" alt="'+esc(item.page)+'"></span><span class="production-asset-caption">'+esc(item.page)+'</span></button>').join('');
+  const defects=Array.isArray(qa.defects)?qa.defects.length:0;
+  const gateDefects=(qa.defects||[]).filter(item=>item&&['blocking','major'].includes(item.severity));
+  const gateAssets=new Set(gateDefects.flatMap(item=>Array.isArray(item.assetIds)?item.assetIds:[]).filter(Boolean));
+  const repair=job.uiAssetQaRepair||{}, exhausted=!!repair.exhausted, maxTargets=Number(repair.maxTargets||3);
+  const canRepair=!qa.passed&&!exhausted&&gateAssets.size>0&&gateAssets.size<=maxTargets&&['production_review','blocked','review'].includes(job.status);
+  const repairAction=canRepair?'<div class="actions">'+buttons('repair-ui-asset-qa','仅返修 blocking / major（最多一次）',job.id,'primary')+'</div>':'';
+  const policyNote=!qa.passed&&exhausted?'本版本的一次自动返修额度已用完。平台已停止循环；请在具体素材上提交修改意见，或调整 UI 后生成新版本。':!qa.passed&&gateAssets.size>maxTargets?'涉及 '+gateAssets.size+' 个关键素材，超过自动返修上限 '+maxTargets+' 个。平台不会整批重做，请先人工确认范围。':!qa.passed&&gateAssets.size===0?'当前只有 minor 问题，不触发自动返修。':'';
+  return '<section class="audio-output"><div class="audio-output-head"><h4>UI 素材 QA</h4><span class="tag '+(qa.passed?'green':'red')+'">'+(qa.passed?'已通过':'未通过')+'</span></div><p class="flow-caption">'+esc(qa.summary||('已检查 '+(qa.checkedAssetIds||[]).length+' 项素材'))+(defects?' · '+defects+' 个缺陷':'')+'</p>'+(policyNote?'<p class="flow-caption">'+esc(policyNote)+'</p>':'')+(previews?'<div class="production-gallery-grid">'+previews+'</div>':'')+repairAction+'</section>';
+}
+function audioOutputPanel(job){
+  const clips=job.productionAudio||[], active=['audio_design','main_review_audio'].includes(job.status);
+  const rows=clips.map(clip=>{
+    const tuning=clip.transform||{}, pitch=Number(tuning.pitchSemitones), rate=Number(tuning.playbackRate), gain=Number(tuning.gainDb);
+    const facts=[clip.baseTrack?'母版 '+clip.baseTrack:'',Number.isFinite(pitch)?'音调 '+(pitch>0?'+':'')+pitch+' 半音':'',Number.isFinite(rate)?'速度 '+rate+'×':'',Number.isFinite(gain)?'增益 '+(gain>0?'+':'')+gain+'dB':'',clip.duration!=null?clip.duration+' 秒':'',clip.volume!=null?'音量 '+clip.volume:'',clip.cooldownMs!=null?'冷却 '+clip.cooldownMs+'ms':'',clip.generatedPreview?'程序原创预览':clip.license||'正式音源'].filter(Boolean).join(' · ');
+    const player=clip.available?'<audio controls preload="metadata" src="'+esc(clip.url)+'" aria-label="试听 '+esc(clip.id)+'"></audio>':'<span class="tag gray">待产出</span>';
+    return '<div class="audio-output-item"><span><strong>'+esc(clip.id)+'</strong><small>'+esc(clip.trigger||'未填写触发条件')+'</small><small>'+esc(facts)+'</small>'+(clip.adaptationReason?'<small>适配说明：'+esc(clip.adaptationReason)+'</small>':'')+'</span>'+player+'</div>';
+  }).join('');
+  const empty=active?'音效 Agent 正在生成事件音频，完成后可直接试听。':job.status==='production_review'?'当前生产包没有可试听音频，请退回补齐。':'美术与动画完成后会自动生成音效产出。';
+  const activity=job.productionActivity||{};
+  const problem=['audio_design','main_review_audio'].includes(activity.failureStage)&&activity.failureMessage;
+  const detail=problem?'<details><summary>查看音效交付失败原因</summary><pre class="live-pre">'+esc(problem)+'</pre></details>':'';
+  return '<section class="audio-output"><div class="audio-output-head"><h4>音效产出与试听</h4><span>'+clips.length+' 个事件</span></div>'+(rows?'<div class="audio-output-list">'+rows+'</div>':'<div class="audio-output-empty">'+esc(empty)+'</div>')+detail+'</section>';
+}
+function assetCanvas(job){
+  const assets=(job.productionAssets||[]).filter(item=>item.kind==='art'||item.kind==='motion'), active=assetMakingStatuses.has(job.status);
+  if(active&&!selectedProductionAssets[job.id])selectedProductionAssets[job.id]='__making__';
+  if(!active&&selectedProductionAssets[job.id]==='__making__')delete selectedProductionAssets[job.id];
+  const makingSelected=active&&selectedProductionAssets[job.id]==='__making__', selected=makingSelected?null:selectedProductionAsset(job);
+  const makingCard=active?'<button class="asset-canvas-thumb asset-making-thumb '+(makingSelected?'selected':'')+'" data-action="select-production-asset" data-id="'+esc(job.id)+'" data-name="__making__" aria-pressed="'+makingSelected+'"><span class="asset-canvas-thumb-image"><span class="production-spinner" aria-hidden="true"></span></span><span class="asset-canvas-thumb-copy"><strong>正在制作</strong><small>实时任务状态</small></span></button>':'';
+  const cards=makingCard+assets.map(asset=>'<button class="asset-canvas-thumb '+(selected?.name===asset.name?'selected':'')+'" data-action="select-production-asset" data-id="'+esc(job.id)+'" data-name="'+esc(asset.name)+'" aria-pressed="'+(selected?.name===asset.name)+'"><span class="asset-canvas-thumb-image"><img loading="lazy" src="'+esc(asset.url)+'" alt=""></span><span class="asset-canvas-thumb-copy"><strong>'+esc(asset.name)+'</strong><small>'+(asset.kind==='motion'?'动画帧 · ':'')+Math.max(1,Math.round((Number(asset.bytes)||0)/1024))+' KB</small></span></button>').join('');
+  const revisions=selected?(job.assetRevisions||[]).filter(item=>item.assetId===selected.name):[], revision=revisions[0];
+  const copy=assetMakingCopy(job,selected);
+  const badge=active&&selected?'<span class="canvas-making-badge" role="status">'+esc(copy[0])+'</span>':'';
+  const view=selected?assetCanvasView(job.id,selected.name):null;
+  const stage=selected?badge+'<div class="asset-canvas-preview" data-asset-viewport data-project="'+esc(job.id)+'" data-asset="'+esc(selected.name)+'" title="按住拖动画面；滚轮缩放"><img draggable="false" style="transform:'+assetCanvasTransform(view)+'" src="'+esc(selected.url)+'" alt="'+esc(selected.name)+'"></div><div class="asset-canvas-meta"><strong>'+esc(selected.name)+'</strong>'+tag(revision?'已返修 '+revision.revision:'当前正式版',revision?'gold':'gray')+'<span class="small muted">右侧对话只修改当前素材</span></div>':active?'<div class="asset-canvas-making" role="status" aria-live="polite"><div class="asset-making-orbit"><span class="asset-making-core"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H12a2 2 0 0 1 0-4h5a4 4 0 0 0 4-4c0-3.3-4-6-9-6Z"/><circle cx="7.5" cy="10" r=".8"/><circle cx="10" cy="6.8" r=".8"/><circle cx="15" cy="6.8" r=".8"/></svg></span></div><div><strong>'+esc(copy[0])+'</strong><span>'+esc(copy[1])+'</span></div><span class="ui-making-progress" aria-hidden="true"><i></i><i></i><i></i></span></div>':'<div class="asset-canvas-empty"><strong>当前还没有可展示的素材</strong><span>UI 通过后，美术素材会自动进入这里</span></div>';
+  const filterNote=job.productionAssetFilterApplied?(job.unusedProductionAssets?'已隐藏未使用 '+job.unusedProductionAssets+' 项':'仅显示当前构建使用素材'):'点击缩略图切换';
+  const controls=selected?'<div class="asset-canvas-controls" aria-label="素材画布缩放工具"><button type="button" data-action="asset-zoom-out" data-id="'+esc(job.id)+'" data-name="'+esc(selected.name)+'" title="缩小">−</button><span class="asset-zoom-label" data-asset-zoom-label>'+Math.round(view.scale*100)+'%</span><button type="button" data-action="asset-zoom-in" data-id="'+esc(job.id)+'" data-name="'+esc(selected.name)+'" title="放大">＋</button><button type="button" class="asset-fit" data-action="asset-fit" data-id="'+esc(job.id)+'" data-name="'+esc(selected.name)+'" title="恢复适应画布">适应画布</button></div>':'';
+  return '<div class="asset-canvas"><aside class="asset-canvas-list" data-asset-list data-project="'+esc(job.id)+'"><div class="asset-canvas-list-head"><strong>美术与动画</strong><span>'+assets.length+' 项</span></div>'+cards+'</aside><div class="asset-canvas-main"><div class="asset-canvas-toolbar"><strong>'+esc(makingSelected?'正在制作':selected?.name||'素材画布')+'</strong>'+controls+'<span>'+esc(filterNote)+'</span><span class="asset-canvas-tip">静态素材与动画帧统一预览 · 按住拖动 · 滚轮缩放</span></div><div class="asset-canvas-stage">'+stage+'</div></div></div>';
+}
+function uiMakingCopy(job){
+  const completed=(job.uiScreens||[]).filter(screen=>['start','level-select','gameplay','result-win','result-lose'].includes(screen.name)).length;
+  if(job.status==='ui_pages_design'&&completed>=5)return ['UI 页面已全部完成','正在拆解素材、生成交接资料并准备验收'];
+  if(job.status==='ui_pages_design'&&completed>0)return ['UI 设计 Agent 正在继续绘制','已完成 '+completed+' / 5，成品可从左侧页面切换查看'];
+  const copies={
+    ui_queued:['正在准备 UI 设计任务','主 Agent 正在整理玩法、地图和视觉输入'],
+    ui_design:['UI 设计 Agent 正在绘制参考图','正在生成画风、场景、玩法区和 HUD'],
+    main_review_ui:['主 Agent 正在检查 UI 参考图','正在核对玩法区域、层级和视觉一致性'],
+    ui_pages_queued:['正在准备完整 UI 页面','参考图规则已锁定，即将扩展其他页面'],
+    ui_pages_design:['UI 设计 Agent 正在扩展完整页面','正在制作游戏首页、选关页、游戏页和胜负页面']
+  };
+  return copies[job.status]||['UI 设计 Agent 正在制作','完成后将在画布中自动显示'];
+}
+function uiMakingCanvas(job){
+  const copy=uiMakingCopy(job);
+  return '<div class="ui-making" role="status" aria-live="polite"><div class="ui-making-frame"><span class="ui-making-scan"></span><div class="ui-wire-top"></div><div class="ui-wire-title"></div><div class="ui-wire-hero"></div><div class="ui-wire-row"><span class="ui-wire-card"></span><span class="ui-wire-card"></span><span class="ui-wire-card"></span></div><div class="ui-wire-button"></div><span class="ui-making-agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="m14 6 4 4"/></svg></span></div><div class="ui-making-copy"><strong>'+esc(copy[0])+'</strong><span>'+esc(copy[1])+'</span></div><span class="ui-making-progress" aria-hidden="true"><i></i><i></i><i></i></span></div>';
+}
+function uiCanvas(job,files,actions,copy){
+  const labels={reference:'参考图',start:'游戏首页','level-select':'选关页',gameplay:'游戏页','result-win':'胜利页','result-lose':'失败页'};
+  const making=uiMakingStatuses.has(job.status), items=making?[{key:'__making__',name:'制作中',making:true}]:[];
+  if(job.uiReference||job.uiPreview)items.push({key:'reference',name:'参考图',url:job.uiReference||job.uiPreview});
+  for(const screen of job.uiScreens||[]){if(!['ui-reference','ui-preview'].includes(screen.name))items.push({key:screen.name,name:labels[screen.name]||screen.name,url:screen.url});}
+  const readyPages=items.filter(item=>item.key!=='reference');
+  const reviewHome=job.status==='ui_review'&&items.some(item=>item.key==='start')?'start':null;
+  const selectedKey=selectedUiTargets[job.id]||(making?'__making__':reviewHome||items[0]?.key)||'reference';
+  const selected=items.find(item=>item.key===selectedKey)||items[0];
+  if(selected)selectedUiTargets[job.id]=selected.key;
+  const tabs=items.map(item=>'<button class="ui-tab '+(selected?.key===item.key?'active':'')+'" data-action="ui-target" data-id="'+esc(job.id)+'" data-target="'+esc(item.key)+'">'+esc(item.name)+'</button>').join('');
+  const documentTools=files||'<em class="small muted">设计文档生成后显示</em>';
+  const makingCopy=uiMakingCopy(job);
+  const completed=(job.uiScreens||[]).filter(screen=>['start','level-select','gameplay','result-win','result-lose'].includes(screen.name)).length;
+  const makingStatus=job.status==='ui_pages_design'&&completed?('已完成 '+completed+' / 5 · 其余页面继续生成'):makingCopy[0];
+  const makingBadge=making&&selected?'<span class="canvas-making-badge" role="status">'+esc(makingStatus)+'</span>':'';
+  const canvas=selected?.making?uiMakingCanvas(job):selected?makingBadge+'<img src="'+esc(selected.url)+'" alt="'+esc(selected.name)+'">':making?uiMakingCanvas(job):'<div class="canvas-empty">当前版本还没有可展示的 UI 图片</div>';
+  const importTarget=selected?.key&&selected.key!=='__making__'?selected.key:'reference';
+  const importAllowed=!making&&(['ui_review','ui_reference_review','review','blocked'].includes(job.status));
+  const importTitle=importAllowed?'导入图片替换当前页面':'UI 制作或验收完成后才能导入页面';
+  return '<div class="design-canvas"><div class="ui-tabs" role="tablist" aria-label="UI 页面">'+tabs+'</div><div class="canvas-main"><div class="canvas-tools"><button class="canvas-tool" disabled title="后续加入选择工具">↖</button><button class="canvas-tool" disabled title="后续加入标注工具">✎</button><button class="canvas-tool" disabled title="后续加入框选工具">□</button><button class="ghost canvas-import" type="button" data-action="ui-input" data-id="'+esc(job.id)+'" data-target="'+esc(importTarget)+'" '+(importAllowed?'':'disabled')+' title="'+esc(importTitle)+'">＋ 导入当前页面</button><details class="canvas-doc-menu"><summary class="ghost">设计资料</summary><div class="canvas-doc-popover">'+documentTools+'</div></details><span>工具预留区</span></div><div class="canvas-stage">'+canvas+'</div></div></div><p class="flow-caption">'+copy+'</p><div class="actions">'+actions+'</div>';
+}
+function productionFileButton(job,file,label){return '<button class="ghost" data-action="production-file" data-id="'+esc(job.id)+'" data-file="'+esc(file)+'">'+esc(label)+'</button>';}
+function renderContractCard(job){
+  const contract=job.productionRenderContract;
+  if(!contract||!contract.analysisComplete)return '';
+  const slices=(contract.nineSliceAssets||[]).map(item=>{
+    const inset=item.nineSlice||{};
+    return '<li><strong>'+esc(item.assetId)+'</strong> · L'+esc(inset.left)+' / R'+esc(inset.right)+' / T'+esc(inset.top)+' / B'+esc(inset.bottom)+'</li>';
+  }).join('');
+  const issues=(contract.dimensionIssues||[]).map(item=>'<li>'+esc(item.filename)+'：现有 '+esc((item.actual||[]).join('×'))+'，合同 '+esc((item.expected||[]).join('×'))+'</li>').join('');
+  const failed=contract.downstreamFailed;
+  return '<section class="render-contract-card '+(failed?'failed':'')+'"><div class="render-contract-head"><strong>九宫格分析已完成</strong>'+tag(failed?'后续素材制作失败':contract.state==='completed'?'已随生产包交付':'分析结果已保存',failed?'red':'green')+'</div><div class="render-contract-facts">'+tag('已检查 '+contract.reviewedPageCount+'/5 页','green')+tag('候选 '+contract.targetCount+' 项','gray')+tag('九宫格 '+contract.nineSliceCount+' 项','purple')+tag('普通 Sprite '+contract.spriteCount+' 项','gray')+'</div>'+(slices?'<details><summary>查看九宫格素材与切片值</summary><ul class="render-contract-list">'+slices+'</ul></details>':'')+(issues?'<div class="render-contract-issues"><strong>阻塞原因：'+contract.dimensionIssues.length+' 张旧素材尺寸与合同不一致</strong><ul class="render-contract-list">'+issues+'</ul></div>':failed?'<div class="render-contract-issues"><strong>九宫格结果已保留</strong>失败发生在后续素材制作，可直接继续，不需要重新分析九宫格。</div>':'')+'</section>';
+}
+function developmentCanvas(job,files,actions){
+  const attempt=job.attempts?.[0]||{}, runStage=attempt.run?.stage;
+  const completed=['test','main_review_qa','review','done'].includes(job.status)||(job.status==='blocked'&&runStage==='test');
+  const failed=job.status==='blocked'&&runStage!=='test';
+  const running=['queued','develop','main_review_develop','build'].includes(job.status);
+  const state=completed?'complete':failed?'failed':running?'running':'waiting';
+  const build='build-'+String(job.attempt).padStart(3,'0');
+  const phase={
+    queued:['正在准备开发环境','开发任务已进入队列，正在冻结 PRD、UI 和正式素材输入。'],
+    develop:['开发 Agent 正在构建游戏','正在创建独立工程、编写玩法脚本并接入已确认素材。'],
+    main_review_develop:['主 Agent 正在验收开发结果','正在检查玩法实现、场景结构和正式素材接入记录。'],
+    build:['正在执行 Cocos 构建','工程代码已经生成，正在构建可预览版本。']
+  };
+  const copy=completed?['开发完成','工程、玩法脚本与正式素材已经完成构建，开发产物已交给 QA Agent。']:failed?['开发构建需要处理',job.note||'开发任务未完成，请查看记录后重新安排开发。']:running?(phase[job.status]||['开发 Agent 正在执行','正在生成当前游戏工程。']):['等待开发构建','生产输入确认后，开发 Agent 会在这里创建游戏工程。'];
+  const badge=completed?'开发完成':failed?'构建中断':running?'开发 Agent 正在执行':'等待派发';
+  const activeIndex={queued:0,develop:1,main_review_develop:2,build:3}[job.status]??-1;
+  const stepLabels=['创建工程','编写玩法','接入素材','构建预览'];
+  const steps=stepLabels.map((label,index)=>'<span class="development-build-step '+(completed||index<activeIndex?'done':index===activeIndex?'active':'')+'">'+label+'</span>').join('');
+  const activity=running?'<div class="development-progress" aria-hidden="true"><span></span></div><div class="development-build-steps">'+steps+'</div><div class="development-build-log" aria-label="开发构建进度"><span>'+esc(copy[1])+'</span><span>'+esc(job.note||'开发 Agent 正在持续写入构建结果。')+'</span><span>完成后将在当前画布显示“开发完成”</span></div>':completed?'<div class="development-build-steps">'+steps+'</div><div class="development-complete-meta"><span>独立工程已生成</span><span>正式素材已接入</span><span>构建记录已归档</span></div>':failed?'<div class="development-build-log"><span>'+esc(job.note||'任务执行中断')+'</span><span>可通过上方记录查看原因并重新安排开发</span></div>':'';
+  return '<div class="development-canvas"><div class="development-canvas-toolbar"><strong>'+esc(build)+'</strong><span>'+esc(labels[job.status]||job.status)+'</span><div class="development-canvas-actions">'+files+actions+'</div></div><div class="development-canvas-stage"><div class="development-build-state '+state+'" role="status" aria-live="polite"><span class="development-build-icon">'+agentGlyph('development')+'</span><span class="development-build-badge">'+esc(badge)+'</span><h4>'+esc(copy[0])+'</h4><p>'+esc(copy[1])+'</p>'+activity+'</div></div></div>';
+}
+function levelCanvas(job){
+  const running=['level_queued','level_design','main_review_level'].includes(job.status), failed=blockedProductionStage(job)==='level', complete=Boolean(job.levelPlan);
+  const version=job.levelVersion||job.prdVersion||'等待 PRD';
+  const levelLabels={'LEVEL-DESIGN.md':'关卡设计文档','level-plan.json':'结构化关卡配置','level-change-plan.json':'关卡增量计划'};
+  const files=(job.levelFiles||[]).map(file=>'<button class="ghost" data-action="level-file" data-id="'+esc(job.id)+'" data-file="'+esc(file)+'">'+esc(levelLabels[file]||file)+'</button>').join('');
+  if(complete)return '<div class="development-canvas"><div class="development-canvas-toolbar"><strong>关卡方案 '+esc(version)+'</strong><span>已通过主 Agent 验收</span><div class="development-canvas-actions">'+files+'</div></div><div class="development-canvas-stage level-document-stage"><pre class="prd-inline-preview level-document">'+esc(job.levelPlan)+'</pre></div></div>';
+  const activeIndex={level_queued:0,level_design:1,main_review_level:3}[job.status]??-1;
+  const stepLabels=['分析核心循环','配置首版关卡','编写教学与难度','生成 QA 验收条件'];
+  const steps=stepLabels.map((label,index)=>'<span class="development-build-step '+(index<activeIndex?'done':index===activeIndex?'active':'')+'">'+label+'</span>').join('');
+  const title=failed?'关卡策划需要处理':running?'关卡策划 Agent 正在生成文档':'等待关卡策划任务';
+  const note=failed?(job.note||'关卡方案未通过，请重新安排关卡策划。'):running?(job.note||'正在把玩法转换成可实现、可测试的关卡方案。'):'确认 PRD 后开始生成关卡方案。';
+  return '<div class="development-canvas"><div class="development-canvas-toolbar"><strong>关卡方案 '+esc(version)+'</strong><span>'+esc(labels[job.status]||job.status)+'</span></div><div class="development-canvas-stage"><div class="development-build-state '+(failed?'failed':running?'running':'waiting')+'" role="status" aria-live="polite"><span class="development-build-icon">'+agentGlyph('level')+'</span><span class="development-build-badge">'+(failed?'关卡策划中断':running?'文档生成中':'等待派发')+'</span><h4>'+esc(title)+'</h4><p>'+esc(note)+'</p>'+(running?'<div class="development-progress" aria-hidden="true"><span></span></div>':'')+'<div class="development-build-steps level-making-steps">'+steps+'</div></div></div></div>';
+}
+function productionDetail(job,key){
+  const attempt=job.attempts?.[0]||{}, review=attempt.review, input=job.inputs||{};
+  if(key==='proposal'){
+    const busy=['level_queued','level_design','main_review_level','ui_queued','ui_design','main_review_ui','ui_pages_queued','ui_pages_design','production_queued','art_design','asset_qa','asset_repair_queued','asset_repair','main_review_art','motion_design','main_review_motion','audio_design','main_review_audio','queued','develop','main_review_develop','build','test','main_review_qa'].includes(job.status);
+    const versions=job.prdVersions||[], hasPrd=versions.length>0, productPhase=['product_draft','product_review'].includes(job.status);
+    if(!hasPrd){
+      const info=job.projectInfo||{};
+      const output='<div class="prd-empty"><h3>项目已建立，尚未形成玩法 PRD</h3><p>可在右侧告诉主 Agent 想做什么游戏，也可以直接导入外部 PRD。</p><div class="project-info-strip"><span>'+esc(info.engineLabel||'Cocos Creator')+'</span><span>'+esc(info.deviceLabel||'手机')+'</span><span>'+esc(info.orientationLabel||'竖屏')+'</span></div><div class="actions">'+buttons('import-prd','导入外部 PRD',job.id,'secondary')+'</div></div>';
+      return '<div class="production-detail"><h3>玩法提案 · 主 Agent</h3>'+agentSplit(output,conversationPanel(job,'product','draft','prd'))+'</div>';
+    }
+    const selectedVersion=selectedPrdVersions[job.id]||job.prdVersion||versions[0].version;
+    const selectedCopy=versions.find(item=>item.version===selectedVersion)||versions[0];
+    const options=versions.map(item=>'<option value="'+esc(item.version)+'" '+(item.version===selectedCopy.version?'selected':'')+'>'+esc(item.version+(item.version===job.prdVersion?' · 当前':' · 历史')+(item.status==='draft'?' · 草稿':''))+'</option>').join('');
+    const actions=productPhase?buttons('import-prd','导入外部 PRD',job.id)+buttons('confirm-prd','确认 PRD，开始关卡策划',job.id,'primary'):'';
+    const output='<div class="prd-preview-tools"><label>文案版本<select data-action="prd-version" data-id="'+esc(job.id)+'">'+options+'</select></label><span class="small muted">'+(busy?'任务执行中，完成后可在右侧对话修改':'在右侧对话继续修改会生成新版本；确认前不会启动 UI')+'</span></div>'+(selectedCopy.changeSummary?'<p class="prd-change-summary">版本说明：'+esc(selectedCopy.changeSummary)+'</p>':'')+'<pre class="prd-inline-preview" aria-label="'+esc(selectedCopy.version)+' 产品文案预览">'+esc(selectedCopy.brief)+'</pre><div class="actions">'+actions+'</div>';
+    return '<div class="production-detail"><h3>玩法提案 · 主 Agent</h3>'+agentSplit(output,conversationPanel(job,'product',selectedCopy.version,'prd'))+'</div>';
+  }
+  if(key==='level'){
+    const retry=blockedProductionStage(job)==='level'?'<div class="actions">'+buttons('retry','重新安排关卡策划',job.id,'primary')+'</div>':'';
+    return '<div class="production-detail"><h3>关卡策划 · 关卡策划 Agent</h3>'+agentSplit(levelCanvas(job)+retry,conversationPanel(job,'level',job.levelVersion||job.prdVersion||'pending','level-plan'))+'</div>';
+  }
+  if(key==='graybox'){
+    const files=(attempt.files||[]).filter(file=>['assignment.json','result.json','main-review-development.json','qa-assignment.json','review.json','main-review-qa.json','gameplay-regression.json','gameplay-playing.png','gameplay-win.png','gameplay-loss.png'].includes(file)).map(file=>artifactButton(file,job.attempt)).join('');
+    const ready=job.status==='review'&&job.developmentMode==='graybox';
+    const failed=job.status==='blocked'&&job.developmentMode==='graybox';
+    const actions=ready
+      ?(job.projectInfo?.productionMode==='prototype'
+        ?buttons('convert-prototype','沿用灰盒，转完整制作',job.id,'primary')
+        :buttons('approve-graybox','灰盒通过，进入 UI 设计',job.id,'primary')+buttons('retry-graybox','调整并重跑灰盒',job.id))
+      :failed?buttons('retry-graybox','重新运行纯灰盒',job.id,'primary'):'';
+    const output=developmentCanvas(job,files,actions);
+    return '<div class="production-detail"><h3>灰盒验证 · 开发 Agent / QA Agent</h3>'+agentSplit(output,conversationPanel(job,'qa','build-'+String(job.attempt).padStart(3,'0'),'qa'))+'</div>';
+  }
+  if(key==='ui'){
+    const referenceReady=job.status==='ui_reference_review', ready=job.status==='ui_review', running=['ui_queued','ui_design','ui_pages_queued','ui_pages_design','main_review_ui'].includes(job.status), canStart=job.status==='review'||blockedProductionStage(job)==='ui', canResume=!!job.uiCanResumePages;
+    const canProduce=canStart&&input.ui&&!job.productionApprovedVersion;
+    const uiLabels={'reference-brief.md':'参考图设计规范','page-map.md':'页面与地图说明','asset-plan.md':'素材拆解清单','required-assets.json':'必需素材逐项合同','handoff.md':'素材提取交接表','ui-page-review.json':'页面语义验收','reference-assignment.json':'参考图任务派发单','reference-main-review.json':'主 Agent 参考图验收','pages-assignment.json':'完整页面任务派发单','main-review.json':'主 Agent 完整 UI 验收'};
+    const files=(job.uiFiles||[]).map(file=>uiFileButton(job,file,uiLabels[file]||file)).join('');
+    const copy=canResume?'五张完整 UI 页面和已生成资料均已保留，但任务在正式发布前超时。可以先切换左侧页面预览，再继续整理并发布。':referenceReady?'首张 UI 参考图已经过主 Agent 验收。请确认画风、地图视角、玩法区域和 HUD 层级；确认后才会扩展其他页面。':ready?'游戏首页、选关页、游戏页和胜负页面已经过主 Agent 验收。请检查页面一致性和素材清单。':running?esc(job.note):canProduce?esc((job.uiApprovedVersion||job.uiVersion)+' 完整 UI 已经通过；这是旧项目，可直接补走素材制作。'):input.ui?esc((job.uiApprovedVersion||job.uiVersion)+' 完整 UI 已批准并冻结。'):job.uiVersion?esc(job.uiVersion+' UI 参考图已存在。'):'当前项目还没有 UI 参考图。';
+    const actions=job.uiCanResumeReference?buttons('resume-ui-reference','验收并发布已有参考图',job.id,'primary'):canResume?buttons('resume-ui-pages','继续整理并发布',job.id,'primary')+buttons('start-ui','放弃现有页面并重新设计',job.id):referenceReady?buttons('approve-ui-reference','确认参考图并设计其他页面',job.id,'primary')+buttons('retry-ui-reference','退回参考图修改',job.id):ready?buttons('approve-ui','通过完整 UI 并进入素材制作',job.id,'primary')+buttons('retry-ui','退回完整 UI 修改',job.id):canProduce?buttons('start-production','进入素材制作',job.id,'primary')+buttons('start-ui','调整现有 UI',job.id):canStart?buttons('start-ui',input.ui?'调整现有 UI':'让 UI Agent 生成参考图',job.id,'primary'):'';
+    const output=uiCanvas(job,files,actions,copy), selectedTarget=selectedUiTargets[job.id]||'reference', target=selectedTarget==='__making__'?'task':selectedTarget;
+    return '<div class="production-detail"><h3>UI 设计 · 小游戏 UI / 场景设计 Agent</h3>'+agentSplit(output,conversationPanel(job,'ui',job.uiVersion||'pending',target))+'</div>';
+  }
+  if(key==='production'){
+    const summary=job.productionSummary||{}, ready=job.status==='production_review', approved=!!job.productionApprovedVersion;
+    const art=summary.art, motion=summary.motion, audio=summary.audio;
+    const productionLabels={'nine-slice-analysis.json':'九宫格逐页分析','required-assets.json':'最终素材渲染合同','art-assignment.json':'美术任务派发单','art-report.md':'美术交付说明','ui-asset-qa-assignment.json':'UI 素材 QA 派发单','ui-asset-qa.json':'UI 素材 QA 报告','art-main-review.json':'主 Agent 美术验收','motion-assignment.json':'动画任务派发单','motion-report.md':'动画交付说明','motion-spec.json':'动画规格','motion-main-review.json':'主 Agent 动画验收','audio-assignment.json':'音效任务派发单','audio-library-selection.json':'参考音效选择记录','audio-report.md':'音效交付说明','audio-events.json':'音效事件映射','audio-main-review.json':'主 Agent 音效验收'};
+    const files=(job.productionFiles||[]).filter(file=>productionLabels[file]).map(file=>productionFileButton(job,file,productionLabels[file])).join('');
+    const copy=ready?'美术、UI 素材 QA、动画和音效已经验收，请确认后再进入开发。':approved?'当前生产包已确认并冻结到开发输入。':['asset_repair_queued','asset_repair'].includes(job.status)?'正在只返修选中的素材，原图、意见和参考图会保留在修订记录中。':job.status==='art_design'?'美术 Agent 正在补齐、修复并统一素材。':job.status==='asset_qa'?'QA 正在用独立素材重拼五张批准页面，不通过不会进入动画和开发。':job.status==='motion_design'?'动画 Agent 正在判断并制作序列帧或 Tween 规格。':job.status==='audio_design'?'音效设计 Agent 正在定义点击、反馈、消除与结算声音。':['main_review_art','main_review_motion','main_review_audio'].includes(job.status)?'岗位已经交付，主 Agent 正在检查产出物和验收证据。':'UI 通过后会由主 Agent派发美术、UI 素材 QA、动画和音效任务。';
+    const waitingButton=['production_queued','art_design','asset_qa','main_review_art','motion_design','main_review_motion','audio_design','main_review_audio','asset_repair_queued','asset_repair'].includes(job.status)?'<button class="secondary" disabled>'+esc(['asset_repair_queued','asset_repair'].includes(job.status)?'所选素材返修中':['audio_design','main_review_audio'].includes(job.status)?'音效验收通过后可确认':['motion_design','main_review_motion'].includes(job.status)?'动画完成后进入音效设计':job.status==='asset_qa'?'UI 素材 QA 通过后进入动画':'素材制作完成后可确认')+'</button>':'';
+    const developmentFailed=approved&&blockedProductionStage(job)==='development';
+    const resume=canResumeProduction(job)&&!showProductionResumeInQaCard(job);
+    const actions=ready?files+buttons('approve-production','通过素材并进入开发',job.id,'primary')+buttons('retry-production','退回素材修改',job.id):developmentFailed?files+buttons('retry-production','退回素材制作',job.id)+buttons('retry-development','基于当前工程增量修改',job.id,'primary'):resume?files+buttons('start-production','继续素材制作',job.id,'primary'):files+waitingButton;
+    const canvas=assetCanvas(job), asset=selectedProductionAsset(job);
+    const output=renderContractCard(job)+nineSlicePreviewCard(job)+uiAssetQaCard(job)+assetOverviewCard(job)+canvas+audioOutputPanel(job)+'<p class="flow-caption">'+esc(copy)+'</p>'+productionProgress(job)+'<div class="production-inputs">'+(art?tag(art.required?'需要补充美术':'现有美术足够',art.required?'gold':'green'):'')+(motion?tag(motion.required?'需要动画 · '+motion.mode:'无需动画',motion.required?'gold':'green'):'')+(audio?tag('音效事件与试听文件已交付','green'):'')+'</div><div class="actions">'+actions+'</div>';
+    const chat=asset?.kind==='art'?conversationPanel(job,'asset',job.productionVersion||'pending',asset.name):conversationPanel(job,'production',job.productionVersion||'pending',asset?.kind==='motion'?'motion':asset?.name||'production');
+    return '<div class="production-detail"><h3>素材制作 · 美术 / UI 素材 QA / 动画 / 音效</h3>'+agentSplit(output,chat)+'</div>';
+  }
+  if(key==='development'){
+    const files=(attempt.files||[]).filter(file=>['assignment.json','result.json','main-review-development.json','art-usage-validation.json','git-version.json'].includes(file)).map(file=>artifactButton(file,job.attempt)).join('');
+    const blockedStage=blockedProductionStage(job);
+    const developmentRetryLabel=!job.productionApprovedVersion&&job.productionVersion?(job.productionRenderContract?.analysisComplete?((job.productionRenderContract.dimensionIssues||[]).length?'修复素材尺寸并继续':'继续素材制作'):'补做九宫格分析'):'基于当前工程增量修改';
+    const graybox=buttons('retry-graybox','启动纯灰盒测试',job.id,'primary');
+    const retry=blockedStage==='qa'
+      ?graybox+buttons('start-ui','退回 UI 设计',job.id)+buttons('retry-production','退回素材制作',job.id)+buttons('retry-development',developmentRetryLabel,job.id)
+      :blockedStage==='development'?graybox+buttons('start-ui','退回 UI 设计',job.id)+buttons('retry-production','退回素材制作',job.id)+buttons('retry-development','基于当前工程增量修改',job.id):'';
+    const output=renderContractCard(job)+developmentCanvas(job,files,retry);
+    return '<div class="production-detail"><h3>开发构建 · 开发 Agent</h3>'+agentSplit(output,conversationPanel(job,'development','build-'+String(job.attempt).padStart(3,'0'),'development'))+'</div>';
+  }
+  if(key==='qa'){
+    const files=(attempt.files||[]).filter(file=>['qa-assignment.json','review.json','main-review-qa.json','gameplay-regression.json','gameplay-playing.png','gameplay-win.png','gameplay-loss.png'].includes(file)).map(file=>artifactButton(file,job.attempt)).join('');
+    const developmentRetryLabel=!job.productionApprovedVersion&&job.productionVersion?(job.productionRenderContract?.analysisComplete?((job.productionRenderContract.dimensionIssues||[]).length?'修复素材尺寸并继续':'继续素材制作'):'补做九宫格分析'):'基于当前工程增量修改';
+    const retry=['qa','development'].includes(blockedProductionStage(job))
+      ?buttons('retry-graybox','启动纯灰盒测试',job.id,'primary')+buttons('start-ui','退回 UI 设计',job.id)+buttons('retry-production','退回素材制作',job.id)+buttons('retry-development',developmentRetryLabel,job.id):'';
+    const output=renderContractCard(job)+'<p class="flow-caption">'+esc(review?.summary||'等待开发构建完成后执行启动检查。')+'</p><div class="actions">'+files+retry+'</div>';
+    return '<div class="production-detail"><h3>质量验收 · QA Agent</h3>'+agentSplit(output,conversationPanel(job,'qa','build-'+String(job.attempt).padStart(3,'0'),'qa'))+'</div>';
+  }
+  const summary=job.projectSummary?'<details class="project-summary" open><summary>查看从玩法提案到最终验收的项目总结</summary><pre class="prd-inline-preview">'+esc(job.projectSummary)+'</pre></details>':'';
+  const output='<p class="flow-caption">'+(job.status==='review'?'验收证据已就绪，请打开试玩检查核心玩法、UI、动效和声音。':job.status==='done'?'当前构建已经通过你的最终验收，项目总结已生成。':'开发验收通过后，将在这里等待你最终试玩。')+'</p><div class="actions">'+(job.playable?buttons('play','打开试玩',job.id,'primary'):'')+(job.status==='review'?buttons('approve','通过最终验收',job.id,'secondary'):'')+(['blocked','review'].includes(job.status)?buttons('retry','退回 / 重试',job.id):'')+'</div>'+summary;
+  return '<div class="production-detail"><h3>最终试玩 · 你</h3>'+agentSplit(output,conversationPanel(job,'final','build-'+String(job.attempt).padStart(3,'0'),'final'))+'</div>';
+}
+function productionFlow(job){
+  const selected=syncSelectedStage(job);
+  return '<section class="card stage-output-card">'+productionDetail(job,selected)+'</section>';
+}
+function projectOverview(job){
+  syncSelectedStage(job);
+  const info=job.projectInfo||{};
+  const taskActions=(stoppableTaskStatuses.has(job.status)?buttons('stop-task','停止任务',job.id,'danger'):'')+buttons('folder','打开项目目录',job.id);
+  return '<header class="project-head project-overview"><div class="project-overview-copy"><p class="eyebrow">本机项目 / '+version(job)+'</p><h1>'+esc(job.title)+'</h1><div class="meta live-meta"><span>当前阶段 '+esc(labels[job.status]||job.status)+'</span><span>负责人 '+esc(job.activeTask?.role||'主 Agent')+'</span><span>'+esc(info.productionModeLabel||'完整制作')+'</span><span>'+esc(info.engineLabel||'Cocos Creator')+'</span><span>'+esc(info.deviceLabel||'手机')+' · '+esc(info.orientationLabel||'竖屏')+'</span></div></div><div class="overview-flow" aria-label="项目协作进度">'+
+    productionNode(job,'proposal','玩法提案',[productionPerson('主 Agent','main')])+'<span class="production-arrow">→</span>'+
+    productionNode(job,'level','关卡策划',[productionPerson('关卡','level')])+'<span class="production-arrow">→</span>'+
+    productionNode(job,'graybox','灰盒验证',[productionPerson('开发','development'),productionPerson('QA','qa')])+'<span class="production-arrow">→</span>'+
+    productionNode(job,'ui','UI 设计',[productionPerson('UI 设计','ui')])+'<span class="production-arrow">→</span>'+
+    productionNode(job,'production','素材制作',[productionPerson('美术','art'),productionPerson('素材 QA','qa'),productionPerson('动画','motion'),productionPerson('音效','audio')])+'<span class="production-arrow">→</span>'+
+    productionNode(job,'development','开发构建',[productionPerson('开发','development')])+'<span class="production-arrow">→</span>'+
+    productionNode(job,'qa','QA 验收',[productionPerson('QA','qa')])+'<span class="production-arrow production-down">→</span>'+
+    productionNode(job,'final','最终验收',[productionPerson('你','user')],'production-final')+'</div><div class="project-overview-action">'+taskActions+'</div></header>';
+}
+function attemptHistory(job){
+  const cleanup=job.attempt>1?buttons('cleanup-packages','清理旧构建包',job.id):'';
+  return '<section class="card"><div class="head"><h2>版本记录</h2>'+cleanup+'</div><div class="attempt-list">'+job.attempts.map(item=>{
+    const review=item.review, run=item.run, failure=item.failure;
+    const tone={passed:'green',failed:'red',returned:'red',running:'purple',waiting:'gold'}[item.displayStatus]||'gray';
+    const current=item.attempt===job.attempt;
+    const updated=current&&job.activeTask?.updatedAt?stamp(job.activeTask.updatedAt*1000):stamp(run?.updated_at);
+    const summary=current?job.note:item.displayStatus==='superseded'?'该版本已由后续版本取代。':review?.summary||(failure?'该版本执行失败，未产出可验收结果。':'历史版本已保留。');
+    const attemptActions=(item.playable?'<button class="primary" data-action="play-version" data-attempt="'+item.attempt+'" data-id="'+esc(job.id)+'">打开该版试玩</button>':'')+
+      (item.deletable?'<button class="danger" data-action="delete-version" data-attempt="'+item.attempt+'" data-id="'+esc(job.id)+'">删除失败版本</button>':'');
+    return '<article class="attempt-card '+(current?'current':'')+'"><div class="head"><strong>'+esc(item.build)+'</strong><span class="attempt-time">'+esc(updated?updated+' 更新':'')+'</span>'+tag(item.displayLabel||'记录不完整',tone)+'</div><p class="attempt-summary">'+esc(summary)+'</p>'+
+      (attemptActions?'<div class="attempt-actions">'+attemptActions+'</div>':'')+'</article>';
+  }).join('')+'</div></section>';
+}
+function technicalRecords(job){
+  const task=job.activeTask||{};
+  const productionLogs=(job.productionFiles||[]).filter(file=>file.endsWith('.log')).map(file=>productionFileButton(job,file,file==='art.log'?'美术 Agent 日志':file==='ui-asset-qa.log'?'UI 素材 QA 日志':file==='audio.log'?'音效设计 Agent 日志':'动画 Agent 日志')).join('');
+  return '<section class="card"><details class="technical-records"><summary>技术记录（仅排障时使用）</summary><p class="small muted">提示词、固定输入、Agent 记录和原始错误统一保存在这里，默认不展示。</p><div class="technical-version"><h3>当前任务</h3><p class="small muted">'+esc(task.taskId||'等待创建')+'</p>'+productionLogs+'</div>'+job.attempts.map(item=>{
+    const run=item.run||{}, failure=item.failure;
+    return '<div class="technical-version"><h3>'+esc(item.build)+'</h3><p class="small muted">'+esc(run.role||'未记录角色')+' · '+esc(run.stage||'未记录阶段')+'</p>'+links(item.files||[],item.attempt)+(failure?'<details><summary>原始错误</summary><pre>'+esc(failure.message||'没有记录')+'</pre></details>':'')+'</div>';
+  }).join('')+'<div class="technical-version"><h3>状态变更记录</h3><div class="live-log"><ul>'+job.history.map(row=>'<li><time>'+esc(stamp(row.time*1000))+'</time>　<strong>'+esc(labels[row.status]||row.status)+'</strong> · '+esc(row.note)+'</li>').join('')+'</ul></div></div><div class="technical-version"><details><summary>PRD（Markdown）</summary><pre class="live-pre">'+esc(job.brief)+'</pre></details></div></details></section>';
+}
+function workspace(job){
+  return '<div class="stack">'+projectOverview(job)+
+   productionFlow(job)+
+   attemptHistory(job)+technicalRecords(job)+'</div>';
+}
+const marketingStatusLabels={READY:'待策划',PLANNING:'策划生成中',PLAN_REVIEW:'策划待确认',PLAN_APPROVED:'策划已批准',WRITING:'文章生成中',ARTICLE_REVIEW:'文章待确认',COMPLETED:'已完成',REVISING:'策划待返工',FAILED:'执行失败',STOPPED:'已停止'};
+const marketingStatusOrder={READY:0,REVISING:0,FAILED:0,PLANNING:1,PLAN_REVIEW:2,PLAN_APPROVED:3,WRITING:4,ARTICLE_REVIEW:5,COMPLETED:6};
+function latestMarketingArtifact(task,type){return (task.artifacts||[]).filter(item=>item.type===type).sort((a,b)=>b.version-a.version)[0];}
+function marketingStage(task){
+  const labels=['准备资料','运营策划','确认选题','文章创作','审核文章','完成'], index=Math.min(5,Math.max(0,{READY:0,REVISING:1,FAILED:1,PLANNING:1,PLAN_REVIEW:2,PLAN_APPROVED:3,WRITING:3,ARTICLE_REVIEW:4,COMPLETED:5}[task.status]??0));
+  return '<div class="marketing-stage">'+labels.map((label,i)=>'<span class="'+(i<index?'done':i===index?'active':'')+'">'+(i<index?'✓ ':'')+label+'</span>').join('')+'</div>';
+}
+function marketingTaskDetail(task){
+  if(!task)return '<section class="card"><h2>选择一条创作任务</h2><p class="muted">策划和文章会分别生成版本，并保存本次使用的人设、受众、证据与技能快照。</p></section>';
+  const plan=latestMarketingArtifact(task,'PLAN'), article=latestMarketingArtifact(task,'ARTICLE');
+  let action='';
+  if(['READY','REVISING'].includes(task.status)||(['FAILED','STOPPED'].includes(task.status)&&plan?.status!=='APPROVED')){action='<button class="primary" data-action="marketing-run" data-id="'+esc(task.id)+'" data-step="PLAN">生成运营策划</button>';}
+  if(task.status==='PLAN_REVIEW'&&plan){
+    const topics=(plan.data?.topics||[]).map((topic,index)=>'<label class="topic-option"><input type="radio" name="topic_id" value="'+esc(topic.id)+'" '+(index===0?'checked':'')+'><span><strong>'+esc(topic.title)+'</strong><small>'+esc(topic.angle)+' · '+esc(topic.why_for_audience)+'</small></span></label>').join('');
+    action='<form data-marketing-review="approve_plan" data-id="'+esc(task.id)+'"><div class="topic-list">'+topics+'</div><div class="actions"><button class="primary">批准选题，交给文章 Agent</button></div></form><form data-marketing-review="revise_plan" data-id="'+esc(task.id)+'"><label>策划修改意见<textarea name="feedback" required placeholder="说明需要调整的用户、角度或事实范围。"></textarea></label><button class="ghost">退回策划</button></form>';
+  }
+  if(task.status==='PLAN_APPROVED'||(['FAILED','STOPPED'].includes(task.status)&&plan?.status==='APPROVED'))action='<button class="primary" data-action="marketing-run" data-id="'+esc(task.id)+'" data-step="ARTICLE">生成文章</button>';
+  if(['PLANNING','WRITING'].includes(task.status))action='<button class="ghost" data-action="marketing-stop" data-id="'+esc(task.id)+'">停止生成</button>';
+  if(task.status==='ARTICLE_REVIEW'&&article)action='<div class="actions"><button class="primary" data-action="marketing-review" data-review="approve_article" data-id="'+esc(task.id)+'">批准文章</button></div><form data-marketing-review="revise_article" data-id="'+esc(task.id)+'"><label>文章修改意见<textarea name="feedback" required placeholder="指出需要修改的标题、口吻、结构或事实。"></textarea></label><button class="ghost">退回文章 Agent</button></form>';
+  const artifact=article||plan;
+  const runs=(task.runs||[]).map(run=>'<div><strong>'+esc(run.step)+' · '+esc(run.agent_code)+'</strong>　'+esc(run.status)+(run.error?' · '+esc(run.error):'')+'<br><small>'+esc(run.started_at)+'</small></div>').join('')||'<p class="muted">尚无运行记录。</p>';
+  return '<div class="stack"><section class="card"><div class="head"><div><p class="eyebrow">'+esc(task.project_title)+' / '+esc(task.build)+'</p><h2>'+esc(task.objective)+'</h2></div><span class="tag status-'+esc(task.status)+'">'+esc(marketingStatusLabels[task.status]||task.status)+'</span></div>'+marketingStage(task)+'<div class="dev-facts"><div class="dev-fact"><strong>平台</strong><span>'+esc(task.platform)+'</span></div><div class="dev-fact"><strong>发布者</strong><span>'+esc(task.persona?.name||'未记录')+'</span></div><div class="dev-fact"><strong>目标用户</strong><span>'+esc(task.audience?.name||'未记录')+'</span></div><div class="dev-fact"><strong>选题</strong><span>'+esc(task.selected_topic||'待选择')+'</span></div></div>'+action+'</section>'+(artifact?'<section class="card"><div class="head"><h2>'+(article?'文章':'运营策划')+' v'+artifact.version+'</h2>'+tag(artifact.status,artifact.status==='APPROVED'?'green':'gold')+'</div><div class="marketing-artifact">'+esc(artifact.body)+'</div></section>':'')+'<section class="card"><details><summary><strong>智能体运行记录</strong></summary><div class="run-list">'+runs+'</div></details></section></div>';
+}
+function marketingTasksView(){
+  const tasks=marketing.tasks||[], task=tasks.find(item=>item.id===marketingTaskId)||tasks[0];if(task&&!marketingTaskId)marketingTaskId=task.id;
+  const canCreate=Boolean(marketing.projects?.length);
+  const list=tasks.map(item=>'<button class="marketing-task '+(task?.id===item.id?'active':'')+'" data-action="marketing-select-task" data-id="'+esc(item.id)+'"><strong>'+esc(item.project_title)+' · '+esc(item.objective)+'</strong><small>'+esc(item.build)+' · '+esc(marketingStatusLabels[item.status]||item.status)+'</small></button>').join()||'<p class="muted">还没有创作任务。最终验收通过的项目可以在这里开始运营策划。</p>';
+  return '<div class="marketing-shell"><section class="card"><div class="head"><div><h2>创作任务</h2><p class="muted">'+(canCreate?'已验收构建 → 运营策划 → 选题确认 → 文章 Agent':'当前没有通过最终试玩的构建。项目通过最终试玩后，即可新建创作任务。')+'</p></div><button class="primary" data-action="marketing-new-task" '+(canCreate?'':'disabled')+'>＋ 新建创作任务</button></div></section><div class="marketing-grid"><section class="card"><div class="marketing-list">'+list+'</div></section>'+marketingTaskDetail(task)+'</div></div>';
+}
+function marketingAgentsView(){
+  const agents=marketing.agents||[], icons={'main-agent':'主','product-planner':'策','level-designer':'关','ui-designer':'UI','art-designer':'美','motion-designer':'动','audio-designer':'音',developer:'开',qa:'验','marketing-planner':'运','article-writer':'文'};
+  const group=(domain,title,description)=>{const items=agents.filter(agent=>agent.domain===domain);return '<section class="card"><div class="head"><div><h2>'+title+'</h2><p class="muted">'+description+'</p></div>'+tag(items.length+' 个 Agent',domain==='GAME'?'purple':'green')+'</div><div class="marketing-config-grid">'+items.map(agent=>'<article class="marketing-config-card"><div class="head"><span class="icon">'+esc(icons[agent.code]||'智')+'</span>'+tag(agent.enabled?'已启用':'已停用',agent.enabled?'green':'gray')+'</div><p class="eyebrow">'+esc(agent.stage||'未分配阶段')+'</p><h3>'+esc(agent.name)+'</h3><p>'+esc(agent.role_description)+'</p><small class="muted">'+esc(agent.code)+' · 配置 v'+agent.config_version+' · '+agent.timeout_seconds+' 秒 · 最多 '+agent.max_attempts+' 次 · '+(agent.skills||[]).length+' 项工作方法</small><br><button class="ghost" data-action="marketing-edit-agent" data-id="'+esc(agent.code)+'">优化智能体</button></article>').join('')+'</div></section>';};
+  return '<div class="stack">'+group('GAME','游戏制作智能体','从玩法提案到最终验收的统一岗位目录；生产任务会读取这里保存的配置。')+group('MARKETING','运营制作智能体','只基于最终验收通过的构建与证据开展内容运营。')+'</div>';
+}
+function marketingProfilesView(){
+  const groups=[['persona','发布者人设'],['audience','目标用户'],['channel','渠道配置']];
+  return groups.map(([kind,label])=>'<section class="card"><div class="head"><h2>'+label+'</h2><button class="ghost" data-action="marketing-new-profile" data-kind="'+kind+'">＋ 新建</button></div><div class="marketing-config-grid">'+(marketing.profiles||[]).filter(item=>item.kind===kind).map(item=>'<article class="marketing-config-card"><div class="head"><h3>'+esc(item.name)+'</h3>'+tag('v'+item.version,'purple')+'</div><p>'+esc(Object.values(item.data||{}).flat().join(' · ').slice(0,180))+'</p><button class="ghost" data-action="marketing-edit-profile" data-id="'+esc(item.id)+'">编辑并创建新版本</button></article>').join('')+'</div></section>').join('');
+}
+function marketingSkillsView(){return '<div class="marketing-config-grid">'+(marketing.skills||[]).map(item=>'<article class="marketing-config-card"><div class="head"><h3>'+esc(item.name)+'</h3>'+tag(item.status,item.status==='ACTIVE'?'green':'gray')+'</div><code>'+esc(item.code)+'</code><p>'+esc(item.content.slice(0,150))+'</p><small class="muted">'+esc(item.type)+' · v'+item.version+' · 优先级 '+item.priority+'</small><br><button class="ghost" data-action="marketing-edit-skill" data-id="'+esc(item.id)+'">编辑技能</button></article>').join('')+'</div>';}
+function agentCenterView(){
+  const tabs=[['agents','智能体'],['profiles','内容身份与受众'],['skills','技能库']];
+  const activeTab=['agents','profiles','skills'].includes(marketingTab)?marketingTab:'agents';
+  const body=activeTab==='profiles'?marketingProfilesView():activeTab==='skills'?marketingSkillsView():marketingAgentsView();
+  return '<div class="marketing-shell"><section class="card"><div class="head"><div><h2>智能体中心</h2><p class="muted">统一管理游戏制作与运营 Agent。岗位配置和工作方法会在任务开始时冻结为运行快照，后续优化从这里统一生效。</p></div></div><div class="marketing-tabs">'+tabs.map(([key,label])=>'<button class="'+(activeTab===key?'active':'')+'" data-action="marketing-tab" data-id="'+key+'">'+label+'</button>').join('')+'</div></section>'+body+'</div>';
+}
+function render(){
+  const active=jobs.find(job=>job.id===current)||jobs[0];
+  $('page-title').textContent=pages[page];
+  $('badge').textContent=jobs.filter(job=>['product_review','ui_reference_review','ui_review','production_review','review'].includes(job.status)).length;
+  for(const button of $('nav').querySelectorAll('button')){if(button.dataset.page===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');}
+  const main=$('main');
+  if(page==='desk')main.innerHTML=active?workspace(active):environmentReady()?'<section class="card"><h2>环境已就绪</h2><p class="muted">还没有游戏项目。可以让主 Agent 自主决定题材、玩法、地图场景和验收条件。</p>'+buttons('new','让主 Agent 策划新游戏','','primary')+'</section>':'<section class="card"><h2>还没有项目</h2><p class="muted">先设置 Cocos 模板和程序路径，再新建游戏。</p>'+buttons('settings','设置本机环境','','primary')+'</section>';
+  if(page==='projects')main.innerHTML=projectList(jobs,'还没有项目。');
+  if(page==='inbox')main.innerHTML=projectList(jobs.filter(job=>['product_review','ui_reference_review','ui_review','production_review','review'].includes(job.status)),'当前没有待你确认的 PRD、UI、素材或试玩项目。');
+  if(page==='marketing')main.innerHTML=marketingTasksView();
+  if(page==='agents')main.innerHTML=agentCenterView();
+  if(page==='config')main.innerHTML='<div class="config-open"><a class="ghost" href="/game-config-editor.html" target="_blank" rel="noopener">在独立窗口打开 ↗</a></div><section class="config-shell"><iframe id="config-editor-frame" title="休闲游戏配置编辑器" src="/game-config-editor.html?mode=embedded" sandbox="allow-scripts allow-same-origin allow-downloads allow-modals"></iframe></section>';
+  if(page==='settings')main.innerHTML='<section class="card live-settings"><h2>环境、目录与 Git</h2><form id="settings-form"><label>新项目根目录<div class="path-field"><input name="root" required value="'+esc(settings.root)+'"><button class="ghost" type="button" data-action="pick" data-field="root" data-kind="directory">选择目录</button></div></label><label>游戏项目 Git 仓库<input name="git" required value="'+esc(settings.git||initial.git)+'" placeholder="https://github.com/账号/games.git"></label><label>Cocos 2D 模板目录<div class="path-field"><input name="project" required value="'+esc(settings.project)+'"><button class="ghost" type="button" data-action="pick" data-field="project" data-kind="directory">选择目录</button></div></label><label>CocosCreator.exe 绝对路径<div class="path-field"><input name="cocos" required value="'+esc(settings.cocos)+'"><button class="ghost" type="button" data-action="pick" data-field="cocos" data-kind="cocos">选择文件</button></div></label><label>关卡与动效设计资料库（可选）<div class="path-field"><input name="gameDesignLibrary" value="'+esc(settings.gameDesignLibrary||initial.gameDesignLibrary)+'"><button class="ghost" type="button" data-action="pick" data-field="gameDesignLibrary" data-kind="directory">选择目录</button></div></label><label>音效设计参考库（可选）<div class="path-field"><input name="audioLibrary" value="'+esc(settings.audioLibrary||initial.audioLibrary)+'"><button class="ghost" type="button" data-action="pick" data-field="audioLibrary" data-kind="directory">选择目录</button></div></label><p class="small muted">关卡与动效 Agent 会按玩法自动选择游戏类别，读取对应索引并记录采用、改造和拒绝范围；不会照搬第三方关卡、动效或整库复制。音效 Agent 只复制最终选中的少量母版并记录来源与调整参数。项目根目录会初始化为共享 Git 仓库，每个游戏使用一个独立文件夹。</p><div id="environment-result"></div><button class="primary" id="save-settings">检查并保存</button></form></section>';
+  const assetList=main.querySelector('[data-asset-list]');
+  if(assetList)assetList.scrollTop=assetCanvasScrolls[assetList.dataset.project]||0;
+}
+let sequence=0,refreshPromise=null;
+function redirectMarkedBlankDuplicate(next){
+  const selected=next.find(job=>job.id===current)||next[0],marker='\uFF08\u7A7A\u767D\u526F\u672C\uFF09';
+  if(!selected?.title?.endsWith(marker))return;
+  const originalTitle=selected.title.slice(0,-marker.length);
+  const original=next.filter(job=>job.id!==selected.id&&job.title===originalTitle&&job.brief?.trim())
+    .sort((a,b)=>b.attempt-a.attempt)[0];
+  if(!original)return;
+  current=original.id;localStorage.setItem('zaoq-live-project',current);
+  message('已从空白副本切回原项目 '+version(original));
+}
+function refresh(){
+  if(refreshPromise)return refreshPromise;
+  refreshPromise=refreshOnce().finally(()=>{refreshPromise=null;});
+  return refreshPromise;
+}
+async function refreshOnce(){
+  const request=++sequence;
+  try{
+    const next=await api('/api/jobs');if(request!==sequence)return;
+    redirectMarkedBlankDuplicate(next);
+    const marketingNext=await api('/api/marketing');if(request!==sequence)return;
+    try{runtime=await api('/api/runtime');}
+    catch{runtime={codex:{available:false,path:'后端版本较旧，请完全退出后重新启动工作台'},mainAgent:{state:'restart',stateLabel:'需要重启工作台',message:'当前页面已更新，但后台服务仍是旧版本。'}};}
+    renderRuntime();
+    for(const job of next){
+      const uiTaskSignature=uiMakingStatuses.has(job.status)?job.status+'@'+(job.uiVersion||'pending'):'';
+      if(uiTaskSignature&&uiTaskSignatures[job.id]!==uiTaskSignature){
+        selectedUiTargets[job.id]='__making__';selectedStages[job.id]='ui';
+      }else if(!uiTaskSignature&&selectedUiTargets[job.id]==='__making__')delete selectedUiTargets[job.id];
+      uiTaskSignatures[job.id]=uiTaskSignature;
+      const assetTaskSignature=assetMakingStatuses.has(job.status)?job.status+'@'+(job.productionVersion||job.uiVersion||'pending'):'';
+      if(assetTaskSignature&&assetTaskSignatures[job.id]!==assetTaskSignature){
+        selectedProductionAssets[job.id]='__making__';
+      }else if(!assetTaskSignature&&selectedProductionAssets[job.id]==='__making__')delete selectedProductionAssets[job.id];
+      assetTaskSignatures[job.id]=assetTaskSignature;
+      const screens=(job.uiScreens||[]).filter(screen=>!['ui-reference','ui-preview'].includes(screen.name));
+      const signature=screens.map(screen=>screen.name+'@'+screen.url).join('|');
+      const previous=uiScreenSignatures[job.id];
+      if(previous!==undefined&&signature!==previous&&screens.length&&(job.status==='ui_pages_design'||job.uiCanResumePages)&&selectedUiTargets[job.id]!=='__making__'){
+        const oldNames=new Set(previous.split('|').filter(Boolean).map(item=>item.split('@')[0]));
+        const newest=[...screens].reverse().find(screen=>!oldNames.has(screen.name))||screens[screens.length-1];
+        selectedUiTargets[job.id]=newest.name;
+        selectedStages[job.id]='ui';
+      }
+      uiScreenSignatures[job.id]=signature;
+    }
+    const signature=JSON.stringify([next,marketingNext]);
+    $('connection').textContent='● 本机已连接';$('connection').className='tag green';
+    if(signature!==last){jobs=next;marketing=marketingNext;last=signature;if(page!=='settings'&&page!=='config')render();}
+  }catch(error){if(request!==sequence)return;$('connection').textContent='连接中断';$('connection').className='tag red';}
+}
+$('nav').onclick=event=>{const target=event.target.closest('[data-page]');if(target){page=target.dataset.page;render();}};
+window.addEventListener('message',event=>{
+  const frame=$('config-editor-frame'),data=event.data||{};
+  if(!frame||event.source!==frame.contentWindow||data.type!=='CONFIG_EDITOR_SAVE'||!data.payload?.config)return;
+  const config=data.payload.config,gameId=String(config.game?.id||'game').replace(/[^a-zA-Z0-9_-]+/g,'-');
+  const blob=new Blob([JSON.stringify(config,null,2)+'\n'],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=(gameId||'game')+'-config.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  message(data.payload.valid?'游戏配置已下载':'配置包含错误，已按你的选择下载');
+});
+$('new').onclick=()=>{if(!environmentReady()){page='settings';render();message('请先设置项目根目录和 Cocos 路径');return;}$('create-dialog').showModal();};
+async function pickPath(target){
+  const form=target.closest('form'), input=form?.elements[target.dataset.field];if(!input)return;
+  target.disabled=true;
+  try{const result=await api('/api/pick',{kind:target.dataset.kind,current:input.value});if(result.path)input.value=result.path;}
+  catch(error){message(error.message);}finally{target.disabled=false;}
+}
+document.addEventListener('click',event=>{
+  const close=event.target.closest('[data-close]');if(close)$(close.dataset.close).close();
+  const pick=event.target.closest('[data-action="pick"]');if(pick){event.preventDefault();pickPath(pick);}
+});
+const marketingProfileFieldSets={
+  persona:[['identity','身份定位'],['background','背景经历'],['voice','表达语气'],['values','价值观（每行一项）'],['avoid','禁止表达（每行一项）'],['signature','默认署名']],
+  audience:[['traits','群体特征'],['knowledge_level','认知程度'],['interests','兴趣点（每行一项）'],['pain_points','痛点（每行一项）'],['motivation','阅读动机'],['desired_action','期望行动']],
+  channel:[['platform','平台代码'],['format','内容形式'],['length','篇幅'],['title_style','标题风格'],['emoji','Emoji 规则'],['cta','互动引导']],
+};
+function fillMarketingSources(){
+  const project=(marketing.projects||[]).find(item=>item.id===$('marketing-job').value), target=$('marketing-source-list');
+  target.innerHTML=project?(project.sources||[]).map(item=>'<label><input type="checkbox" name="source_id" value="'+esc(item.id)+'" checked><span><strong>'+esc(item.label)+'</strong><small class="muted">'+esc(item.path)+'</small></span></label>').join(''):'<p class="muted">没有可用资料。</p>';
+}
+function openMarketingTaskDialog(){
+  $('marketing-job').innerHTML=(marketing.projects||[]).map(item=>'<option value="'+esc(item.id)+'">'+esc(item.title)+' · '+esc(item.build)+'</option>').join('');
+  $('marketing-persona').innerHTML=(marketing.profiles||[]).filter(item=>item.kind==='persona').map(item=>'<option value="'+esc(item.id)+'">'+esc(item.name)+' · v'+item.version+'</option>').join('');
+  $('marketing-audience').innerHTML=(marketing.profiles||[]).filter(item=>item.kind==='audience').map(item=>'<option value="'+esc(item.id)+'">'+esc(item.name)+' · v'+item.version+'</option>').join('');
+  $('marketing-channel').innerHTML='<option value="">按平台默认</option>'+(marketing.profiles||[]).filter(item=>item.kind==='channel').map(item=>'<option value="'+esc(item.id)+'">'+esc(item.name)+' · v'+item.version+'</option>').join('');
+  fillMarketingSources();$('marketing-task-note').textContent='';$('marketing-task-dialog').showModal();
+}
+function openMarketingProfile(profile,kind){
+  const form=$('marketing-profile-form'), data=profile?.data||{};form.reset();form.elements.id.value=profile?.id||'';form.elements.kind.value=kind;form.elements.name.value=profile?.name||'';
+  $('marketing-profile-title').textContent=(profile?'编辑':'新建')+({persona:'发布者人设',audience:'目标用户',channel:'渠道配置'}[kind]||'配置');
+  $('marketing-profile-fields').innerHTML=(marketingProfileFieldSets[kind]||[]).map(([key,label])=>'<label>'+label+'<textarea name="field_'+key+'" data-list="'+(['values','avoid','interests','pain_points'].includes(key)?'1':'0')+'">'+esc(Array.isArray(data[key])?data[key].join('\n'):data[key]||'')+'</textarea></label>').join('');
+  $('marketing-profile-note').textContent='';$('marketing-profile-dialog').showModal();
+}
+function openMarketingAgent(agent){const form=$('marketing-agent-form');form.elements.code.value=agent.code;form.elements.domain.value=agent.domain==='GAME'?'游戏制作':'运营制作';form.elements.stage.value=agent.stage||'';form.elements.name.value=agent.name;form.elements.role_description.value=agent.role_description;form.elements.system_prompt.value=agent.system_prompt;form.elements.default_model.value=agent.default_model||'';form.elements.timeout_seconds.value=agent.timeout_seconds;form.elements.max_attempts.value=agent.max_attempts;form.elements.enabled.checked=agent.enabled;$('marketing-agent-version').textContent='当前配置 v'+agent.config_version+'；保存后只影响新任务，运行中的任务继续使用已冻结快照。';$('marketing-agent-note').textContent='';$('marketing-agent-dialog').showModal();}
+function openMarketingSkill(skill){const form=$('marketing-skill-form');form.elements.id.value=skill.id;form.elements.content.value=skill.content;form.elements.status.value=skill.status;form.elements.priority.value=skill.priority;$('marketing-skill-meta').textContent=skill.code+' · '+skill.type+' · 当前 v'+skill.version;$('marketing-skill-note').textContent='';$('marketing-skill-dialog').showModal();}
+$('marketing-job').onchange=fillMarketingSources;
+document.addEventListener('click',async event=>{
+  const target=event.target.closest('[data-action]');if(!target)return;const action=target.dataset.action;
+  if(action==='marketing-new-task'){openMarketingTaskDialog();return;}
+  if(action==='marketing-select-task'){marketingTaskId=target.dataset.id;render();return;}
+  if(action==='marketing-tab'){marketingTab=target.dataset.id;render();return;}
+  if(action==='marketing-new-profile'){openMarketingProfile(null,target.dataset.kind);return;}
+  if(action==='marketing-edit-profile'){const item=marketing.profiles.find(value=>value.id===target.dataset.id);if(item)openMarketingProfile(item,item.kind);return;}
+  if(action==='marketing-edit-agent'){const item=marketing.agents.find(value=>value.code===target.dataset.id);if(item)openMarketingAgent(item);return;}
+  if(action==='marketing-edit-skill'){const item=marketing.skills.find(value=>value.id===target.dataset.id);if(item)openMarketingSkill(item);return;}
+  if(action==='marketing-run'){
+    target.disabled=true;const old=target.textContent;target.textContent=target.dataset.step==='PLAN'?'策划 Agent 工作中…':'文章 Agent 工作中…';
+    try{await api('/api/marketing/run',{task_id:target.dataset.id,step:target.dataset.step});await refresh();message(target.dataset.step==='PLAN'?'运营策划已生成':'文章已生成');}
+    catch(error){message(error.message);await refresh();}finally{target.disabled=false;target.textContent=old;}return;
+  }
+  if(action==='marketing-stop'){target.disabled=true;try{await api('/api/cancel',{id:target.dataset.id});message('已请求停止运营生成');await refresh();}catch(error){message(error.message);}finally{target.disabled=false;}return;}
+  if(action==='marketing-review'){
+    target.disabled=true;try{await api('/api/marketing/review',{task_id:target.dataset.id,action:target.dataset.review,feedback:''});await refresh();message('文章已批准');}catch(error){message(error.message);}finally{target.disabled=false;}return;
+  }
+});
+document.addEventListener('submit',async event=>{
+  const form=event.target;if(!form.dataset.marketingReview)return;event.preventDefault();const data=Object.fromEntries(new FormData(form));
+  try{await api('/api/marketing/review',{task_id:form.dataset.id,action:form.dataset.marketingReview,...data});await refresh();message(form.dataset.marketingReview==='approve_plan'?'选题已批准':'已记录返工意见');}catch(error){message(error.message);}
+});
+$('marketing-task-form').onsubmit=async event=>{event.preventDefault();const form=event.target,data=Object.fromEntries(new FormData(form));const project=marketing.projects.find(item=>item.id===data.job_id);data.build=project?.build||'';data.source_ids=[...form.querySelectorAll('[name="source_id"]:checked')].map(item=>item.value);const button=form.querySelector('button.primary');button.disabled=true;try{const result=await api('/api/marketing/task',data);marketingTaskId=result.task_id;$('marketing-task-dialog').close();form.reset();await refresh();message('创作任务已创建，可以生成运营策划');}catch(error){$('marketing-task-note').textContent=error.message;}finally{button.disabled=false;}};
+$('marketing-profile-form').onsubmit=async event=>{event.preventDefault();const form=event.target,raw=Object.fromEntries(new FormData(form)),data={};for(const field of form.querySelectorAll('[name^="field_"]')){const key=field.name.slice(6);data[key]=field.dataset.list==='1'?field.value.split('\n').map(value=>value.trim()).filter(Boolean):field.value.trim();}const button=form.querySelector('button.primary');button.disabled=true;try{await api('/api/marketing/profile',{id:raw.id,kind:raw.kind,name:raw.name,data});$('marketing-profile-dialog').close();await refresh();message('配置新版本已保存');}catch(error){$('marketing-profile-note').textContent=error.message;}finally{button.disabled=false;}};
+$('marketing-agent-form').onsubmit=async event=>{event.preventDefault();const form=event.target,data=Object.fromEntries(new FormData(form));data.enabled=form.elements.enabled.checked;const button=form.querySelector('button.primary');button.disabled=true;try{await api('/api/marketing/agent',data);$('marketing-agent-dialog').close();await refresh();message('智能体配置已保存');}catch(error){$('marketing-agent-note').textContent=error.message;}finally{button.disabled=false;}};
+$('marketing-skill-form').onsubmit=async event=>{event.preventDefault();const form=event.target,data=Object.fromEntries(new FormData(form));const button=form.querySelector('button.primary');button.disabled=true;try{await api('/api/marketing/skill',data);$('marketing-skill-dialog').close();await refresh();message('技能新版本已保存');}catch(error){$('marketing-skill-note').textContent=error.message;}finally{button.disabled=false;}};
+$('create-form').onsubmit=async event=>{
+  event.preventDefault();const data=Object.fromEntries(new FormData(event.target));
+  $('submit-job').disabled=true;
+  try{await api('/api/jobs',{...settings,...data});$('create-dialog').close();event.target.reset();page='desk';await refresh();current=jobs[0]?.id||current;localStorage.setItem('zaoq-live-project',current);render();message('项目已创建，请开始玩法提案');}
+  catch(error){$('create-note').textContent=error.message;}
+  finally{$('submit-job').disabled=false;}
+};
+function chatProcessingCopy(scope){
+  if(scope==='product')return '正在理解修改意见并生成新的完整 PRD';
+  if(scope==='ui')return '正在分析当前页面和参考图，准备修改方案';
+  if(scope==='asset')return '正在分析素材问题并创建返修任务';
+  return '正在理解你的要求并处理当前任务';
+}
+function appendChatProcessing(form,data,job){
+  const log=form.closest('.conversation')?.querySelector('.conversation-log');
+  if(!log)return {};
+  log.querySelector('.chat-empty')?.remove();
+  const user=document.createElement('div');user.className='chat-message user optimistic';
+  user.innerHTML='<strong>你</strong>'+(data.scope==='asset'&&data.repairMethod?'<span class="chat-repair-badge">'+esc(repairLabels[data.repairMethod]||data.repairMethod)+'</span>':'')+'<div>'+esc(data.message)+'</div>'+(data.reference?'<span class="chat-attachment">参考图 · '+esc(data.reference)+'</span>':'')+'<small>刚刚 · 已发送</small>';
+  const agent=document.createElement('div');agent.className='chat-message agent chat-loading optimistic';
+  agent.innerHTML='<div class="chat-agent-line"><span class="chat-agent-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M9 7V4m6 3V4"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></span><strong>Agent</strong></div><div class="chat-thinking">'+esc(chatProcessingCopy(data.scope))+'<span class="typing-dots" aria-label="处理中"><i></i><i></i><i></i></span></div><div class="chat-loading-footer"><small>正在处理，请稍候</small>'+(data.scope==='product'?'<button type="button" class="chat-cancel" data-action="cancel-chat" data-id="'+esc(job.id)+'">停止生成</button>':'')+'</div>';
+  log.append(user,agent);log.scrollTop=log.scrollHeight;
+  return {log,user,agent};
+}
+$('main').onsubmit=async event=>{
+  if(event.target.matches('[data-chat-form]')){
+    event.preventDefault();
+    const form=event.target, job=jobs.find(item=>item.id===current)||jobs[0], button=form.querySelector('button[type="submit"]'), buttonContent=button?.innerHTML;
+    if(!job)return;
+    const data=Object.fromEntries(new FormData(form)), textarea=form.elements.message, controls=[...form.querySelectorAll('textarea,button,select,input:not([type="hidden"])')], pending=appendChatProcessing(form,data,job);
+    textarea.value='';controls.forEach(control=>control.disabled=true);form.querySelector('.chat-composer')?.classList.add('is-processing');button.innerHTML='<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+    try{
+      const result=await api('/api/chat',{id:job.id,attempt:String(job.attempt),...data});
+      if(data.scope==='product'&&result.prdVersion)selectedPrdVersions[job.id]=result.prdVersion;
+      await refresh();
+      let updated=jobs.find(item=>item.id===job.id);
+      if((data.scope==='development'||data.scope==='qa')&&updated?.attempt===job.attempt&&(updated.status==='blocked'||updated.status==='review')){
+        await api('/api/action',{id:job.id,attempt:String(job.attempt),action:'retry_development',feedback:'基于现有 '+version(job)+' 和当前 Cocos 工程增量修改；保留未提及的 UI、美术、动画、音效与已完成功能。\n'+data.message});
+        await refresh();updated=jobs.find(item=>item.id===job.id);
+      }
+      if(pending.agent?.isConnected)pending.agent.querySelector('.chat-thinking').textContent='处理完成，正在同步正式回复…';
+      const developmentChat=data.scope==='development'||data.scope==='qa';
+      message(data.scope==='asset'?'素材返修已提交，原图与对话已归档':data.scope==='product'?'新 PRD 已生成并归档，旧版本继续保留':developmentChat&&updated?.attempt>job.attempt?'修改已提交，'+version(updated)+' 已基于当前工程开始增量开发':developmentChat&&['queued','develop','main_review_develop','build','test','main_review_qa'].includes(updated?.status)?'当前构建正在执行，修改已自动加入下一构建队列':'意见和处理记录已保存');
+    }
+    catch(error){
+      if(pending.user?.isConnected)pending.user.querySelector('small').textContent='刚刚 · 发送失败';
+      if(pending.agent?.isConnected){pending.agent.className='chat-message agent chat-failed';pending.agent.innerHTML='<div class="chat-agent-line"><span class="chat-agent-avatar">!</span><strong>Agent</strong></div><div>'+esc(error.message)+'</div><small>处理失败，请修改后重试</small>';pending.log.scrollTop=pending.log.scrollHeight;}
+      textarea.value=data.message;message(error.message);
+    }finally{
+      if(form.isConnected){controls.forEach(control=>control.disabled=false);form.querySelector('.chat-composer')?.classList.remove('is-processing');button.innerHTML=buttonContent;}
+    }
+    return;
+  }
+  if(event.target.id!=='settings-form')return;event.preventDefault();
+  const next=Object.fromEntries(new FormData(event.target)), button=$('save-settings');button.disabled=true;
+  try{
+    const report=await api('/api/environment',next);$('environment-result').innerHTML=environmentChecks(report);
+    if(!report.ok){message('环境检查未通过，请按提示修正');return;}
+    settings={...next,...(report.settings||{})};localStorage.setItem('zaoq-live-settings',JSON.stringify(settings));page='desk';render();message('环境检查通过，设置已永久保存');
+  }catch(error){message(error.message);}finally{if($('save-settings'))$('save-settings').disabled=false;}
+};
+$('main').onchange=event=>{
+  const target=event.target.closest('[data-action="prd-version"]');
+  if(!target)return;
+  selectedPrdVersions[target.dataset.id]=target.value;
+  selectedStages[target.dataset.id]='proposal';
+  render();
+};
+$('main').addEventListener('scroll',event=>{
+  const list=event.target.closest?.('[data-asset-list]');
+  if(list)assetCanvasScrolls[list.dataset.project]=list.scrollTop;
+},true);
+$('main').onpointerdown=event=>{
+  const viewport=event.target.closest('[data-asset-viewport]');
+  if(!viewport||event.button!==0)return;
+  event.preventDefault();
+  const view=assetCanvasView(viewport.dataset.project,viewport.dataset.asset);
+  activeAssetPan={viewport,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,originX:view.x,originY:view.y};
+  viewport.setPointerCapture(event.pointerId);viewport.classList.add('is-dragging');
+};
+$('main').onpointermove=event=>{
+  if(!activeAssetPan||activeAssetPan.pointerId!==event.pointerId)return;
+  const {viewport,startX,startY,originX,originY}=activeAssetPan;
+  const view=assetCanvasView(viewport.dataset.project,viewport.dataset.asset);
+  view.x=originX+event.clientX-startX;view.y=originY+event.clientY-startY;applyAssetCanvasView(viewport);
+};
+function finishAssetPan(event){
+  if(!activeAssetPan||activeAssetPan.pointerId!==event.pointerId)return;
+  activeAssetPan.viewport.classList.remove('is-dragging');activeAssetPan=null;
+}
+$('main').onpointerup=finishAssetPan;
+$('main').onpointercancel=finishAssetPan;
+$('main').onwheel=event=>{
+  const viewport=event.target.closest('[data-asset-viewport]');
+  if(!viewport)return;
+  event.preventDefault();
+  changeAssetCanvasZoom(viewport.dataset.project,viewport.dataset.asset,event.deltaY<0?.15:-.15);
+};
+$('main').onclick=async event=>{
+  const target=event.target.closest('[data-action]');if(!target)return;
+  const {action,id}=target.dataset;
+  if(action==='settings'){page='settings';render();return;}
+  if(action==='new'){$('new').click();return;}
+  if(action==='select'){current=id;localStorage.setItem('zaoq-live-project',id);page='desk';render();return;}
+  if(action==='stage'){
+    const job=jobs.find(item=>item.id===current)||jobs[0];if(!job)return;
+    selectedStages[job.id]=target.dataset.stage;render();return;
+  }
+  if(action==='ui-target'){
+    selectedUiTargets[id]=target.dataset.target;selectedStages[id]='ui';render();return;
+  }
+  if(action==='asset-zoom-in'||action==='asset-zoom-out'){
+    changeAssetCanvasZoom(id,target.dataset.name,action==='asset-zoom-in'?.25:-.25);return;
+  }
+  if(action==='asset-fit'){fitAssetCanvas(id,target.dataset.name);return;}
+  if(action==='select-production-asset'){
+    selectedProductionAssets[id]=target.dataset.name;selectedStages[id]='production';render();return;
+  }
+  if(action==='pick')return;
+  const job=jobs.find(item=>item.id===(action==='file'?current:id))||(action==='file'?jobs[0]:null);
+  if(!job)return;
+  try{
+    if(action==='cancel-chat'){
+      if(!confirm('停止本轮生成吗？已批准和已归档的旧版本不会改变。'))return;
+      target.disabled=true;target.textContent='正在停止…';
+      await api('/api/cancel',{id:job.id});message('已停止本轮生成，旧版本保持不变');return;
+    }
+    if(action==='stop-task'){
+      if(!confirm('确定停止当前任务吗？\n\n正在执行的 Agent 会立即中断；已经生成的文件、版本记录和日志会保留，下游任务不会继续。'))return;
+      target.disabled=true;
+      await api('/api/action',{id,attempt:String(job.attempt),action:'stop_task'});
+      await refresh();message('任务已停止，已有产物和日志已保留');return;
+    }
+    if(action==='import-prd'){
+      prdJob=job;$('prd-import-form').reset();$('prd-import-note').textContent='';$('prd-import-dialog').showModal();return;
+    }
+    if(action==='confirm-prd'){
+      if(!confirm('确认当前 PRD，并开始关卡策划？关卡方案通过后会先进行灰盒验证，再进入正式 UI 设计。'))return;
+      await api('/api/action',{id,attempt:String(job.attempt),action:'confirm_prd'});selectedStages[id]='level';await refresh();message('PRD 已确认，正在派发关卡策划 Agent');return;
+    }
+    if(action==='view-prd'){
+      $('file-title').textContent='产品 PRD · '+(job.prdVersion||'v0.1');
+      $('file-content').innerHTML='<pre class="live-pre">'+esc(job.brief)+'</pre>';$('file-dialog').showModal();
+    }
+    if(action==='folder'||action==='play')await api('/api/open',{id,kind:action});
+    if(action==='play-version')await api('/api/open',{id,kind:'play',attempt:target.dataset.attempt});
+    if(action==='cleanup-packages'){
+      target.disabled=true;
+      try {
+        const input={id,attempt:String(job.attempt)};
+        const {paths,plan}=await api('/api/action',{...input,action:'preview_package_cleanup'});
+        if(!paths.length){message('没有可清理的旧构建包');return;}
+        const dialog=$('cleanup-packages-dialog');
+        $('cleanup-package-paths').textContent=paths.join('\n');
+        dialog.returnValue='';
+        const confirmed=new Promise(resolve=>dialog.addEventListener('close',()=>resolve(dialog.returnValue==='clean'),{once:true}));
+        dialog.showModal();
+        if(!await confirmed)return;
+        const result=await api('/api/action',{...input,action:'cleanup_packages',plan});
+        await refresh();
+        message('已清理 '+result.removed.length+' 个目录'+(result.skipped.length?'，'+result.skipped.length+' 个目录仍被占用或无法删除':''));
+      } finally {
+        target.disabled=false;
+      }
+      return;
+    }
+    if(action==='delete-version'){
+      if(!confirm('确定删除 '+('build-'+String(target.dataset.attempt).padStart(3,'0'))+' 吗？\n\n将清理该失败版本的构建产物、QA 录像和技术日志，删除后无法恢复。当前版本和其他版本不会受影响。'))return;
+      target.disabled=true;
+      await api('/api/action',{id,attempt:String(job.attempt),action:'delete_attempt',deleteAttempt:String(target.dataset.attempt)});
+      await refresh();message('失败版本已删除，相关磁盘空间已释放');return;
+    }
+    if(action==='approve'){
+      if(!confirm('确认该构建通过最终试玩验收？'))return;
+      await api('/api/action',{id,attempt:String(job.attempt),action:'approve'});await refresh();
+    }
+    if(action==='approve-graybox'||action==='convert-prototype'){
+      const converting=action==='convert-prototype';
+      if(!confirm(converting?'确认沿用当前灰盒和 Cocos 工程，转为完整制作并开始正式 UI 设计？':'确认当前灰盒的玩法、关卡规则、数值和操作通过，并开始正式 UI 设计？'))return;
+      target.disabled=true;
+      try {
+        await api('/api/action',{id,attempt:String(job.attempt),action:converting?'convert_prototype':'approve_graybox'});
+        selectedStages[id]='ui';await refresh();message(converting?'已转为完整制作，正式 UI 设计已排队':'灰盒已通过，正式 UI 设计已排队');
+      } catch(error) {
+        if(converting&&error.message==='当前状态不支持此操作。'){
+          await refresh();
+          if(jobs.find(item=>item.id===id)?.projectInfo?.productionMode==='prototype'){
+            message('后台仍是旧版，请运行 Restart-Studio.cmd 重启后再转换。');
+          }
+        }else message(error.message);
+      } finally {
+        target.disabled=false;
+      }
+      return;
+    }
+    if(action==='retry-graybox'){
+      if(!confirm('确认基于当前工程启动纯灰盒测试？\n\n本轮只验证玩法、关卡、数值和操作；不接入原 UI、美术、动画和音效，也不执行视觉一致性评分。'))return;
+      target.disabled=true;
+      await api('/api/action',{id,attempt:String(job.attempt),action:'retry_graybox',feedback:'基于当前工程增量制作纯灰盒测试。只验证玩法、关卡规则、数值、状态流转和操作手感；使用中性灰阶程序图形与编号，不接入或播放正式 UI、美术、动画和音效；保留正式工程文件不覆盖。'});
+      selectedStages[id]='development';await refresh();message('纯灰盒测试已排队，不会接入正式素材和音效');return;
+    }
+    if(action==='retry'||action==='retry-development'||action==='retry-production'){
+      retryJob=job;retryAction=action==='retry-production'?'retry_production':action==='retry-development'?'retry_development':'retry';$('retry-form').reset();$('retry-note').textContent='';
+      const needsRenderContract=action==='retry-development'&&!job.productionApprovedVersion&&!!job.productionVersion;
+      const stage=action==='retry-production'||needsRenderContract?'production':blockedProductionStage(job);
+      $('retry-title').textContent=needsRenderContract?(job.productionRenderContract?.analysisComplete?((job.productionRenderContract.dimensionIssues||[]).length?'修复素材尺寸并继续生产':'继续素材制作'):'补做九宫格逐页分析'):stage==='level'?'重新安排关卡策划':stage==='ui'?'重新安排 UI 设计':stage==='production'?'重新安排素材制作':'重新安排开发';
+      $('retry-dialog').showModal();
+    }
+    if(action==='ui-input'){
+      const targetName=target.dataset.target||'reference', labels={reference:'参考图',start:'游戏首页','level-select':'选关页',gameplay:'游戏页','result-win':'胜利页','result-lose':'失败页'};
+      uiJob=job;$('ui-form').reset();$('ui-form').elements.target.value=targetName;$('ui-note').textContent='';
+      $('ui-import-title').textContent='导入外部'+(labels[targetName]||'UI 页面');
+      $('ui-import-label').textContent=(labels[targetName]||'UI 页面')+'图片';
+      $('ui-import-copy').textContent=targetName==='reference'?'导入新的视觉参考图后，系统会创建新版本并重新扩展其他页面。':'支持与当前页面宽高比接近的高清 PNG；导入后创建新 UI 版本，未替换页面保持不变。';
+      $('ui-dialog').showModal();
+    }
+    if(action==='start-ui'||action==='retry-ui'||action==='retry-ui-reference'){
+      const revising=action==='start-ui'&&!!job.inputs?.ui;
+      uiJob=job;uiAgentAction=action==='retry-ui'?'retry_ui':action==='retry-ui-reference'?'retry_ui_reference':'start_ui';$('ui-agent-form').reset();$('ui-agent-note').textContent='';
+      $('ui-agent-title').textContent=action==='retry-ui'?'退回完整 UI 页面':action==='retry-ui-reference'?'退回 UI 参考图':revising?'调整现有 UI · '+(job.uiApprovedVersion||job.uiVersion):'让 UI 设计 Agent 生成参考图';
+      $('submit-ui-agent').textContent=action==='start-ui'?(revising?'提交调整并生成新版本':'开始设计参考图'):'提交修改意见';
+      $('ui-agent-dialog').querySelector('.muted').textContent=revising?'UI Agent 将以当前已批准 UI 为基准，根据修改意见生成新版本；当前版本继续保留，不会被覆盖。':'本地 Codex 会先理解小游戏玩法，确定地图视角、玩法区、角色活动区和 HUD，生成一张核心游戏页参考图。参考图由你确认后，才会扩展其他页面并拆解素材。';
+      $('ui-agent-dialog').showModal();
+    }
+    if(action==='resume-ui-pages'){
+      if(!confirm('保留已经生成的五张 UI 页面和现有资料，继续检查素材并发布当前版本吗？'))return;
+      await api('/api/action',{id,attempt:String(job.attempt),action:'resume_ui_pages'});selectedStages[job.id]='ui';await refresh();message('已保留现有页面和资料，正在检查并发布');
+    }
+    if(action==='resume-ui-reference'){
+      target.disabled=true;
+      try {
+        await api('/api/action',{id,attempt:String(job.attempt),action:'resume_ui_reference'});
+        selectedStages[job.id]='ui';await refresh();message('参考图已发布，等待你确认');
+      } finally {
+        target.disabled=false;
+      }
+      return;
+    }
+    if(action==='approve-ui-reference'){
+      if(!confirm('确认当前参考图的画风、地图视角、玩法区域和 HUD 规则，并据此设计其他页面？'))return;
+      await api('/api/action',{id,attempt:String(job.attempt),action:'approve_ui_reference'});selectedStages[job.id]='ui';await refresh();message('参考图已确认，正在设计游戏首页、选关页、游戏页和胜负页面');
+    }
+    if(action==='approve-ui'){
+      if(!confirm('确认当前 UI 方案通过，并派发美术、动画和音效制作？'))return;
+      await api('/api/action',{id,attempt:String(job.attempt),action:'approve_ui'});selectedStages[job.id]='production';await refresh();message('UI 已通过，正在派发美术、动画和音效任务');
+    }
+    if(action==='start-production'){
+      if(!canResumeProduction(job)&&!confirm('当前 UI 已经通过。确认现在开始素材制作？'))return;
+      target.disabled=true;
+      try {
+        await api('/api/action',{id,attempt:String(job.attempt),action:'start_production'});
+        selectedStages[job.id]='production';await refresh();message('素材制作已排队');
+      } finally {
+        target.disabled=false;
+      }
+      return;
+    }
+    if(action==='run-ui-asset-qa'){
+      if(!confirm('复用当前正式素材补做五页 UI 素材 QA？不会重做 UI，也不会从头开发；未通过时会给出具体返修素材。'))return;
+      target.disabled=true;message('正在安排 UI 素材 QA…');
+      try {
+        await api('/api/action',{id,attempt:String(job.attempt),action:'run_ui_asset_qa'});
+        selectedStages[job.id]='production';await refresh();message('UI 素材 QA 已排队');
+      } finally {
+        target.disabled=false;
+      }
+      return;
+    }
+    if(action==='repair-ui-asset-qa'){
+      if(!confirm('仅返修本次 UI 素材 QA 中 blocking / major 对应的素材，并在完成后重新验收五张页面？每个 UI 版本最多自动返修一次，minor 和未列出的素材不会重做。'))return;
+      target.disabled=true;message('正在按 QA 缺陷安排素材返修…');
+      await api('/api/action',{id,attempt:String(job.attempt),action:'repair_ui_asset_qa'});selectedStages[job.id]='production';await refresh();message('已按 QA 缺陷返修，完成后会自动复验');return;
+    }
+    if(action==='approve-production'){
+      if(!confirm('确认美术、动画和音效交付通过，并进入开发构建？'))return;
+      target.disabled=true;message('正在批准素材包并创建开发构建…');
+      await api('/api/action',{id,attempt:String(job.attempt),action:'approve_production'});selectedStages[job.id]='development';message('素材包已通过，开发任务已排队');await refresh();
+    }
+    if(action==='ui-file'){
+      const file=target.dataset.file, path='/ui/'+job.id+'/'+job.uiVersion+'/'+file;
+      const response=await fetch(path);if(!response.ok)throw Error('UI 文件无法读取');
+      $('file-title').textContent=({'reference-brief.md':'参考图设计规范','page-map.md':'页面与地图说明','asset-plan.md':'素材拆解清单','required-assets.json':'必需素材逐项合同','handoff.md':'素材提取交接表','reference-assignment.json':'参考图任务派发单','reference-main-review.json':'主 Agent 参考图验收报告','pages-assignment.json':'完整页面任务派发单','main-review.json':'主 Agent 完整 UI 验收报告'})[file]||file;
+      $('file-content').innerHTML='<pre class="live-pre">'+esc(await response.text())+'</pre>';$('file-dialog').showModal();
+    }
+    if(action==='level-file'){
+      const file=target.dataset.file, path='/level/'+job.id+'/'+job.levelVersion+'/'+file;
+      const response=await fetch(path);if(!response.ok)throw Error('关卡策划文件无法读取');
+      $('file-title').textContent=file==='LEVEL-DESIGN.md'?'关卡设计文档':'结构化关卡配置';
+      $('file-content').innerHTML='<pre class="live-pre">'+esc(await response.text())+'</pre>';$('file-dialog').showModal();
+    }
+    if(action==='production-file'){
+      const file=target.dataset.file, path='/production/'+job.id+'/'+job.productionVersion+'/'+file;
+      const response=await fetch(path);if(!response.ok)throw Error('素材交付文件无法读取');
+      $('file-title').textContent=({'art-report.md':'美术交付说明','ui-asset-qa.json':'UI 素材 QA 报告','motion-report.md':'动画交付说明','motion-spec.json':'动画规格','audio-library-selection.json':'参考音效选择记录','audio-report.md':'音效交付说明','audio-events.json':'音效事件映射','art.log':'美术 Agent 日志','ui-asset-qa.log':'UI 素材 QA 日志','motion.log':'动画 Agent 日志','audio.log':'音效设计 Agent 日志','art-assignment.json':'主 Agent 美术派发单','ui-asset-qa-assignment.json':'UI 素材 QA 派发单','art-main-review.json':'主 Agent 美术验收报告','motion-assignment.json':'主 Agent 动画派发单','motion-main-review.json':'主 Agent 动画验收报告','audio-assignment.json':'主 Agent 音效派发单','audio-main-review.json':'主 Agent 音效验收报告'})[file]||file;
+      $('file-content').innerHTML='<pre class="live-pre">'+esc(await response.text())+'</pre>';$('file-dialog').showModal();
+    }
+    if(action==='preview-asset'){
+      $('file-title').textContent=target.dataset.name||'素材预览';
+      $('file-content').innerHTML='<div class="resource-large checker"><img class="live-player" alt="'+esc(target.dataset.name||'素材预览')+'" src="'+esc(target.dataset.url)+'"></div>';
+      $('file-dialog').showModal();
+    }
+    if(action==='file'){
+      const attempt=target.dataset.attempt||job.attempt;
+      const path='/artifact/'+job.id+'/'+attempt+'/'+id;
+      $('file-title').textContent=(artifacts[id]||id)+' · build-'+String(attempt).padStart(3,'0');
+      if(id.endsWith('.png'))$('file-content').innerHTML='<img class="live-player" alt="启动截图" src="'+path+'">';
+      else if(id.endsWith('.webm'))$('file-content').innerHTML='<video class="live-player" controls src="'+path+'"></video>';
+      else{const response=await fetch(path);if(!response.ok)throw Error('文件无法读取');$('file-content').innerHTML='<pre class="live-pre">'+esc(await response.text())+'</pre>';}
+      $('file-dialog').showModal();
+    }
+  }catch(error){message(error.message);}
+};
+$('retry-form').onsubmit=async event=>{
+  event.preventDefault();
+  try{await api('/api/action',{id:retryJob.id,attempt:String(retryJob.attempt),action:retryAction,feedback:new FormData(event.target).get('feedback')});$('retry-dialog').close();await refresh();}
+  catch(error){$('retry-note').textContent=error.message;}
+};
+$('prd-import-form').onsubmit=async event=>{
+  event.preventDefault();const button=event.submitter;button.disabled=true;
+  try{
+    const path=new FormData(event.target).get('path');
+    await api('/api/action',{id:prdJob.id,attempt:String(prdJob.attempt),action:'import_prd',path});
+    $('prd-import-dialog').close();selectedStages[prdJob.id]='proposal';await refresh();message('外部 PRD 已导入为新草稿版本');
+  }catch(error){$('prd-import-note').textContent=error.message;}finally{button.disabled=false;}
+};
+$('ui-form').onsubmit=async event=>{
+  event.preventDefault();const button=$('submit-ui');button.disabled=true;
+  try{
+    const data=new FormData(event.target), design=data.get('design'), target=data.get('target');
+    await api('/api/action',{id:uiJob.id,attempt:String(uiJob.attempt),action:'set_ui',design,target});
+    $('ui-dialog').close();selectedStages[uiJob.id]='ui';await refresh();message(target==='reference'?'参考图已保存，正在依据该图设计其他页面':'外部页面已导入，新 UI 版本已创建');
+  }catch(error){$('ui-note').textContent=error.message;}finally{button.disabled=false;}
+};
+$('ui-agent-form').onsubmit=async event=>{
+  event.preventDefault();const button=$('submit-ui-agent');button.disabled=true;
+  try{
+    const formData=new FormData(event.target), feedback=formData.get('feedback'), reference=formData.get('reference'), referenceMode=formData.get('referenceMode');
+    if(uiAgentAction==='start_ui'&&uiJob.inputs?.ui&&!feedback.trim()){throw Error('请填写需要调整的 UI 内容。');}
+    await api('/api/action',{id:uiJob.id,attempt:String(uiJob.attempt),action:uiAgentAction,feedback,reference,referenceMode});
+    $('ui-agent-dialog').close();selectedStages[uiJob.id]='ui';await refresh();message(reference?'文字意见和参考图已一起提交给 UI Agent':'UI 设计任务已提交给本地 Codex');
+  }catch(error){$('ui-agent-note').textContent=error.message;}finally{button.disabled=false;}
+};
+async function initialize(){
+  try{const saved=await api('/api/environment');if(saved.settings&&Object.keys(saved.settings).length){settings={...initial,...saved.settings};localStorage.setItem('zaoq-live-settings',JSON.stringify(settings));}}
+  catch{}
+  render();refresh();setInterval(refresh,1600);
+}
+initialize();
+</script></body></html>
